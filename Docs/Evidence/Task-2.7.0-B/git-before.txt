@@ -1,0 +1,10 @@
+﻿任务 2.7.0-B 开工前只读 Git 基线（来自 2026-12-17 13:46:43 实际命令输出）
+branch: master
+HEAD: 43d7bf4b4f5ce19937efa9b5b0a7c6d093844db3
+git status --short:
+?? Docs/Task-2.6.2-G1.2-Git-Archive-Report.md
+?? Docs/Task-2.7.0-A-Architecture-Design-Report.md
+?? Docs/Task-2.7.0-B0-Blueprint-Compatibility-Report.md
+git diff --stat: (empty)
+git diff --cached --stat: (empty)
+modified=0 staged=0 untracked=3 deleted=0 conflicts=0

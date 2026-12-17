@@ -1,0 +1,110 @@
+﻿任务 2.7.0-B 最终只读 Git 状态（完成报告写入后终检）
+captured_at: 2026-12-17 14:25:55
+branch: master
+HEAD: 43d7bf4b4f5ce19937efa9b5b0a7c6d093844db3
+
+--- git status --short -uall ---
+ M Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
+ M Source/NineHeavensRPG/Characters/NHRPGCharacter.h
+ M Source/NineHeavensRPG/Combat/NHRPGCombatComponent.cpp
+ M Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
+ M Source/NineHeavensRPG/Components/NHRPGAttributeComponent.h
+ M Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.cpp
+ M Source/NineHeavensRPG/Skills/NHRPGSkillComponent.cpp
+?? Docs/Evidence/Task-2.7.0-B/A01-A10-results.json
+?? Docs/Evidence/Task-2.7.0-B/T01-T18-results.json
+?? Docs/Evidence/Task-2.7.0-B/Test-Summary.json
+?? Docs/Evidence/Task-2.7.0-B/U01-U18-results.json
+?? Docs/Evidence/Task-2.7.0-B/blueprint-load-check.json
+?? Docs/Evidence/Task-2.7.0-B/editor-startup-log.txt
+?? Docs/Evidence/Task-2.7.0-B/git-after.txt
+?? Docs/Evidence/Task-2.7.0-B/git-before.txt
+?? Docs/Evidence/Task-2.7.0-B/log-scan.json
+?? Docs/Evidence/Task-2.7.0-B/log-scan.txt
+?? Docs/Evidence/Task-2.7.0-B/pie-test-log.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/A01-A10-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/U01-U18-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/bp-check-post-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/bp-check-pre-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/bp-load-check-post.json
+?? Docs/Evidence/Task-2.7.0-B/raw/bp-load-check-pre.json
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-a-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-a.json
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-b-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-b.json
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-c-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-c.json
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-d-stdout.txt
+?? Docs/Evidence/Task-2.7.0-B/raw/phase-d.json
+?? Docs/Evidence/Task-2.7.0-B/scripts/bp_check.py
+?? Docs/Evidence/Task-2.7.0-B/scripts/build_summary_270b.ps1
+?? Docs/Evidence/Task-2.7.0-B/scripts/run_clean_validation.ps1
+?? Docs/Evidence/Task-2.7.0-B/scripts/u270b_test.py
+?? Docs/Evidence/Task-2.7.0-B/source-diff.patch
+?? Docs/Task-2.6.2-G1.2-Git-Archive-Report.md
+?? Docs/Task-2.7.0-A-Architecture-Design-Report.md
+?? Docs/Task-2.7.0-B-Completion-Report.md
+?? Docs/Task-2.7.0-B0-Blueprint-Compatibility-Report.md
+?? Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp
+?? Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h
+?? Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h
+
+--- git diff --stat ---
+ .../NineHeavensRPG/Characters/NHRPGCharacter.cpp   | 27 +++++++++++++-
+ Source/NineHeavensRPG/Characters/NHRPGCharacter.h  | 14 ++++++-
+ .../NineHeavensRPG/Combat/NHRPGCombatComponent.cpp | 10 ++++-
+ .../Components/NHRPGAttributeComponent.cpp         | 43 ++++++++++++++++++----
+ .../Components/NHRPGAttributeComponent.h           | 22 +++++++++--
+ .../Skills/NHRPGQiBladeProjectile.cpp              | 18 ++++-----
+ .../NineHeavensRPG/Skills/NHRPGSkillComponent.cpp  |  8 +++-
+ 7 files changed, 115 insertions(+), 27 deletions(-)
+--- git diff --cached --stat ---
+modified=7 staged=0 deleted=0 conflicts=0 untracked=37
+
+--- tracked modified files ---
+Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
+Source/NineHeavensRPG/Characters/NHRPGCharacter.h
+Source/NineHeavensRPG/Combat/NHRPGCombatComponent.cpp
+Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
+Source/NineHeavensRPG/Components/NHRPGAttributeComponent.h
+Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.cpp
+Source/NineHeavensRPG/Skills/NHRPGSkillComponent.cpp
+
+--- untracked files ---
+Docs/Evidence/Task-2.7.0-B/A01-A10-results.json
+Docs/Evidence/Task-2.7.0-B/T01-T18-results.json
+Docs/Evidence/Task-2.7.0-B/Test-Summary.json
+Docs/Evidence/Task-2.7.0-B/U01-U18-results.json
+Docs/Evidence/Task-2.7.0-B/blueprint-load-check.json
+Docs/Evidence/Task-2.7.0-B/editor-startup-log.txt
+Docs/Evidence/Task-2.7.0-B/git-after.txt
+Docs/Evidence/Task-2.7.0-B/git-before.txt
+Docs/Evidence/Task-2.7.0-B/log-scan.json
+Docs/Evidence/Task-2.7.0-B/log-scan.txt
+Docs/Evidence/Task-2.7.0-B/pie-test-log.txt
+Docs/Evidence/Task-2.7.0-B/raw/A01-A10-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/U01-U18-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/bp-check-post-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/bp-check-pre-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/bp-load-check-post.json
+Docs/Evidence/Task-2.7.0-B/raw/bp-load-check-pre.json
+Docs/Evidence/Task-2.7.0-B/raw/phase-a-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/phase-a.json
+Docs/Evidence/Task-2.7.0-B/raw/phase-b-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/phase-b.json
+Docs/Evidence/Task-2.7.0-B/raw/phase-c-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/phase-c.json
+Docs/Evidence/Task-2.7.0-B/raw/phase-d-stdout.txt
+Docs/Evidence/Task-2.7.0-B/raw/phase-d.json
+Docs/Evidence/Task-2.7.0-B/scripts/bp_check.py
+Docs/Evidence/Task-2.7.0-B/scripts/build_summary_270b.ps1
+Docs/Evidence/Task-2.7.0-B/scripts/run_clean_validation.ps1
+Docs/Evidence/Task-2.7.0-B/scripts/u270b_test.py
+Docs/Evidence/Task-2.7.0-B/source-diff.patch
+Docs/Task-2.6.2-G1.2-Git-Archive-Report.md
+Docs/Task-2.7.0-A-Architecture-Design-Report.md
+Docs/Task-2.7.0-B-Completion-Report.md
+Docs/Task-2.7.0-B0-Blueprint-Compatibility-Report.md
+Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp
+Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h
+Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h

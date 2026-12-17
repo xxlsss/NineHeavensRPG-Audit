@@ -1,0 +1,1164 @@
+NineHeavensRPG 项目 Git 提交记录（只读导出后脱敏）
+original branch: master
+original HEAD: 43d7bf4b4f5ce19937efa9b5b0a7c6d093844db3
+original remotes: (none configured)
+
+commit 43d7bf4b4f5ce19937efa9b5b0a7c6d093844db3
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-17 12:42:58 +0800
+
+    docs: 完成任务 2.6.2 活文档收尾与收尾审计报告
+
+
+ Docs/DevelopmentLog.md                            |  52 +++
+ Docs/Project-Master-Board.html                    |  64 +--
+ Docs/Task-2.6.2-F1-Completion-Report.md           | 259 ++++++++++++
+ Docs/Task-2.6.2-F1.1-Evidence-Integrity-Report.md | 191 +++++++++
+ Docs/Task-2.6.2-Finalization-Assessment.md        | 302 ++++++++++++++
+ Docs/Task-2.6.2-G1.1-Git-Preflight-Report.md      | 467 ++++++++++++++++++++++
+ README.md                                         |  43 +-
+ 7 files changed, 1342 insertions(+), 36 deletions(-)
+ create mode 100644 Docs/Task-2.6.2-F1-Completion-Report.md
+ create mode 100644 Docs/Task-2.6.2-F1.1-Evidence-Integrity-Report.md
+ create mode 100644 Docs/Task-2.6.2-Finalization-Assessment.md
+ create mode 100644 Docs/Task-2.6.2-G1.1-Git-Preflight-Report.md
+commit 31389d78813cfd52180251595e79f316e5ab0779
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-17 12:42:49 +0800
+
+    chore: 归档 2.6.2.3-2.6.2.5 剑修视觉、伤害溯源与 PIE 验收证据
+
+
+ Docs/Evidence/Task-2.6.2.5/T01-T18-results.json    | 4602 ++++++++++++++++++
+ Docs/Evidence/Task-2.6.2.5/T01-basic-attack.png    |  Bin 0 -> 471234 bytes
+ Docs/Evidence/Task-2.6.2.5/T02-qiblade-flight.png  |  Bin 0 -> 478303 bytes
+ Docs/Evidence/Task-2.6.2.5/T05-qiblade-impact.png  |  Bin 0 -> 456021 bytes
+ Docs/Evidence/Task-2.6.2.5/T06-blade-ring.png      |  Bin 0 -> 510140 bytes
+ Docs/Evidence/Task-2.6.2.5/T07-qi-dash.png         |  Bin 0 -> 462901 bytes
+ Docs/Evidence/Task-2.6.2.5/T08-qi-shield.png       |  Bin 0 -> 477628 bytes
+ Docs/Evidence/Task-2.6.2.5/T10-no-mana.png         |  Bin 0 -> 502229 bytes
+ .../Task-2.6.2.5/T12-recast-after-cooldown.png     |  Bin 0 -> 473877 bytes
+ Docs/Evidence/Task-2.6.2.5/T13-pause-menu.png      |  Bin 0 -> 247036 bytes
+ Docs/Evidence/Task-2.6.2.5/T14-dead-player.png     |  Bin 0 -> 473364 bytes
+ .../Task-2.6.2.5/T15-alternating-integration.png   |  Bin 0 -> 498947 bytes
+ Docs/Evidence/Task-2.6.2.5/T16-rapid-storm.png     |  Bin 0 -> 555360 bytes
+ Docs/Evidence/Task-2.6.2.5/T17-dead-dummy.png      |  Bin 0 -> 480278 bytes
+ Docs/Evidence/Task-2.6.2.5/T18-loop-end-state.png  |  Bin 0 -> 472072 bytes
+ .../Task-2.6.2.5/Task-2.6.2.5-Completion-Report.md |  299 ++
+ Docs/Evidence/Task-2.6.2.5/build-editor.txt        |   19 +
+ Docs/Evidence/Task-2.6.2.5/editor-startup-exit.txt |   21 +
+ Docs/Evidence/Task-2.6.2.5/log-scan.json           |   48 +
+ Docs/Evidence/Task-2.6.2.5/log-scan.txt            |   38 +
+ Docs/Evidence/Task-2.6.2.5/pie-test-log.txt        | 4886 ++++++++++++++++++++
+ Docs/Evidence/Task-2.6.2.5/raw/phase-a-stdout.txt  |    1 +
+ Docs/Evidence/Task-2.6.2.5/raw/phase-a.json        | 1038 +++++
+ Docs/Evidence/Task-2.6.2.5/raw/phase-b-stdout.txt  |    1 +
+ Docs/Evidence/Task-2.6.2.5/raw/phase-b.json        | 1258 +++++
+ Docs/Evidence/Task-2.6.2.5/raw/phase-c-stdout.txt  |    1 +
+ Docs/Evidence/Task-2.6.2.5/raw/phase-c.json        | 1256 +++++
+ Docs/Evidence/Task-2.6.2.5/raw/phase-d-stdout.txt  |    1 +
+ Docs/Evidence/Task-2.6.2.5/raw/phase-d.json        | 4081 ++++++++++++++++
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T01-basic.json  |   65 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T06-ring.json   |   96 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T07-dash.json   |   79 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T08-shield.json |   65 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T10-nomana.json |   71 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T12-recast.json |  116 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T13-pause.json  |   91 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T14-death.json  |  202 +
+ .../Task-2.6.2.5/raw/vis-T15-alternating.json      |  172 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T16-storm.json  |  177 +
+ .../Task-2.6.2.5/raw/vis-T17-dead-dummy.json       |   66 +
+ Docs/Evidence/Task-2.6.2.5/raw/vis-T18-loop.json   |  230 +
+ .../Task-2.6.2.5/raw/vis-qiblade-flight.json       |   74 +
+ .../Task-2.6.2.5/raw/vis-qiblade-impact.json       |   87 +
+ .../Task-2.6.2.5/scripts/nhrpg_fulltest_lib.py     |  247 +
+ Docs/Evidence/Task-2.6.2.5/scripts/phase_a_2625.py |  191 +
+ Docs/Evidence/Task-2.6.2.5/scripts/phase_b_2625.py |  352 ++
+ Docs/Evidence/Task-2.6.2.5/scripts/phase_c_2625.py |  334 ++
+ Docs/Evidence/Task-2.6.2.5/scripts/phase_d_2625.py |  175 +
+ .../Task-2.6.2.5/scripts/vis_2625_alternating.py   |   22 +
+ .../Task-2.6.2.5/scripts/vis_2625_basic.py         |   17 +
+ .../Evidence/Task-2.6.2.5/scripts/vis_2625_dash.py |   25 +
+ .../Task-2.6.2.5/scripts/vis_2625_dead_dummy.py    |   22 +
+ .../Task-2.6.2.5/scripts/vis_2625_death.py         |   24 +
+ .../Task-2.6.2.5/scripts/vis_2625_loop_end.py      |   45 +
+ .../Task-2.6.2.5/scripts/vis_2625_nomana.py        |   18 +
+ .../Task-2.6.2.5/scripts/vis_2625_pause.py         |   15 +
+ .../Task-2.6.2.5/scripts/vis_2625_recast.py        |   21 +
+ .../Evidence/Task-2.6.2.5/scripts/vis_2625_ring.py |   26 +
+ .../Task-2.6.2.5/scripts/vis_2625_shield.py        |   25 +
+ .../Task-2.6.2.5/scripts/vis_2625_storm.py         |   24 +
+ .../Task-2.6.2.5/scripts/visual_2623_cast.py       |   49 +
+ .../scripts/visual_2623_impact_capture.py          |   82 +
+ Docs/Evidence/Task-2.6.2.5/visual-captures.json    | 1666 +++++++
+ Docs/Evidence/task262-build-editor.txt             |   35 +
+ Docs/Evidence/task262-damage-a01-a10.json          |  511 ++
+ Docs/Evidence/task262-damage-build.txt             |   39 +
+ Docs/Evidence/task262-damage-code-audit.txt        |   54 +
+ Docs/Evidence/task262-damage-pie.txt               | 3043 ++++++++++++
+ Docs/Evidence/task262-flight-bluewhite.png         |  Bin 0 -> 481533 bytes
+ Docs/Evidence/task262-impact-bluewhite.png         |  Bin 0 -> 457440 bytes
+ Docs/Evidence/task262-visual-evidence.json         |  202 +
+ Docs/Evidence/task262-visual-pie.txt               | 2968 ++++++++++++
+ Docs/Task-2.6.2.1-Inspection-Report.html           |  259 ++
+ Docs/Task-2.6.2.1-Inspection-Report.md             |  192 +
+ Docs/Task-2.6.2.3-Completion-Report.html           |  258 ++
+ Docs/Task-2.6.2.3-Completion-Report.md             |  185 +
+ Docs/Task-2.6.2.4-Completion-Report.html           |  262 ++
+ Docs/Task-2.6.2.4-Completion-Report.md             |  234 +
+ Docs/Task-2.6.2.4.1-Damage-Architecture-Review.md  |  318 ++
+ Docs/Task-2.6.2.5-Completion-Report.md             |  299 ++
+ .../Components/NHRPGAttributeComponent.cpp         |    6 +
+ .../Components/NHRPGAttributeComponent.h           |    9 +
+ .../Skills/NHRPGQiBladeProjectile.cpp              |   33 +-
+ .../NineHeavensRPG/Skills/NHRPGQiBladeProjectile.h |    2 +
+ .../Skills/NHRPGSkillEffectActor.cpp               |   31 +
+ .../NineHeavensRPG/Skills/NHRPGSkillEffectActor.h  |    9 +-
+ 86 files changed, 31466 insertions(+), 4 deletions(-)
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T01-T18-results.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T01-basic-attack.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T02-qiblade-flight.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T05-qiblade-impact.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T06-blade-ring.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T07-qi-dash.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T08-qi-shield.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T10-no-mana.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T12-recast-after-cooldown.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T13-pause-menu.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T14-dead-player.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T15-alternating-integration.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T16-rapid-storm.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T17-dead-dummy.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/T18-loop-end-state.png
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/Task-2.6.2.5-Completion-Report.md
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/build-editor.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/editor-startup-exit.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/log-scan.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/log-scan.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/pie-test-log.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-a-stdout.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-a.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-b-stdout.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-b.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-c-stdout.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-c.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-d-stdout.txt
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/phase-d.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T01-basic.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T06-ring.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T07-dash.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T08-shield.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T10-nomana.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T12-recast.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T13-pause.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T14-death.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T15-alternating.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T16-storm.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T17-dead-dummy.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-T18-loop.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-qiblade-flight.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/raw/vis-qiblade-impact.json
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/nhrpg_fulltest_lib.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/phase_a_2625.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/phase_b_2625.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/phase_c_2625.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/phase_d_2625.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_alternating.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_basic.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_dash.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_dead_dummy.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_death.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_loop_end.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_nomana.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_pause.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_recast.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_ring.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_shield.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/vis_2625_storm.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/visual_2623_cast.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/scripts/visual_2623_impact_capture.py
+ create mode 100644 Docs/Evidence/Task-2.6.2.5/visual-captures.json
+ create mode 100644 Docs/Evidence/task262-build-editor.txt
+ create mode 100644 Docs/Evidence/task262-damage-a01-a10.json
+ create mode 100644 Docs/Evidence/task262-damage-build.txt
+ create mode 100644 Docs/Evidence/task262-damage-code-audit.txt
+ create mode 100644 Docs/Evidence/task262-damage-pie.txt
+ create mode 100644 Docs/Evidence/task262-flight-bluewhite.png
+ create mode 100644 Docs/Evidence/task262-impact-bluewhite.png
+ create mode 100644 Docs/Evidence/task262-visual-evidence.json
+ create mode 100644 Docs/Evidence/task262-visual-pie.txt
+ create mode 100644 Docs/Task-2.6.2.1-Inspection-Report.html
+ create mode 100644 Docs/Task-2.6.2.1-Inspection-Report.md
+ create mode 100644 Docs/Task-2.6.2.3-Completion-Report.html
+ create mode 100644 Docs/Task-2.6.2.3-Completion-Report.md
+ create mode 100644 Docs/Task-2.6.2.4-Completion-Report.html
+ create mode 100644 Docs/Task-2.6.2.4-Completion-Report.md
+ create mode 100644 Docs/Task-2.6.2.4.1-Damage-Architecture-Review.md
+ create mode 100644 Docs/Task-2.6.2.5-Completion-Report.md
+commit 9aa8634a75d3ff0549f45559f3e131c56aa0b590
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-17 00:24:17 +0800
+
+    docs: 生成任务 2.6.1 完成报告文档
+
+
+ Docs/Task-2.6.1-Completion-Report.html | 230 ++++++++++++++++++++++++++++++++
+ Docs/Task-2.6.1-Completion-Report.md   | 235 +++++++++++++++++++++++++++++++++
+ README.md                              |   2 +-
+ 3 files changed, 466 insertions(+), 1 deletion(-)
+ create mode 100644 Docs/Task-2.6.1-Completion-Report.html
+ create mode 100644 Docs/Task-2.6.1-Completion-Report.md
+commit d80bbf7d6feb64708615ed1a6a29b15088abea6c
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-17 00:21:40 +0800
+
+    docs: 修正任务 2.6.1 测试用例计数（5 项）
+
+
+ Docs/DevelopmentLog.md | 2 +-
+ README.md              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+commit c640cd5577f9c9f9ba130b9403487d73a0db591e
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-17 00:00:46 +0800
+
+    feat: 完成剑修四技能与技能栏接入
+
+
+ Docs/DevelopmentLog.md                             |   55 +
+ Docs/Evidence/task26-262-263-skills.json           | 1854 ++++++++++
+ Docs/Evidence/task26-262-263-visual.json           |   80 +
+ Docs/Evidence/task26-262-build-editor.txt          |   38 +
+ Docs/Evidence/task26-262-editor-pie.txt            | 3524 ++++++++++++++++++++
+ Docs/Evidence/task26-blade-ring.png                |  Bin 0 -> 509644 bytes
+ Docs/Evidence/task26-qi-dash.png                   |  Bin 0 -> 433976 bytes
+ Docs/Evidence/task26-qi-shield.png                 |  Bin 0 -> 495677 bytes
+ Docs/Evidence/task26-qiblade-flight.png            |  Bin 0 -> 467501 bytes
+ Docs/Evidence/task26-qiblade-hit.png               |  Bin 0 -> 490490 bytes
+ Docs/Project-Master-Board.html                     |   97 +-
+ README.md                                          |   90 +-
+ .../Skills/NHRPGQiBladeProjectile.cpp              |  178 +
+ .../NineHeavensRPG/Skills/NHRPGQiBladeProjectile.h |   53 +
+ .../Skills/NHRPGSkillEffectActor.cpp               |  169 +
+ .../NineHeavensRPG/Skills/NHRPGSkillEffectActor.h  |   59 +
+ .../NineHeavensRPG/Skills/NHRPGSkillExecutors.cpp  |  330 +-
+ .../Systems/NHRPGPlayerController.cpp              |    9 +-
+ Source/NineHeavensRPG/UI/NHRPGHUDWidget.cpp        |   13 +
+ Source/NineHeavensRPG/UI/NHRPGHUDWidget.h          |   13 +-
+ Source/NineHeavensRPG/UI/NHRPGSkillBarWidget.cpp   |  124 +-
+ Source/NineHeavensRPG/UI/NHRPGSkillBarWidget.h     |   34 +-
+ 22 files changed, 6639 insertions(+), 81 deletions(-)
+ create mode 100644 Docs/Evidence/task26-262-263-skills.json
+ create mode 100644 Docs/Evidence/task26-262-263-visual.json
+ create mode 100644 Docs/Evidence/task26-262-build-editor.txt
+ create mode 100644 Docs/Evidence/task26-262-editor-pie.txt
+ create mode 100644 Docs/Evidence/task26-blade-ring.png
+ create mode 100644 Docs/Evidence/task26-qi-dash.png
+ create mode 100644 Docs/Evidence/task26-qi-shield.png
+ create mode 100644 Docs/Evidence/task26-qiblade-flight.png
+ create mode 100644 Docs/Evidence/task26-qiblade-hit.png
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.cpp
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.h
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillEffectActor.cpp
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillEffectActor.h
+commit 8adda56ba0f1c16838d54db93a974787e36affc7
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 23:36:52 +0800
+
+    feat: 建立通用技能架构
+
+
+ .../Data/Skills/DA_NHRPG_JianXiuSkillSet.uasset    | Bin 0 -> 4509 bytes
+ .../NineHeavensRPG/Input/Actions/IA_Skill1.uasset  | Bin 0 -> 1214 bytes
+ .../NineHeavensRPG/Input/Actions/IA_Skill2.uasset  | Bin 0 -> 1214 bytes
+ .../NineHeavensRPG/Input/Actions/IA_Skill3.uasset  | Bin 0 -> 1214 bytes
+ .../NineHeavensRPG/Input/Actions/IA_Skill4.uasset  | Bin 0 -> 1214 bytes
+ .../NineHeavensRPG/Input/IMC_NHRPG_Combat.uasset   | Bin 2405 -> 4288 bytes
+ .../BP_ThirdPersonPlayerController.uasset          | Bin 22559 -> 23245 bytes
+ Docs/Evidence/task26-261-plumbing.json             | 188 ++++++++++
+ .../NineHeavensRPG/Characters/NHRPGCharacter.cpp   |  13 +-
+ Source/NineHeavensRPG/Characters/NHRPGCharacter.h  |   8 +
+ .../NineHeavensRPG/Skills/NHRPGSkillComponent.cpp  | 378 +++++++++++++++++++++
+ Source/NineHeavensRPG/Skills/NHRPGSkillComponent.h | 130 +++++++
+ Source/NineHeavensRPG/Skills/NHRPGSkillExecutor.h  |  32 ++
+ .../NineHeavensRPG/Skills/NHRPGSkillExecutors.cpp  |  11 +
+ .../NineHeavensRPG/Skills/NHRPGSkillSetDataAsset.h |  17 +
+ Source/NineHeavensRPG/Skills/NHRPGSkillTypes.h     |  59 ++++
+ .../Systems/NHRPGPlayerController.cpp              |  40 +++
+ .../NineHeavensRPG/Systems/NHRPGPlayerController.h |   9 +
+ 18 files changed, 884 insertions(+), 1 deletion(-)
+ create mode 100644 Content/NineHeavensRPG/Data/Skills/DA_NHRPG_JianXiuSkillSet.uasset
+ create mode 100644 Content/NineHeavensRPG/Input/Actions/IA_Skill1.uasset
+ create mode 100644 Content/NineHeavensRPG/Input/Actions/IA_Skill2.uasset
+ create mode 100644 Content/NineHeavensRPG/Input/Actions/IA_Skill3.uasset
+ create mode 100644 Content/NineHeavensRPG/Input/Actions/IA_Skill4.uasset
+ create mode 100644 Docs/Evidence/task26-261-plumbing.json
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillComponent.cpp
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillComponent.h
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillExecutor.h
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillExecutors.cpp
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillSetDataAsset.h
+ create mode 100644 Source/NineHeavensRPG/Skills/NHRPGSkillTypes.h
+commit bce15fda85a85dd0488c19edbe182f6d250c4909
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 23:14:39 +0800
+
+    feat: 完成基础战斗系统与近战攻击
+
+
+ Automation_NineHeavensRPG.sln                      |  254 +-
+ Config/DefaultEngine.ini                           |    4 +-
+ .../Characters/Dummy/BP_NHRPG_TrainingDummy.uasset |  Bin 0 -> 33374 bytes
+ .../NineHeavensRPG/Input/Actions/IA_Attack.uasset  |  Bin 0 -> 1214 bytes
+ .../NineHeavensRPG/Input/IMC_NHRPG_Combat.uasset   |  Bin 0 -> 2405 bytes
+ .../NineHeavensRPG/Maps/MAP_NHRPG_CombatTest.umap  |  Bin 0 -> 39417 bytes
+ .../Materials/M_NHRPG_CombatFloor.uasset           |  Bin 0 -> 8862 bytes
+ .../Materials/M_NHRPG_CombatWall.uasset            |  Bin 0 -> 9144 bytes
+ .../Materials/M_NHRPG_TrainingDummy.uasset         |  Bin 0 -> 8872 bytes
+ .../UI/HUD/WBP_NHRPG_DummyHealthBar.uasset         |  Bin 0 -> 23388 bytes
+ .../BP_ThirdPersonPlayerController.uasset          |  Bin 22118 -> 22559 bytes
+ Docs/DevelopmentLog.md                             |   64 +
+ Docs/Evidence/task25-assets.json                   |  138 +
+ Docs/Evidence/task25-build-editor.txt              |  Bin 0 -> 5600 bytes
+ Docs/Evidence/task25-combat-defeated.png           |  Bin 0 -> 511979 bytes
+ Docs/Evidence/task25-combat-hit-80.png             |  Bin 0 -> 498839 bytes
+ Docs/Evidence/task25-combat-initial.png            |  Bin 0 -> 504752 bytes
+ Docs/Evidence/task25-combat-tests.json             | 1069 +++++++
+ Docs/Evidence/task25-editor-pie.txt                | 3113 ++++++++++++++++++++
+ Docs/Evidence/task25-projectfiles.txt              |  Bin 0 -> 18304 bytes
+ Docs/Evidence/task25-summary.json                  | 1065 +++++++
+ Docs/Project-Master-Board.html                     |  285 +-
+ README.md                                          |   78 +-
+ .../NineHeavensRPG/Characters/NHRPGCharacter.cpp   |    7 +
+ Source/NineHeavensRPG/Characters/NHRPGCharacter.h  |   13 +
+ .../Characters/NHRPGTrainingDummy.cpp              |  244 ++
+ .../NineHeavensRPG/Characters/NHRPGTrainingDummy.h |  114 +
+ .../NineHeavensRPG/Combat/NHRPGCombatComponent.cpp |  219 ++
+ .../NineHeavensRPG/Combat/NHRPGCombatComponent.h   |  148 +
+ Source/NineHeavensRPG/Combat/NHRPGCombatTypes.h    |   76 +
+ .../Components/NHRPGAttributeComponent.cpp         |   43 +
+ .../Components/NHRPGAttributeComponent.h           |    9 +
+ .../Systems/NHRPGPlayerController.cpp              |   47 +
+ .../NineHeavensRPG/Systems/NHRPGPlayerController.h |   14 +
+ .../UI/NHRPGDummyHealthBarWidget.cpp               |  138 +
+ .../NineHeavensRPG/UI/NHRPGDummyHealthBarWidget.h  |   62 +
+ Source/NineHeavensRPG/UI/NHRPGSkillBarWidget.cpp   |   17 +-
+ 37 files changed, 6888 insertions(+), 333 deletions(-)
+ create mode 100644 Content/NineHeavensRPG/Characters/Dummy/BP_NHRPG_TrainingDummy.uasset
+ create mode 100644 Content/NineHeavensRPG/Input/Actions/IA_Attack.uasset
+ create mode 100644 Content/NineHeavensRPG/Input/IMC_NHRPG_Combat.uasset
+ create mode 100644 Content/NineHeavensRPG/Maps/MAP_NHRPG_CombatTest.umap
+ create mode 100644 Content/NineHeavensRPG/Materials/M_NHRPG_CombatFloor.uasset
+ create mode 100644 Content/NineHeavensRPG/Materials/M_NHRPG_CombatWall.uasset
+ create mode 100644 Content/NineHeavensRPG/Materials/M_NHRPG_TrainingDummy.uasset
+ create mode 100644 Content/NineHeavensRPG/UI/HUD/WBP_NHRPG_DummyHealthBar.uasset
+ create mode 100644 Docs/Evidence/task25-assets.json
+ create mode 100644 Docs/Evidence/task25-build-editor.txt
+ create mode 100644 Docs/Evidence/task25-combat-defeated.png
+ create mode 100644 Docs/Evidence/task25-combat-hit-80.png
+ create mode 100644 Docs/Evidence/task25-combat-initial.png
+ create mode 100644 Docs/Evidence/task25-combat-tests.json
+ create mode 100644 Docs/Evidence/task25-editor-pie.txt
+ create mode 100644 Docs/Evidence/task25-projectfiles.txt
+ create mode 100644 Docs/Evidence/task25-summary.json
+ create mode 100644 Source/NineHeavensRPG/Characters/NHRPGTrainingDummy.cpp
+ create mode 100644 Source/NineHeavensRPG/Characters/NHRPGTrainingDummy.h
+ create mode 100644 Source/NineHeavensRPG/Combat/NHRPGCombatComponent.cpp
+ create mode 100644 Source/NineHeavensRPG/Combat/NHRPGCombatComponent.h
+ create mode 100644 Source/NineHeavensRPG/Combat/NHRPGCombatTypes.h
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGDummyHealthBarWidget.cpp
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGDummyHealthBarWidget.h
+commit 31d3697ac4aad63453fd05af2164db638acae4e4
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 22:49:38 +0800
+
+    feat: 完成基础HUD与暂停菜单系统
+
+
+ Automation_NineHeavensRPG.sln                      |  350 +-
+ .../UI/HUD/WBP_NHRPG_AttributeBars.uasset          |  Bin 0 -> 23368 bytes
+ Content/NineHeavensRPG/UI/HUD/WBP_NHRPG_HUD.uasset |  Bin 0 -> 23625 bytes
+ .../UI/HUD/WBP_NHRPG_SkillBar.uasset               |  Bin 0 -> 23268 bytes
+ .../UI/Menus/WBP_NHRPG_PauseMenu.uasset            |  Bin 0 -> 23294 bytes
+ .../BP_ThirdPersonPlayerController.uasset          |  Bin 21686 -> 22118 bytes
+ Docs/DevelopmentLog.md                             |   58 +
+ Docs/Evidence/task24-assets.json                   |   62 +
+ Docs/Evidence/task24-build-editor.txt              |  Bin 0 -> 5742 bytes
+ Docs/Evidence/task24-editor-pie.txt                | 3772 ++++++++++++++++++++
+ Docs/Evidence/task24-hud-1280x720.png              |  Bin 0 -> 999948 bytes
+ Docs/Evidence/task24-hud-1600x900.png              |  Bin 0 -> 1519774 bytes
+ Docs/Evidence/task24-hud-1920x1080.png             |  Bin 0 -> 2134264 bytes
+ .../task24-hud-changed-state-1920x1080.png         |  Bin 0 -> 2119047 bytes
+ Docs/Evidence/task24-layout-1280x720.json          |  352 ++
+ Docs/Evidence/task24-layout-1600x900.json          |  352 ++
+ Docs/Evidence/task24-layout-1920x1080.json         |  352 ++
+ Docs/Evidence/task24-pause-1920x1080.png           |  Bin 0 -> 1131011 bytes
+ Docs/Evidence/task24-pause-tests.json              |  137 +
+ Docs/Evidence/task24-projectfiles.txt              |  Bin 0 -> 18304 bytes
+ Docs/Evidence/task24-summary.json                  |  382 ++
+ Docs/Evidence/task24-ui-sync.json                  |  645 ++++
+ Docs/Project-Master-Board.html                     |  406 +--
+ README.md                                          |  171 +-
+ .../Components/NHRPGAttributeComponent.cpp         |   16 +
+ .../Components/NHRPGAttributeComponent.h           |    9 +
+ .../Systems/NHRPGPlayerController.cpp              |  240 +-
+ .../NineHeavensRPG/Systems/NHRPGPlayerController.h |   65 +-
+ .../NineHeavensRPG/UI/NHRPGAttributeBarsWidget.cpp |  240 ++
+ .../NineHeavensRPG/UI/NHRPGAttributeBarsWidget.h   |   72 +
+ Source/NineHeavensRPG/UI/NHRPGHUDWidget.cpp        |  113 +
+ Source/NineHeavensRPG/UI/NHRPGHUDWidget.h          |   67 +
+ Source/NineHeavensRPG/UI/NHRPGPauseMenuWidget.cpp  |  136 +
+ Source/NineHeavensRPG/UI/NHRPGPauseMenuWidget.h    |   63 +
+ Source/NineHeavensRPG/UI/NHRPGSkillBarWidget.cpp   |  113 +
+ Source/NineHeavensRPG/UI/NHRPGSkillBarWidget.h     |   49 +
+ Source/NineHeavensRPG/UI/NHRPGUIHelpers.h          |  175 +
+ 37 files changed, 7949 insertions(+), 448 deletions(-)
+ create mode 100644 Content/NineHeavensRPG/UI/HUD/WBP_NHRPG_AttributeBars.uasset
+ create mode 100644 Content/NineHeavensRPG/UI/HUD/WBP_NHRPG_HUD.uasset
+ create mode 100644 Content/NineHeavensRPG/UI/HUD/WBP_NHRPG_SkillBar.uasset
+ create mode 100644 Content/NineHeavensRPG/UI/Menus/WBP_NHRPG_PauseMenu.uasset
+ create mode 100644 Docs/Evidence/task24-assets.json
+ create mode 100644 Docs/Evidence/task24-build-editor.txt
+ create mode 100644 Docs/Evidence/task24-editor-pie.txt
+ create mode 100644 Docs/Evidence/task24-hud-1280x720.png
+ create mode 100644 Docs/Evidence/task24-hud-1600x900.png
+ create mode 100644 Docs/Evidence/task24-hud-1920x1080.png
+ create mode 100644 Docs/Evidence/task24-hud-changed-state-1920x1080.png
+ create mode 100644 Docs/Evidence/task24-layout-1280x720.json
+ create mode 100644 Docs/Evidence/task24-layout-1600x900.json
+ create mode 100644 Docs/Evidence/task24-layout-1920x1080.json
+ create mode 100644 Docs/Evidence/task24-pause-1920x1080.png
+ create mode 100644 Docs/Evidence/task24-pause-tests.json
+ create mode 100644 Docs/Evidence/task24-projectfiles.txt
+ create mode 100644 Docs/Evidence/task24-summary.json
+ create mode 100644 Docs/Evidence/task24-ui-sync.json
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGAttributeBarsWidget.cpp
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGAttributeBarsWidget.h
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGHUDWidget.cpp
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGHUDWidget.h
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGPauseMenuWidget.cpp
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGPauseMenuWidget.h
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGSkillBarWidget.cpp
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGSkillBarWidget.h
+ create mode 100644 Source/NineHeavensRPG/UI/NHRPGUIHelpers.h
+commit 6691df9022a1aac5e8f7a5de1a52e726ed6b41b8
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 22:21:10 +0800
+
+    feat: 完成玩家角色模型与基础动画系统
+
+
+ .../AnimationBlueprints/ABP_NHRPGCharacter.uasset  |   Bin 0 -> 395812 bytes
+ .../Player/BlendSpaces/BS_NHRPG_Locomotion.uasset  |   Bin 0 -> 54483 bytes
+ .../Blueprints/BP_ThirdPersonCharacter.uasset      |   Bin 55225 -> 55256 bytes
+ Docs/DevelopmentLog.md                             |    61 +
+ Docs/Evidence/task23-animation-graphs.json         |    13 +
+ Docs/Evidence/task23-animations.json               | 14882 +++++++++++++++++++
+ Docs/Evidence/task23-asset-build.json              |    18 +
+ Docs/Evidence/task23-build-editor.txt              |   Bin 0 -> 5798 bytes
+ Docs/Evidence/task23-editor-pie.txt                |  2992 ++++
+ .../Evidence/task23-official-asset-inspection.json |   193 +
+ Docs/Evidence/task23-pie-idle.png                  |   Bin 0 -> 747806 bytes
+ Docs/Evidence/task23-summary.json                  |   353 +
+ Docs/Project-Master-Board.html                     |   342 +
+ Docs/Task-2.3-Progress.html                        |   120 +
+ README.md                                          |   100 +-
+ .../NineHeavensRPG/Characters/NHRPGCharacter.cpp   |    21 +
+ Source/NineHeavensRPG/Characters/NHRPGCharacter.h  |     6 +
+ 17 files changed, 19095 insertions(+), 6 deletions(-)
+ create mode 100644 Content/NineHeavensRPG/Characters/Player/AnimationBlueprints/ABP_NHRPGCharacter.uasset
+ create mode 100644 Content/NineHeavensRPG/Characters/Player/BlendSpaces/BS_NHRPG_Locomotion.uasset
+ create mode 100644 Docs/Evidence/task23-animation-graphs.json
+ create mode 100644 Docs/Evidence/task23-animations.json
+ create mode 100644 Docs/Evidence/task23-asset-build.json
+ create mode 100644 Docs/Evidence/task23-build-editor.txt
+ create mode 100644 Docs/Evidence/task23-editor-pie.txt
+ create mode 100644 Docs/Evidence/task23-official-asset-inspection.json
+ create mode 100644 Docs/Evidence/task23-pie-idle.png
+ create mode 100644 Docs/Evidence/task23-summary.json
+ create mode 100644 Docs/Project-Master-Board.html
+ create mode 100644 Docs/Task-2.3-Progress.html
+commit 02d25fabd594eac028da9aea66171c6fc9e15285
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 22:02:43 +0800
+
+    feat: 完成玩家角色基础系统
+
+
+ Automation_NineHeavensRPG.sln                      |  254 +-
+ .../Blueprints/BP_ThirdPersonCharacter.uasset      |  Bin 54802 -> 55225 bytes
+ .../BP_ThirdPersonPlayerController.uasset          |  Bin 21713 -> 21686 bytes
+ Docs/DevelopmentLog.md                             |   88 +
+ Docs/Evidence/task22-attributes.json               |  639 ++++
+ Docs/Evidence/task22-blueprint-reparent.json       |   28 +
+ Docs/Evidence/task22-build-editor.txt              |  Bin 0 -> 5400 bytes
+ Docs/Evidence/task22-camera-limits.json            |   50 +
+ Docs/Evidence/task22-controls.json                 |  814 +++++
+ Docs/Evidence/task22-editor-pie.txt                | 3198 ++++++++++++++++++++
+ Docs/Evidence/task22-pie.png                       |  Bin 0 -> 636183 bytes
+ Docs/Evidence/task22-projectfiles.txt              |  Bin 0 -> 15462 bytes
+ Docs/Evidence/task22-summary.json                  |   95 +
+ Docs/Evidence/task22-wasd.json                     |  123 +
+ README.md                                          |   77 +-
+ .../NineHeavensRPG/Characters/NHRPGCharacter.cpp   |  143 +
+ Source/NineHeavensRPG/Characters/NHRPGCharacter.h  |  116 +
+ .../Components/NHRPGAttributeComponent.cpp         |  253 ++
+ .../Components/NHRPGAttributeComponent.h           |  194 ++
+ .../Systems/NHRPGPlayerController.cpp              |   65 +
+ .../NineHeavensRPG/Systems/NHRPGPlayerController.h |   43 +
+ 21 files changed, 6046 insertions(+), 134 deletions(-)
+ create mode 100644 Docs/Evidence/task22-attributes.json
+ create mode 100644 Docs/Evidence/task22-blueprint-reparent.json
+ create mode 100644 Docs/Evidence/task22-build-editor.txt
+ create mode 100644 Docs/Evidence/task22-camera-limits.json
+ create mode 100644 Docs/Evidence/task22-controls.json
+ create mode 100644 Docs/Evidence/task22-editor-pie.txt
+ create mode 100644 Docs/Evidence/task22-pie.png
+ create mode 100644 Docs/Evidence/task22-projectfiles.txt
+ create mode 100644 Docs/Evidence/task22-summary.json
+ create mode 100644 Docs/Evidence/task22-wasd.json
+ create mode 100644 Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
+ create mode 100644 Source/NineHeavensRPG/Characters/NHRPGCharacter.h
+ create mode 100644 Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
+ create mode 100644 Source/NineHeavensRPG/Components/NHRPGAttributeComponent.h
+ create mode 100644 Source/NineHeavensRPG/Systems/NHRPGPlayerController.cpp
+ create mode 100644 Source/NineHeavensRPG/Systems/NHRPGPlayerController.h
+commit 8046a42d7dd4a78ad4a90e4474a3b9399e37e123
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 21:00:44 +0800
+
+    feat: 完成 NineHeavensRPG 官方第三人称基础工程与验证
+
+
+ .gitignore                                         |  10 +
+ Automation_NineHeavensRPG.sln                      | 274 +++++-----
+ Config/DefaultEngine.ini                           |  73 ++-
+ Config/DefaultGame.ini                             |  12 +-
+ Config/DefaultInput.ini                            |  13 +-
+ Content/Audio/.gitkeep                             |   1 +
+ .../Mannequins/Anims/Death/MM_Death_Back_01.uasset | Bin 0 -> 308880 bytes
+ .../Anims/Death/MM_Death_Front_01.uasset           | Bin 0 -> 308516 bytes
+ .../Anims/Death/MM_Death_Front_02.uasset           | Bin 0 -> 314751 bytes
+ .../Anims/Death/MM_Death_Front_03.uasset           | Bin 0 -> 277478 bytes
+ .../Mannequins/Anims/Death/MM_Death_Left_01.uasset | Bin 0 -> 283231 bytes
+ .../Anims/Death/MM_Death_Right_01.uasset           | Bin 0 -> 302339 bytes
+ .../Mannequins/Anims/Pistol/Aim/AO_Pistol.uasset   | Bin 0 -> 8824 bytes
+ .../Anims/Pistol/Aim/MF_Pistol_Idle_ADS1.uasset    | Bin 0 -> 2056489 bytes
+ .../Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD.uasset     | Bin 0 -> 170203 bytes
+ .../Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU.uasset     | Bin 0 -> 173260 bytes
+ .../Anims/Pistol/Jog/MF_Pistol_Jog_Bwd.uasset      | Bin 0 -> 365135 bytes
+ .../Anims/Pistol/Jog/MF_Pistol_Jog_Bwd_Left.uasset | Bin 0 -> 255387 bytes
+ .../Pistol/Jog/MF_Pistol_Jog_Bwd_Right.uasset      | Bin 0 -> 255329 bytes
+ .../Anims/Pistol/Jog/MF_Pistol_Jog_Fwd.uasset      | Bin 0 -> 432796 bytes
+ .../Anims/Pistol/Jog/MF_Pistol_Jog_Fwd_Left.uasset | Bin 0 -> 309345 bytes
+ .../Pistol/Jog/MF_Pistol_Jog_Fwd_Right.uasset      | Bin 0 -> 309527 bytes
+ .../Anims/Pistol/Jog/MF_Pistol_Jog_Left.uasset     | Bin 0 -> 310960 bytes
+ .../Anims/Pistol/Jog/MF_Pistol_Jog_Right.uasset    | Bin 0 -> 354844 bytes
+ .../Pistol/Jump/MM_Pistol_Jump_Fall_Loop.uasset    | Bin 0 -> 255338 bytes
+ .../Jump/MM_Pistol_Jump_RecoveryAdditive.uasset    | Bin 0 -> 268356 bytes
+ .../Anims/Pistol/Jump/MM_Pistol_Jump_Start.uasset  | Bin 0 -> 144542 bytes
+ .../Anims/Pistol/MF_Pistol_Idle_ADS.uasset         | Bin 0 -> 2068319 bytes
+ .../Anims/Pistol/MM_Pistol_DryFire.uasset          | Bin 0 -> 250601 bytes
+ .../Mannequins/Anims/Pistol/MM_Pistol_Equip.uasset | Bin 0 -> 360966 bytes
+ .../Mannequins/Anims/Pistol/MM_Pistol_Fire.uasset  | Bin 0 -> 186765 bytes
+ .../Anims/Pistol/MM_Pistol_Fire_Montage.uasset     | Bin 0 -> 10119 bytes
+ .../Anims/Pistol/MM_Pistol_Reload.uasset           | Bin 0 -> 479562 bytes
+ .../Anims/Pistol/Walk/MF_Pistol_Walk_Bwd.uasset    | Bin 0 -> 545138 bytes
+ .../Pistol/Walk/MF_Pistol_Walk_Bwd_Left.uasset     | Bin 0 -> 450957 bytes
+ .../Pistol/Walk/MF_Pistol_Walk_Bwd_Right.uasset    | Bin 0 -> 451022 bytes
+ .../Anims/Pistol/Walk/MF_Pistol_Walk_Fwd.uasset    | Bin 0 -> 474209 bytes
+ .../Pistol/Walk/MF_Pistol_Walk_Fwd_Left.uasset     | Bin 0 -> 374604 bytes
+ .../Pistol/Walk/MF_Pistol_Walk_Fwd_Right.uasset    | Bin 0 -> 374748 bytes
+ .../Anims/Pistol/Walk/MF_Pistol_Walk_Left.uasset   | Bin 0 -> 580040 bytes
+ .../Anims/Pistol/Walk/MF_Pistol_Walk_Right.uasset  | Bin 0 -> 498997 bytes
+ .../Mannequins/Anims/Rifle/AIM/AO_Rifle.uasset     | Bin 0 -> 10402 bytes
+ .../Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CC.uasset | Bin 0 -> 94995 bytes
+ .../Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CD.uasset | Bin 0 -> 94882 bytes
+ .../Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CU.uasset | Bin 0 -> 95154 bytes
+ .../Rifle/HitReact/MM_HitReact_Back_Med_01.uasset  | Bin 0 -> 252342 bytes
+ .../Rifle/HitReact/MM_HitReact_Front_Hvy_01.uasset | Bin 0 -> 247961 bytes
+ .../Rifle/HitReact/MM_HitReact_Front_Lgt_01.uasset | Bin 0 -> 224756 bytes
+ .../Rifle/HitReact/MM_HitReact_Front_Lgt_02.uasset | Bin 0 -> 238345 bytes
+ .../Rifle/HitReact/MM_HitReact_Front_Lgt_03.uasset | Bin 0 -> 281622 bytes
+ .../Rifle/HitReact/MM_HitReact_Front_Lgt_04.uasset | Bin 0 -> 318893 bytes
+ .../Rifle/HitReact/MM_HitReact_Front_Med_01.uasset | Bin 0 -> 225043 bytes
+ .../Rifle/HitReact/MM_HitReact_Front_Med_02.uasset | Bin 0 -> 234402 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Bwd.uasset        | Bin 0 -> 582054 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Bwd_Left.uasset   | Bin 0 -> 458365 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Bwd_Right.uasset  | Bin 0 -> 458272 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Fwd.uasset        | Bin 0 -> 516328 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Fwd_Left.uasset   | Bin 0 -> 384314 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Fwd_Right.uasset  | Bin 0 -> 384322 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Left.uasset       | Bin 0 -> 296415 bytes
+ .../Anims/Rifle/Jog/MF_Rifle_Jog_Right.uasset      | Bin 0 -> 420984 bytes
+ .../Anims/Rifle/Jump/MM_Rifle_Jump_Apex.uasset     | Bin 0 -> 228355 bytes
+ .../Rifle/Jump/MM_Rifle_Jump_Fall_Land.uasset      | Bin 0 -> 179028 bytes
+ .../Rifle/Jump/MM_Rifle_Jump_Fall_Loop.uasset      | Bin 0 -> 645680 bytes
+ .../Jump/MM_Rifle_Jump_RecoveryAdditive.uasset     | Bin 0 -> 294517 bytes
+ .../Anims/Rifle/Jump/MM_Rifle_Jump_Start.uasset    | Bin 0 -> 146783 bytes
+ .../Rifle/Jump/MM_Rifle_Jump_Start_Loop.uasset     | Bin 0 -> 441727 bytes
+ .../Anims/Rifle/MF_Rifle_Idle_ADS.uasset           | Bin 0 -> 1700234 bytes
+ .../Mannequins/Anims/Rifle/MM_Rifle_DryFire.uasset | Bin 0 -> 249623 bytes
+ .../Mannequins/Anims/Rifle/MM_Rifle_Equip.uasset   | Bin 0 -> 416648 bytes
+ .../Mannequins/Anims/Rifle/MM_Rifle_Fire.uasset    | Bin 0 -> 184600 bytes
+ .../Mannequins/Anims/Rifle/MM_Rifle_Reload.uasset  | Bin 0 -> 547351 bytes
+ .../Anims/Rifle/Walk/MF_Rifle_Walk_Bwd.uasset      | Bin 0 -> 449720 bytes
+ .../Anims/Rifle/Walk/MF_Rifle_Walk_Bwd_Left.uasset | Bin 0 -> 332682 bytes
+ .../Rifle/Walk/MF_Rifle_Walk_Bwd_Right.uasset      | Bin 0 -> 332577 bytes
+ .../Anims/Rifle/Walk/MF_Rifle_Walk_Fwd.uasset      | Bin 0 -> 490267 bytes
+ .../Anims/Rifle/Walk/MF_Rifle_Walk_Fwd_Left.uasset | Bin 0 -> 384794 bytes
+ .../Rifle/Walk/MF_Rifle_Walk_Fwd_Right.uasset      | Bin 0 -> 384793 bytes
+ .../Anims/Rifle/Walk/MF_Rifle_Walk_Left.uasset     | Bin 0 -> 453120 bytes
+ .../Anims/Rifle/Walk/MF_Rifle_Walk_Right.uasset    | Bin 0 -> 510650 bytes
+ .../Mannequins/Anims/Unarmed/ABP_Unarmed.uasset    | Bin 0 -> 385911 bytes
+ .../Anims/Unarmed/Attack/MM_Attack_01.uasset       | Bin 0 -> 757637 bytes
+ .../Anims/Unarmed/Attack/MM_Attack_02.uasset       | Bin 0 -> 661409 bytes
+ .../Anims/Unarmed/Attack/MM_Attack_03.uasset       | Bin 0 -> 1036132 bytes
+ .../Anims/Unarmed/Attack/MM_ChargedAttack.uasset   | Bin 0 -> 1057890 bytes
+ .../Anims/Unarmed/BS_Idle_Walk_Run.uasset          | Bin 0 -> 52333 bytes
+ .../Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd.uasset    | Bin 0 -> 483265 bytes
+ .../Unarmed/Jog/MF_Unarmed_Jog_Bwd_Left.uasset     | Bin 0 -> 417528 bytes
+ .../Unarmed/Jog/MF_Unarmed_Jog_Bwd_Right.uasset    | Bin 0 -> 417530 bytes
+ .../Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.uasset    | Bin 0 -> 531789 bytes
+ .../Unarmed/Jog/MF_Unarmed_Jog_Fwd_Left.uasset     | Bin 0 -> 466995 bytes
+ .../Unarmed/Jog/MF_Unarmed_Jog_Fwd_Right.uasset    | Bin 0 -> 467310 bytes
+ .../Anims/Unarmed/Jog/MF_Unarmed_Jog_Left.uasset   | Bin 0 -> 487864 bytes
+ .../Anims/Unarmed/Jog/MF_Unarmed_Jog_Right.uasset  | Bin 0 -> 521907 bytes
+ .../Mannequins/Anims/Unarmed/Jump/MM_Dash.uasset   | Bin 0 -> 663135 bytes
+ .../Anims/Unarmed/Jump/MM_Fall_Loop.uasset         | Bin 0 -> 925351 bytes
+ .../Mannequins/Anims/Unarmed/Jump/MM_Jump.uasset   | Bin 0 -> 403730 bytes
+ .../Mannequins/Anims/Unarmed/Jump/MM_Land.uasset   | Bin 0 -> 410017 bytes
+ .../Anims/Unarmed/Jump/MM_WallJump.uasset          | Bin 0 -> 409179 bytes
+ .../Mannequins/Anims/Unarmed/MM_Idle.uasset        | Bin 0 -> 1436554 bytes
+ .../Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd.uasset  | Bin 0 -> 606821 bytes
+ .../Unarmed/Walk/MF_Unarmed_Walk_Bwd_Left.uasset   | Bin 0 -> 537758 bytes
+ .../Unarmed/Walk/MF_Unarmed_Walk_Bwd_Right.uasset  | Bin 0 -> 537632 bytes
+ .../Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd.uasset  | Bin 0 -> 475783 bytes
+ .../Unarmed/Walk/MF_Unarmed_Walk_Fwd_Left.uasset   | Bin 0 -> 411535 bytes
+ .../Unarmed/Walk/MF_Unarmed_Walk_Fwd_Right.uasset  | Bin 0 -> 411529 bytes
+ .../Anims/Unarmed/Walk/MF_Unarmed_Walk_Left.uasset | Bin 0 -> 486552 bytes
+ .../Unarmed/Walk/MF_Unarmed_Walk_Right.uasset      | Bin 0 -> 491934 bytes
+ .../Mannequins/Materials/M_Mannequin.uasset        | Bin 0 -> 59292 bytes
+ .../Materials/Manny/MI_Manny_01_New.uasset         | Bin 0 -> 17963 bytes
+ .../Materials/Manny/MI_Manny_02_New.uasset         | Bin 0 -> 18706 bytes
+ .../Mannequins/Materials/Quinn/MI_Quinn_01.uasset  | Bin 0 -> 11184 bytes
+ .../Mannequins/Materials/Quinn/MI_Quinn_02.uasset  | Bin 0 -> 10718 bytes
+ .../Mannequins/Meshes/SKM_Manny_Simple.uasset      | Bin 0 -> 15825101 bytes
+ .../Mannequins/Meshes/SKM_Quinn_Simple.uasset      | Bin 0 -> 16252577 bytes
+ .../Mannequins/Meshes/SK_Mannequin.uasset          | Bin 0 -> 191198 bytes
+ .../Mannequins/Rigs/CR_Mannequin_Body.uasset       | Bin 0 -> 17057558 bytes
+ .../Mannequins/Rigs/CR_Mannequin_FootIK.uasset     | Bin 0 -> 498698 bytes
+ .../Mannequins/Rigs/CR_Mannequin_Procedural.uasset | Bin 0 -> 2575944 bytes
+ .../Characters/Mannequins/Rigs/PA_Mannequin.uasset | Bin 0 -> 301538 bytes
+ .../Mannequins/Textures/Manny/T_Manny_01_BN.uasset | Bin 0 -> 1422785 bytes
+ .../Mannequins/Textures/Manny/T_Manny_01_D.uasset  | Bin 0 -> 699555 bytes
+ .../Textures/Manny/T_Manny_01_MRA.uasset           | Bin 0 -> 712594 bytes
+ .../Mannequins/Textures/Manny/T_Manny_02_BN.uasset | Bin 0 -> 20999487 bytes
+ .../Mannequins/Textures/Manny/T_Manny_02_D.uasset  | Bin 0 -> 1036712 bytes
+ .../Textures/Manny/T_Manny_02_MRA.uasset           | Bin 0 -> 1059559 bytes
+ .../Mannequins/Textures/Manny/T_Manny_02_N.uasset  | Bin 0 -> 1680197 bytes
+ .../Mannequins/Textures/Quinn/T_Quinn_01_D.uasset  | Bin 0 -> 674768 bytes
+ .../Textures/Quinn/T_Quinn_01_MRA.uasset           | Bin 0 -> 791597 bytes
+ .../Mannequins/Textures/Quinn/T_Quinn_01_N.uasset  | Bin 0 -> 1263741 bytes
+ .../Mannequins/Textures/Quinn/T_Quinn_02_D.uasset  | Bin 0 -> 943331 bytes
+ .../Textures/Quinn/T_Quinn_02_MRA.uasset           | Bin 0 -> 974099 bytes
+ .../Mannequins/Textures/Quinn/T_Quinn_02_N.uasset  | Bin 0 -> 1524635 bytes
+ .../Mannequins/Textures/Shared/T_UE_Logo_M.uasset  | Bin 0 -> 59927 bytes
+ Content/Effects/.gitkeep                           |   1 +
+ Content/Environment/.gitkeep                       |   1 +
+ Content/Gameplay/.gitkeep                          |   1 +
+ Content/Input/Actions/IA_Jump.uasset               | Bin 0 -> 1695 bytes
+ Content/Input/Actions/IA_Look.uasset               | Bin 0 -> 1385 bytes
+ Content/Input/Actions/IA_MouseLook.uasset          | Bin 0 -> 1410 bytes
+ Content/Input/Actions/IA_Move.uasset               | Bin 0 -> 1385 bytes
+ Content/Input/IMC_Default.uasset                   | Bin 0 -> 7787 bytes
+ Content/Input/IMC_MouseLook.uasset                 | Bin 0 -> 2521 bytes
+ Content/Input/Touch/BPI_TouchInterface.uasset      | Bin 0 -> 16393 bytes
+ Content/Input/Touch/UI_Thumbstick.uasset           | Bin 0 -> 228328 bytes
+ Content/Input/Touch/UI_TouchSimple.uasset          | Bin 0 -> 70301 bytes
+ .../Interactable/Door/BP_DoorFrame.uasset          | Bin 0 -> 448616 bytes
+ .../Interactable/Door/Meshes/SM_Door.uasset        | Bin 0 -> 59267 bytes
+ .../Door/Meshes/SM_DoorFrame_Corner.uasset         | Bin 0 -> 86885 bytes
+ .../Door/Meshes/SM_DoorFrame_Edge.uasset           | Bin 0 -> 69088 bytes
+ .../JumpPad/Assets/Materials/MI_GlowNT.uasset      | Bin 0 -> 4145 bytes
+ .../JumpPad/Assets/Materials/M_GradientGlow.uasset | Bin 0 -> 17587 bytes
+ .../JumpPad/Assets/Materials/M_SimpleGlow.uasset   | Bin 0 -> 15213 bytes
+ .../JumpPad/Assets/Meshes/SM_CircularBand.uasset   | Bin 0 -> 70608 bytes
+ .../JumpPad/Assets/Meshes/SM_CircularGlow.uasset   | Bin 0 -> 71705 bytes
+ .../Interactable/JumpPad/Assets/NS_JumpPad.uasset  | Bin 0 -> 795908 bytes
+ .../Interactable/JumpPad/BP_JumpPad.uasset         | Bin 0 -> 92487 bytes
+ .../Target/Assets/SM_TargetBaseMesh.uasset         | Bin 0 -> 283425 bytes
+ .../Interactable/Target/BP_WobbleTarget.uasset     | Bin 0 -> 45551 bytes
+ .../LevelPrototyping/Materials/MF_ProcGrid.uasset  | Bin 0 -> 49820 bytes
+ .../Materials/MI_DefaultColorway.uasset            | Bin 0 -> 9260 bytes
+ .../Materials/MI_PrototypeGrid_Gray.uasset         | Bin 0 -> 13121 bytes
+ .../Materials/MI_PrototypeGrid_Gray_02.uasset      | Bin 0 -> 11922 bytes
+ .../Materials/MI_PrototypeGrid_Gray_Round.uasset   | Bin 0 -> 11413 bytes
+ .../Materials/MI_PrototypeGrid_TopDark.uasset      | Bin 0 -> 11957 bytes
+ .../LevelPrototyping/Materials/M_FlatCol.uasset    | Bin 0 -> 11771 bytes
+ .../Materials/M_PrototypeGrid.uasset               | Bin 0 -> 79863 bytes
+ .../LevelPrototyping/Meshes/SM_ChamferCube.uasset  | Bin 0 -> 128849 bytes
+ Content/LevelPrototyping/Meshes/SM_Cube.uasset     | Bin 0 -> 18279 bytes
+ Content/LevelPrototyping/Meshes/SM_Cylinder.uasset | Bin 0 -> 193636 bytes
+ Content/LevelPrototyping/Meshes/SM_Plane.uasset    | Bin 0 -> 15581 bytes
+ .../Meshes/SM_QuarterCylinder.uasset               | Bin 0 -> 135087 bytes
+ .../Meshes/SM_QuarterCylinderOuter.uasset          | Bin 0 -> 79741 bytes
+ Content/LevelPrototyping/Meshes/SM_Ramp.uasset     | Bin 0 -> 18690 bytes
+ .../Textures/T_GridChecker_A.uasset                | Bin 0 -> 9600 bytes
+ .../Blueprints/BP_ThirdPersonCharacter.uasset      | Bin 0 -> 54802 bytes
+ .../Blueprints/BP_ThirdPersonGameMode.uasset       | Bin 0 -> 21794 bytes
+ .../BP_ThirdPersonPlayerController.uasset          | Bin 0 -> 21713 bytes
+ Content/ThirdPerson/Lvl_ThirdPerson.umap           | Bin 0 -> 12330 bytes
+ Content/ThirdPerson/MI_ThirdPersonColWay.uasset    | Bin 0 -> 9301 bytes
+ Content/UI/.gitkeep                                |   1 +
+ .../0/9R/UKIMD8EYGPZFS8OC6GX24A.uasset             | Bin 0 -> 4665 bytes
+ .../1/EU/X5MT1GOX9C5UUGZAKRVC3R.uasset             | Bin 0 -> 4373 bytes
+ .../1/K3/79QZQ7KG2RXNWMD6RSPKUM.uasset             | Bin 0 -> 4371 bytes
+ .../1/KL/UYSRPQ5SOYIFVLEQINPH31.uasset             | Bin 0 -> 4569 bytes
+ .../1/MV/2U2IE6JXO1320Q32RJQKSE.uasset             | Bin 0 -> 4727 bytes
+ .../1/X5/JDOWWCJ7DZVSHT4Y29GQ4D.uasset             | Bin 0 -> 4373 bytes
+ .../2/AM/9YGDW7FMEY1CZD31VUYO11.uasset             | Bin 0 -> 5271 bytes
+ .../2/AX/QEPSHOMS1K2ANUR3LXWOJM.uasset             | Bin 0 -> 4665 bytes
+ .../2/TV/DYUIEBPX2N8UFXT326WX2O.uasset             | Bin 0 -> 4721 bytes
+ .../2/V0/9XTUAMN5S6UUCFB5K0ZGZM.uasset             | Bin 0 -> 4667 bytes
+ .../3/0N/NTRPN55OWWUSD03K29ZOSH.uasset             | Bin 0 -> 3982 bytes
+ .../3/C5/3LNK9WKCBL4YVMWIBXQZ1I.uasset             | Bin 0 -> 4699 bytes
+ .../3/D3/XWEMBL7KZTNQP83W1KTMXE.uasset             | Bin 0 -> 4427 bytes
+ .../3/E2/L159AMTR83MORHTF2GEOKE.uasset             | Bin 0 -> 4699 bytes
+ .../3/L5/790AP8RYBMX9YBLGTW6WE6.uasset             | Bin 0 -> 4373 bytes
+ .../4/CQ/I205QOSSXONYWBP69RVMVA.uasset             | Bin 0 -> 4585 bytes
+ .../5/25/3IO0LF8AOO4YLSEAEN2JO1.uasset             | Bin 0 -> 4667 bytes
+ .../5/9M/BJR5SDQDQW7QDFFPNUUMNX.uasset             | Bin 0 -> 4699 bytes
+ .../5/KG/ETKAO35ANVW90XFH3J8GJ2.uasset             | Bin 0 -> 4257 bytes
+ .../5/W9/ZAAGYIUQZ2W6WEO3HPXAX7.uasset             | Bin 0 -> 4259 bytes
+ .../6/3C/KAT90QYQLFOHNMOF9BEDZK.uasset             | Bin 0 -> 4665 bytes
+ .../6/8I/HFL05AWIVBP8M8UXTV4H5K.uasset             | Bin 0 -> 4259 bytes
+ .../6/G9/77SUGCMHUBU5E7FP1DLCVD.uasset             | Bin 0 -> 4727 bytes
+ .../6/UK/OT5UOZ3WBJ9P30TU3DBDEK.uasset             | Bin 0 -> 4665 bytes
+ .../6/XM/SN8KJL01L24VVIYC52MNFR.uasset             | Bin 0 -> 4665 bytes
+ .../6/YB/C5UDZYKFL5M0YW62JXMPIZ.uasset             | Bin 0 -> 4665 bytes
+ .../7/GV/W5DNM2FP1ON7VGU0C2BGMV.uasset             | Bin 0 -> 4665 bytes
+ .../7/JD/OCW0UZT4ANZZD9YHEAOMAP.uasset             | Bin 0 -> 4665 bytes
+ .../7/O7/IHUOIGG1MW1YZY097JJ8O7.uasset             | Bin 0 -> 4427 bytes
+ .../7/XU/RW3P9HUUCOCG5TL3TPG6XF.uasset             | Bin 0 -> 4371 bytes
+ .../8/0N/1OONKTGJMLVBN21M6JE59I.uasset             | Bin 0 -> 4699 bytes
+ .../8/7A/C0UVMH95QVQO1KMTVK7MSB.uasset             | Bin 0 -> 4373 bytes
+ .../8/HN/XXZLD30WH49IXWEHJXSVAR.uasset             | Bin 0 -> 4373 bytes
+ .../8/VS/XX060WNO6GEZU5BZQCLZPP.uasset             | Bin 0 -> 5152 bytes
+ .../8/WI/FHUVUALB8C8XRJ0PY9XXTI.uasset             | Bin 0 -> 4727 bytes
+ .../8/XH/SKCKQTQDTE8ZNW6C0FCBRO.uasset             | Bin 0 -> 4699 bytes
+ .../9/5G/29Z6AXUGZPZ0CXHLK2DICG.uasset             | Bin 0 -> 3143 bytes
+ .../9/6V/AV0JKCFBVPU58UEBGB0GC0.uasset             | Bin 0 -> 4665 bytes
+ .../9/EE/OCR348BHEJWLHO72TR249H.uasset             | Bin 0 -> 4427 bytes
+ .../9/LX/1K6D4FIEJMOF50LSVJKFMP.uasset             | Bin 0 -> 2530 bytes
+ .../9/UM/1F7R5WQFM2D9KH7A94JFBU.uasset             | Bin 0 -> 4721 bytes
+ .../A/3J/Q8CQM512VVS7UZZW0KQRSV.uasset             | Bin 0 -> 4721 bytes
+ .../A/8N/4L4W0MLV9WFUGRTMUBLBOP.uasset             | Bin 0 -> 4373 bytes
+ .../A/BN/LKN4IB4C3UPW62GHBEKTIW.uasset             | Bin 0 -> 4665 bytes
+ .../A/IP/MGVQPE8M923OBBJLZBI1PC.uasset             | Bin 0 -> 4719 bytes
+ .../B/0L/IL99N1JAI1J4A2DFQBQL53.uasset             | Bin 0 -> 4667 bytes
+ .../B/2F/XTDQUHCYJJV6JCH4OJSVLG.uasset             | Bin 0 -> 4545 bytes
+ .../B/HX/PES0ONLF01PSQTJCC5USD2.uasset             | Bin 0 -> 4259 bytes
+ .../B/P1/LRQT09TOYHOXK9DY22EIKE.uasset             | Bin 0 -> 4551 bytes
+ .../B/RX/297QBXCKTP06G7NIHIULK4.uasset             | Bin 0 -> 4427 bytes
+ .../C/27/6ZCCZ1F7ZO6DM3C8OLVGTF.uasset             | Bin 0 -> 4699 bytes
+ .../C/EE/HZ5WNBFZRJYQPUA6X8TVVT.uasset             | Bin 0 -> 3911 bytes
+ .../C/HY/Q7CPP7VHOXBAMAJI90W626.uasset             | Bin 0 -> 4594 bytes
+ .../D/13/EPTYZCFZWXT7Z7XYKZ88XK.uasset             | Bin 0 -> 4699 bytes
+ .../D/50/395Y4QE4IIEWI3KSE3SB6L.uasset             | Bin 0 -> 4721 bytes
+ .../D/8U/VKFLMM0CV8ZCC0P3TQGTTM.uasset             | Bin 0 -> 4373 bytes
+ .../D/AY/KLCRMXKI9WR2P0GDY96C36.uasset             | Bin 0 -> 3788 bytes
+ .../D/K5/NQBPXM7AM8N39CBW4ZT57P.uasset             | Bin 0 -> 4824 bytes
+ .../D/M3/6T1XG4EDG4ZEE1U9HMYL4C.uasset             | Bin 0 -> 4371 bytes
+ .../D/MG/EDRUPW3EOYDDSI6HNSIVT1.uasset             | Bin 0 -> 4659 bytes
+ .../D/RI/R8L7GQXCHQGMMKBPTBJTNA.uasset             | Bin 0 -> 2401 bytes
+ .../E/96/RFQP83S9K0LC7IW8CXS6C0.uasset             | Bin 0 -> 3690 bytes
+ .../E/JR/W7S9610Y7RWELGF93FZYAE.uasset             | Bin 0 -> 4373 bytes
+ .../E/SS/QXUZ4IXFNKHCYFWERA1HQA.uasset             | Bin 0 -> 4257 bytes
+ .../F/4G/TYFCMQ9MC435YW6FZBF5FS.uasset             | Bin 0 -> 11309 bytes
+ .../0/TQ/1UP2MCOIYXC0GTW985R4K0.uasset             | Bin 0 -> 1867 bytes
+ .../5/TX/O6OLZU4WSCI3YRJS922SWL.uasset             | Bin 0 -> 1863 bytes
+ Docs/DevelopmentLog.md                             | 217 +++++---
+ Docs/Evidence/pie-01-idle.png                      | Bin 0 -> 647422 bytes
+ Docs/Evidence/pie-02-moved-camera.png              | Bin 0 -> 763074 bytes
+ Docs/Evidence/pie-03-after-formal-tests.png        | Bin 0 -> 652646 bytes
+ Docs/Evidence/pie-04-final-after-tests.png         | Bin 0 -> 647651 bytes
+ Docs/Evidence/pie-runtime-settings.json            |   9 +
+ Docs/Evidence/pie-verification.json                | 212 ++++++++
+ Docs/Task-2.1-Progress.html                        | 480 +++++++++++++++++
+ Docs/Task-2.1-Progress.md                          | 150 ++++--
+ NineHeavensRPG.sln                                 | 585 ---------------------
+ NineHeavensRPG.slnx                                | 132 -----
+ NineHeavensRPG.uproject                            |  35 +-
+ README.md                                          | 250 ++++++---
+ Scripts/Save-PieScreenshot.ps1                     |  44 ++
+ Scripts/UnrealMcp.ps1                              | 136 +++++
+ Scripts/VerifyThirdPersonPIE.py                    | 154 ++++++
+ Scripts/mcp_pie_snapshot.py                        |  75 +++
+ .../Characters/ThirdPersonCharacter.cpp            | 191 ++-----
+ .../Characters/ThirdPersonCharacter.h              | 117 ++---
+ Source/NineHeavensRPG/NineHeavensRPG.build.cs      |  11 +-
+ Source/NineHeavensRPG/NineHeavensRPG.cpp           |   4 +-
+ Source/NineHeavensRPG/NineHeavensRPG.h             |   5 +-
+ .../NineHeavensRPG/Systems/ThirdPersonGameMode.cpp |   6 +-
+ .../NineHeavensRPG/Systems/ThirdPersonGameMode.h   |  13 +-
+ .../Systems/ThirdPersonPlayerController.cpp        |  64 +++
+ .../Systems/ThirdPersonPlayerController.h          |  51 ++
+ 274 files changed, 2020 insertions(+), 1308 deletions(-)
+ create mode 100644 Content/Audio/.gitkeep
+ create mode 100644 Content/Characters/Mannequins/Anims/Death/MM_Death_Back_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Death/MM_Death_Front_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Death/MM_Death_Front_02.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Death/MM_Death_Front_03.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Death/MM_Death_Left_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Death/MM_Death_Right_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Aim/AO_Pistol.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS1.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CD.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Aim/MF_Pistol_Idle_ADS_AO_CU.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Bwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Bwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Bwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Fwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Fwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Fwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jog/MF_Pistol_Jog_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jump/MM_Pistol_Jump_Fall_Loop.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jump/MM_Pistol_Jump_RecoveryAdditive.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Jump/MM_Pistol_Jump_Start.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/MF_Pistol_Idle_ADS.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/MM_Pistol_DryFire.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/MM_Pistol_Equip.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/MM_Pistol_Fire.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/MM_Pistol_Fire_Montage.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/MM_Pistol_Reload.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Bwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Bwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Bwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Fwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Fwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Fwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Pistol/Walk/MF_Pistol_Walk_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/AIM/AO_Rifle.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CC.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CD.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/AIM/MM_Rifle_Idle_ADS_AO_CU.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Back_Med_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Hvy_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_02.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_03.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Lgt_04.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Med_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/HitReact/MM_HitReact_Front_Med_02.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Bwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Bwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Bwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Fwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Fwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Fwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jog/MF_Rifle_Jog_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Apex.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Fall_Land.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Fall_Loop.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_RecoveryAdditive.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Start.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Jump/MM_Rifle_Jump_Start_Loop.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/MF_Rifle_Idle_ADS.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/MM_Rifle_DryFire.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/MM_Rifle_Equip.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/MM_Rifle_Fire.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/MM_Rifle_Reload.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Bwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Bwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Bwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Fwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Fwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Fwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Rifle/Walk/MF_Rifle_Walk_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Left.uasset
+ create mode 100644 Content/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Right.uasset
+ create mode 100644 Content/Characters/Mannequins/Materials/M_Mannequin.uasset
+ create mode 100644 Content/Characters/Mannequins/Materials/Manny/MI_Manny_01_New.uasset
+ create mode 100644 Content/Characters/Mannequins/Materials/Manny/MI_Manny_02_New.uasset
+ create mode 100644 Content/Characters/Mannequins/Materials/Quinn/MI_Quinn_01.uasset
+ create mode 100644 Content/Characters/Mannequins/Materials/Quinn/MI_Quinn_02.uasset
+ create mode 100644 Content/Characters/Mannequins/Meshes/SKM_Manny_Simple.uasset
+ create mode 100644 Content/Characters/Mannequins/Meshes/SKM_Quinn_Simple.uasset
+ create mode 100644 Content/Characters/Mannequins/Meshes/SK_Mannequin.uasset
+ create mode 100644 Content/Characters/Mannequins/Rigs/CR_Mannequin_Body.uasset
+ create mode 100644 Content/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.uasset
+ create mode 100644 Content/Characters/Mannequins/Rigs/CR_Mannequin_Procedural.uasset
+ create mode 100644 Content/Characters/Mannequins/Rigs/PA_Mannequin.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Manny/T_Manny_01_BN.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Manny/T_Manny_01_D.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Manny/T_Manny_01_MRA.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Manny/T_Manny_02_BN.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Manny/T_Manny_02_D.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Manny/T_Manny_02_MRA.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Manny/T_Manny_02_N.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_D.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_MRA.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_N.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_MRA.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_N.uasset
+ create mode 100644 Content/Characters/Mannequins/Textures/Shared/T_UE_Logo_M.uasset
+ create mode 100644 Content/Effects/.gitkeep
+ create mode 100644 Content/Environment/.gitkeep
+ create mode 100644 Content/Gameplay/.gitkeep
+ create mode 100644 Content/Input/Actions/IA_Jump.uasset
+ create mode 100644 Content/Input/Actions/IA_Look.uasset
+ create mode 100644 Content/Input/Actions/IA_MouseLook.uasset
+ create mode 100644 Content/Input/Actions/IA_Move.uasset
+ create mode 100644 Content/Input/IMC_Default.uasset
+ create mode 100644 Content/Input/IMC_MouseLook.uasset
+ create mode 100644 Content/Input/Touch/BPI_TouchInterface.uasset
+ create mode 100644 Content/Input/Touch/UI_Thumbstick.uasset
+ create mode 100644 Content/Input/Touch/UI_TouchSimple.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/Door/BP_DoorFrame.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/Door/Meshes/SM_Door.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/Door/Meshes/SM_DoorFrame_Corner.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/Door/Meshes/SM_DoorFrame_Edge.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/JumpPad/Assets/Materials/MI_GlowNT.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/JumpPad/Assets/Materials/M_GradientGlow.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/JumpPad/Assets/Materials/M_SimpleGlow.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/JumpPad/Assets/Meshes/SM_CircularBand.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/JumpPad/Assets/Meshes/SM_CircularGlow.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/JumpPad/Assets/NS_JumpPad.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/JumpPad/BP_JumpPad.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/Target/Assets/SM_TargetBaseMesh.uasset
+ create mode 100644 Content/LevelPrototyping/Interactable/Target/BP_WobbleTarget.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/MF_ProcGrid.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/MI_DefaultColorway.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/MI_PrototypeGrid_Gray.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/MI_PrototypeGrid_Gray_02.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/MI_PrototypeGrid_Gray_Round.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/MI_PrototypeGrid_TopDark.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/M_FlatCol.uasset
+ create mode 100644 Content/LevelPrototyping/Materials/M_PrototypeGrid.uasset
+ create mode 100644 Content/LevelPrototyping/Meshes/SM_ChamferCube.uasset
+ create mode 100644 Content/LevelPrototyping/Meshes/SM_Cube.uasset
+ create mode 100644 Content/LevelPrototyping/Meshes/SM_Cylinder.uasset
+ create mode 100644 Content/LevelPrototyping/Meshes/SM_Plane.uasset
+ create mode 100644 Content/LevelPrototyping/Meshes/SM_QuarterCylinder.uasset
+ create mode 100644 Content/LevelPrototyping/Meshes/SM_QuarterCylinderOuter.uasset
+ create mode 100644 Content/LevelPrototyping/Meshes/SM_Ramp.uasset
+ create mode 100644 Content/LevelPrototyping/Textures/T_GridChecker_A.uasset
+ create mode 100644 Content/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.uasset
+ create mode 100644 Content/ThirdPerson/Blueprints/BP_ThirdPersonGameMode.uasset
+ create mode 100644 Content/ThirdPerson/Blueprints/BP_ThirdPersonPlayerController.uasset
+ create mode 100644 Content/ThirdPerson/Lvl_ThirdPerson.umap
+ create mode 100644 Content/ThirdPerson/MI_ThirdPersonColWay.uasset
+ create mode 100644 Content/UI/.gitkeep
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/0/9R/UKIMD8EYGPZFS8OC6GX24A.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/1/EU/X5MT1GOX9C5UUGZAKRVC3R.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/1/K3/79QZQ7KG2RXNWMD6RSPKUM.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/1/KL/UYSRPQ5SOYIFVLEQINPH31.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/1/MV/2U2IE6JXO1320Q32RJQKSE.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/1/X5/JDOWWCJ7DZVSHT4Y29GQ4D.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/2/AM/9YGDW7FMEY1CZD31VUYO11.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/2/AX/QEPSHOMS1K2ANUR3LXWOJM.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/2/TV/DYUIEBPX2N8UFXT326WX2O.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/2/V0/9XTUAMN5S6UUCFB5K0ZGZM.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/3/0N/NTRPN55OWWUSD03K29ZOSH.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/3/C5/3LNK9WKCBL4YVMWIBXQZ1I.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/3/D3/XWEMBL7KZTNQP83W1KTMXE.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/3/E2/L159AMTR83MORHTF2GEOKE.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/3/L5/790AP8RYBMX9YBLGTW6WE6.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/4/CQ/I205QOSSXONYWBP69RVMVA.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/5/25/3IO0LF8AOO4YLSEAEN2JO1.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/5/9M/BJR5SDQDQW7QDFFPNUUMNX.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/5/KG/ETKAO35ANVW90XFH3J8GJ2.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/5/W9/ZAAGYIUQZ2W6WEO3HPXAX7.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/6/3C/KAT90QYQLFOHNMOF9BEDZK.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/6/8I/HFL05AWIVBP8M8UXTV4H5K.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/6/G9/77SUGCMHUBU5E7FP1DLCVD.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/6/UK/OT5UOZ3WBJ9P30TU3DBDEK.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/6/XM/SN8KJL01L24VVIYC52MNFR.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/6/YB/C5UDZYKFL5M0YW62JXMPIZ.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/7/GV/W5DNM2FP1ON7VGU0C2BGMV.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/7/JD/OCW0UZT4ANZZD9YHEAOMAP.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/7/O7/IHUOIGG1MW1YZY097JJ8O7.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/7/XU/RW3P9HUUCOCG5TL3TPG6XF.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/8/0N/1OONKTGJMLVBN21M6JE59I.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/8/7A/C0UVMH95QVQO1KMTVK7MSB.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/8/HN/XXZLD30WH49IXWEHJXSVAR.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/8/VS/XX060WNO6GEZU5BZQCLZPP.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/8/WI/FHUVUALB8C8XRJ0PY9XXTI.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/8/XH/SKCKQTQDTE8ZNW6C0FCBRO.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/9/5G/29Z6AXUGZPZ0CXHLK2DICG.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/9/6V/AV0JKCFBVPU58UEBGB0GC0.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/9/EE/OCR348BHEJWLHO72TR249H.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/9/LX/1K6D4FIEJMOF50LSVJKFMP.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/9/UM/1F7R5WQFM2D9KH7A94JFBU.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/A/3J/Q8CQM512VVS7UZZW0KQRSV.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/A/8N/4L4W0MLV9WFUGRTMUBLBOP.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/A/BN/LKN4IB4C3UPW62GHBEKTIW.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/A/IP/MGVQPE8M923OBBJLZBI1PC.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/B/0L/IL99N1JAI1J4A2DFQBQL53.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/B/2F/XTDQUHCYJJV6JCH4OJSVLG.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/B/HX/PES0ONLF01PSQTJCC5USD2.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/B/P1/LRQT09TOYHOXK9DY22EIKE.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/B/RX/297QBXCKTP06G7NIHIULK4.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/C/27/6ZCCZ1F7ZO6DM3C8OLVGTF.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/C/EE/HZ5WNBFZRJYQPUA6X8TVVT.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/C/HY/Q7CPP7VHOXBAMAJI90W626.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/13/EPTYZCFZWXT7Z7XYKZ88XK.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/50/395Y4QE4IIEWI3KSE3SB6L.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/8U/VKFLMM0CV8ZCC0P3TQGTTM.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/AY/KLCRMXKI9WR2P0GDY96C36.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/K5/NQBPXM7AM8N39CBW4ZT57P.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/M3/6T1XG4EDG4ZEE1U9HMYL4C.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/MG/EDRUPW3EOYDDSI6HNSIVT1.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/D/RI/R8L7GQXCHQGMMKBPTBJTNA.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/E/96/RFQP83S9K0LC7IW8CXS6C0.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/E/JR/W7S9610Y7RWELGF93FZYAE.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/E/SS/QXUZ4IXFNKHCYFWERA1HQA.uasset
+ create mode 100644 Content/__ExternalActors__/ThirdPerson/Lvl_ThirdPerson/F/4G/TYFCMQ9MC435YW6FZBF5FS.uasset
+ create mode 100644 Content/__ExternalObjects__/ThirdPerson/Lvl_ThirdPerson/0/TQ/1UP2MCOIYXC0GTW985R4K0.uasset
+ create mode 100644 Content/__ExternalObjects__/ThirdPerson/Lvl_ThirdPerson/5/TX/O6OLZU4WSCI3YRJS922SWL.uasset
+ create mode 100644 Docs/Evidence/pie-01-idle.png
+ create mode 100644 Docs/Evidence/pie-02-moved-camera.png
+ create mode 100644 Docs/Evidence/pie-03-after-formal-tests.png
+ create mode 100644 Docs/Evidence/pie-04-final-after-tests.png
+ create mode 100644 Docs/Evidence/pie-runtime-settings.json
+ create mode 100644 Docs/Evidence/pie-verification.json
+ create mode 100644 Docs/Task-2.1-Progress.html
+ create mode 100644 Scripts/Save-PieScreenshot.ps1
+ create mode 100644 Scripts/UnrealMcp.ps1
+ create mode 100644 Scripts/VerifyThirdPersonPIE.py
+ create mode 100644 Scripts/mcp_pie_snapshot.py
+ create mode 100644 Source/NineHeavensRPG/Systems/ThirdPersonPlayerController.cpp
+ create mode 100644 Source/NineHeavensRPG/Systems/ThirdPersonPlayerController.h
+commit 7f4be59fc3fbd4931fc7f16bb31002b933f25168
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 20:20:33 +0800
+
+    chore: 保存任务 2.1 修复前工程基线并建立进度看板
+
+
+ Config/DefaultEngine.ini                  |  15 +++++
+ Content/Maps/Test/ThirdPersonTestMap.umap | Bin 0 -> 17822 bytes
+ Docs/Task-2.1-Progress.md                 |  61 +++++++++++++++++++
+ Scripts/check.txt                         |  11 ++++
+ Scripts/check_map.py                      |  33 +++++++++++
+ Scripts/create_result.txt                 |  15 +++++
+ Scripts/create_test_map.py                |  95 ++++++++++++++++++++++++++++++
+ Scripts/pie_result.txt                    |   4 ++
+ Scripts/pie_verify.py                     |  55 +++++++++++++++++
+ Scripts/probe_api.py                      |  14 +++++
+ Scripts/probe_result.txt                  |  27 +++++++++
+ 11 files changed, 330 insertions(+)
+ create mode 100644 Content/Maps/Test/ThirdPersonTestMap.umap
+ create mode 100644 Docs/Task-2.1-Progress.md
+ create mode 100644 Scripts/check.txt
+ create mode 100644 Scripts/check_map.py
+ create mode 100644 Scripts/create_result.txt
+ create mode 100644 Scripts/create_test_map.py
+ create mode 100644 Scripts/pie_result.txt
+ create mode 100644 Scripts/pie_verify.py
+ create mode 100644 Scripts/probe_api.py
+ create mode 100644 Scripts/probe_result.txt
+commit 5ddba13516f05b97c767d007f5b4568bea64c564
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 19:24:52 +0800
+
+    Build fixes: use public MapKey API, module include paths, keep project files in git
+
+
+ .gitignore                                         |    3 +-
+ .vsconfig                                          |   18 +
+ Automation_NineHeavensRPG.sln                      |  603 +++++
+ Automation_NineHeavensRPG.slnx                     |   67 +
+ NineHeavensRPG.sln                                 | 2607 ++++++++++++++++++++
+ NineHeavensRPG.slnx                                |  360 +++
+ .../Characters/ThirdPersonCharacter.cpp            |    7 +-
+ Source/NineHeavensRPG/NineHeavensRPG.build.cs      |   14 +-
+ 8 files changed, 3671 insertions(+), 8 deletions(-)
+ create mode 100644 .vsconfig
+ create mode 100644 Automation_NineHeavensRPG.sln
+ create mode 100644 Automation_NineHeavensRPG.slnx
+ create mode 100644 NineHeavensRPG.sln
+ create mode 100644 NineHeavensRPG.slnx
+commit 13363e2a5028a884836d5ad0d514ba1f580145a7
+Author: NineHeavensRPG Developer <[REDACTED_EMAIL]>
+Date: 2026-12-16 19:05:07 +0800
+
+    Initial commit: NineHeavensRPG base project
+
+
+ .gitignore                                         |  53 +++++
+ Config/DefaultEngine.ini                           |   9 +
+ Config/DefaultGame.ini                             |   8 +
+ Config/DefaultInput.ini                            |   5 +
+ Docs/DevelopmentLog.md                             |  89 +++++++++
+ GameProject.template                               |  49 +++++
+ NineHeavensRPG.uproject                            |  19 ++
+ README.md                                          | 109 +++++++++++
+ Source/NineHeavensRPG.Target.cs                    |  15 ++
+ .../Characters/ThirdPersonCharacter.cpp            | 215 +++++++++++++++++++++
+ .../Characters/ThirdPersonCharacter.h              | 100 ++++++++++
+ Source/NineHeavensRPG/Combat/.gitkeep              |   1 +
+ Source/NineHeavensRPG/Components/.gitkeep          |   1 +
+ Source/NineHeavensRPG/Data/.gitkeep                |   1 +
+ Source/NineHeavensRPG/NineHeavensRPG.build.cs      |  13 ++
+ Source/NineHeavensRPG/NineHeavensRPG.cpp           |   6 +
+ Source/NineHeavensRPG/NineHeavensRPG.h             |   5 +
+ .../NineHeavensRPG/Systems/ThirdPersonGameMode.cpp |  10 +
+ .../NineHeavensRPG/Systems/ThirdPersonGameMode.h   |  18 ++
+ Source/NineHeavensRPG/UI/.gitkeep                  |   1 +
+ Source/NineHeavensRPGEditor.Target.cs              |  15 ++
+ 21 files changed, 742 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 Config/DefaultEngine.ini
+ create mode 100644 Config/DefaultGame.ini
+ create mode 100644 Config/DefaultInput.ini
+ create mode 100644 Docs/DevelopmentLog.md
+ create mode 100644 GameProject.template
+ create mode 100644 NineHeavensRPG.uproject
+ create mode 100644 README.md
+ create mode 100644 Source/NineHeavensRPG.Target.cs
+ create mode 100644 Source/NineHeavensRPG/Characters/ThirdPersonCharacter.cpp
+ create mode 100644 Source/NineHeavensRPG/Characters/ThirdPersonCharacter.h
+ create mode 100644 Source/NineHeavensRPG/Combat/.gitkeep
+ create mode 100644 Source/NineHeavensRPG/Components/.gitkeep
+ create mode 100644 Source/NineHeavensRPG/Data/.gitkeep
+ create mode 100644 Source/NineHeavensRPG/NineHeavensRPG.build.cs
+ create mode 100644 Source/NineHeavensRPG/NineHeavensRPG.cpp
+ create mode 100644 Source/NineHeavensRPG/NineHeavensRPG.h
+ create mode 100644 Source/NineHeavensRPG/Systems/ThirdPersonGameMode.cpp
+ create mode 100644 Source/NineHeavensRPG/Systems/ThirdPersonGameMode.h
+ create mode 100644 Source/NineHeavensRPG/UI/.gitkeep
+ create mode 100644 Source/NineHeavensRPGEditor.Target.cs

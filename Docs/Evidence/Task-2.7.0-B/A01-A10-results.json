@@ -1,0 +1,511 @@
+﻿{
+    "status":  "completed",
+    "world":  "/Game/NineHeavensRPG/Maps/UEDPIE_0_MAP_NHRPG_CombatTest.MAP_NHRPG_CombatTest",
+    "engine_note":  "UE 5.9.0 PIE",
+    "pc":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonPlayerController.BP_ThirdPersonPlayerController_C",
+    "pawn":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+    "initial":  {
+                    "main":  {
+                                 "hp":  100.0,
+                                 "mana":  100.0,
+                                 "casts":  [
+                                               0,
+                                               0,
+                                               0,
+                                               0
+                                           ],
+                                 "cd":  [
+                                            0.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                 "outcome":  "None",
+                                 "attack_outcome":  "None",
+                                 "attack_exec":  0,
+                                 "attack_hit":  0,
+                                 "loc":  [
+                                             -220.0,
+                                             -70.0,
+                                             92.15
+                                         ],
+                                 "yaw":  0.0,
+                                 "projectiles":  0
+                             },
+                    "dummies":  {
+                                    "Dummy_Near":  {
+                                                       "hp":  100.0,
+                                                       "max_hp":  100.0,
+                                                       "dead":  false,
+                                                       "died_event_count":  0,
+                                                       "bar_text":  "100 / 100",
+                                                       "bar_percent":  1.0
+                                                   },
+                                    "Dummy_Far":  {
+                                                      "hp":  100.0,
+                                                      "max_hp":  100.0,
+                                                      "dead":  false,
+                                                      "died_event_count":  0,
+                                                      "bar_text":  "100 / 100",
+                                                      "bar_percent":  1.0
+                                                  },
+                                    "Dummy_Wall":  {
+                                                       "hp":  100.0,
+                                                       "max_hp":  100.0,
+                                                       "dead":  false,
+                                                       "died_event_count":  0,
+                                                       "bar_text":  "100 / 100",
+                                                       "bar_percent":  1.0
+                                                   }
+                                },
+                    "has_get_last_damage_causer":  true
+                },
+    "target_fixture":  {
+                           "class":  "/Script/NineHeavensRPG.NHRPGCharacter",
+                           "label":  "NHRPGCharacter0",
+                           "loc":  [
+                                       150.0,
+                                       -700.0,
+                                       96.0
+                                   ],
+                           "hp":  100.0,
+                           "slots":  4,
+                           "destroyed":  true
+                       },
+    "dead_dummy_detail":  {
+                              "fixture_pre_damage_80":  true,
+                              "kill_cast_input":  {
+                                                      "handledTicks":  1,
+                                                      "heldTicks":  2,
+                                                      "mappedTo":  [
+                                                                       "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                   ],
+                                                      "bHasHandler":  true
+                                                  },
+                              "kill_dummy":  {
+                                                 "hp":  0.0,
+                                                 "max_hp":  100.0,
+                                                 "dead":  true,
+                                                 "died_event_count":  1,
+                                                 "bar_text":  "0 / 100",
+                                                 "bar_percent":  0.0
+                                             },
+                              "kill_causer":  {
+                                                  "present":  true,
+                                                  "name":  "BP_ThirdPersonCharacter_C_0",
+                                                  "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                                  "matches_caster":  true
+                                              },
+                              "kill_cast_state":  {
+                                                      "casts":  [
+                                                                    5,
+                                                                    0,
+                                                                    0,
+                                                                    0
+                                                                ],
+                                                      "mana":  80.0,
+                                                      "outcome":  "Cast"
+                                                  },
+                              "second_cast_input":  {
+                                                        "handledTicks":  1,
+                                                        "heldTicks":  2,
+                                                        "mappedTo":  [
+                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                     ],
+                                                        "bHasHandler":  true
+                                                    },
+                              "after_dead_target_hit":  {
+                                                            "hp":  0.0,
+                                                            "died_event_count":  1,
+                                                            "widget":  {
+                                                                           "hp":  0.0,
+                                                                           "max_hp":  100.0,
+                                                                           "dead":  true,
+                                                                           "died_event_count":  1,
+                                                                           "bar_text":  "0 / 100",
+                                                                           "bar_percent":  0.0
+                                                                       },
+                                                            "casts":  [
+                                                                          6,
+                                                                          0,
+                                                                          0,
+                                                                          0
+                                                                      ],
+                                                            "mana":  80.0,
+                                                            "outcome":  "Cast"
+                                                        }
+                          },
+    "tests":  {
+                  "A01":  {
+                              "passed":  true,
+                              "desc":  "QiBlade hits training dummy: 30 damage",
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "dummy_before":  {
+                                                   "hp":  100.0,
+                                                   "max_hp":  100.0,
+                                                   "dead":  false,
+                                                   "died_event_count":  0,
+                                                   "bar_text":  "100 / 100",
+                                                   "bar_percent":  1.0
+                                               },
+                              "dummy_after":  {
+                                                  "hp":  70.0,
+                                                  "max_hp":  100.0,
+                                                  "dead":  false,
+                                                  "died_event_count":  0,
+                                                  "bar_text":  "70 / 100",
+                                                  "bar_percent":  0.7
+                                              },
+                              "main_before":  {
+                                                  "mana":  100.0,
+                                                  "casts":  [
+                                                                0,
+                                                                0,
+                                                                0,
+                                                                0
+                                                            ]
+                                              },
+                              "main_after":  {
+                                                 "mana":  80.0,
+                                                 "casts":  [
+                                                               1,
+                                                               0,
+                                                               0,
+                                                               0
+                                                           ],
+                                                 "outcome":  "Cast",
+                                                 "cd":  [
+                                                            2.338,
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                        ]
+                                             }
+                          },
+                  "A07":  {
+                              "passed":  true,
+                              "desc":  "Damage source recorded and identifies the caster after QiBlade hit on dummy",
+                              "target":  "Dummy_Near.attribute_component.get_last_damage_causer()",
+                              "observed":  {
+                                               "present":  true,
+                                               "name":  "BP_ThirdPersonCharacter_C_0",
+                                               "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                               "matches_caster":  true
+                                           },
+                              "expected_caster_name":  "BP_ThirdPersonCharacter_C_0"
+                          },
+                  "A02":  {
+                              "passed":  true,
+                              "desc":  "QiBlade hits ANHRPGCharacter target: target health 100-\u003e70; caster recorded",
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "target_fixture":  {
+                                                     "class":  "/Script/NineHeavensRPG.NHRPGCharacter",
+                                                     "label":  "NHRPGCharacter0",
+                                                     "loc":  [
+                                                                 150.0,
+                                                                 -700.0,
+                                                                 96.0
+                                                             ],
+                                                     "hp":  100.0,
+                                                     "slots":  4,
+                                                     "destroyed":  true
+                                                 },
+                              "target_before":  {
+                                                    "health":  100.0,
+                                                    "max_health":  100.0,
+                                                    "mana":  100.0,
+                                                    "died_event_count":  0
+                                                },
+                              "target_after":  {
+                                                   "health":  70.0,
+                                                   "max_health":  100.0,
+                                                   "mana":  100.0,
+                                                   "died_event_count":  0
+                                               },
+                              "causer":  {
+                                             "present":  true,
+                                             "name":  "BP_ThirdPersonCharacter_C_0",
+                                             "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                             "matches_caster":  true
+                                         },
+                              "main_after":  {
+                                                 "mana":  80.0,
+                                                 "casts":  [
+                                                               2,
+                                                               0,
+                                                               0,
+                                                               0
+                                                           ],
+                                                 "outcome":  "Cast"
+                                             }
+                          },
+                  "A03":  {
+                              "passed":  true,
+                              "desc":  "QiBlade vs shielded ANHRPGCharacter target: 20 x 1.5 x (1-0.5) = 15 damage",
+                              "fixture":  "target player character cast its own QiShield via TryCastSkill(3) (real shield skill logic; no rule changed)",
+                              "target_health_before":  100.0,
+                              "target_health_after":  85.0,
+                              "shield":  {
+                                             "cast_ok":  true,
+                                             "active":  true,
+                                             "reduction":  0.5,
+                                             "remaining":  4.87
+                                         },
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "causer":  {
+                                             "present":  true,
+                                             "name":  "BP_ThirdPersonCharacter_C_0",
+                                             "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                             "matches_caster":  true
+                                         },
+                              "main_after":  {
+                                                 "mana":  80.0,
+                                                 "outcome":  "Cast"
+                                             }
+                          },
+                  "A04":  {
+                              "passed":  true,
+                              "desc":  "After shield expiry, QiBlade deals normal 30 damage (85-\u003e55)",
+                              "shield_after_expiry":  {
+                                                          "active":  false,
+                                                          "reduction":  0.0
+                                                      },
+                              "target_health_before":  85.0,
+                              "target_health_after":  55.0,
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "causer":  {
+                                             "present":  true,
+                                             "name":  "BP_ThirdPersonCharacter_C_0",
+                                             "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                             "matches_caster":  true
+                                         }
+                          },
+                  "A05":  {
+                              "passed":  true,
+                              "desc":  "Dummy killed by QiBlade (100 -\u003e 20 fixture pre-damage, then 20 -\u003e 0 by real QiBlade cast); subsequent QiBlade hit on dead dummy causes no effective damage",
+                              "pre_damage_fixture":  {
+                                                         "applied":  80.0,
+                                                         "hp_after":  20.0
+                                                     },
+                              "kill_hit":  {
+                                               "hp_after":  0.0,
+                                               "died_event_count":  1,
+                                               "widget":  {
+                                                              "hp":  0.0,
+                                                              "max_hp":  100.0,
+                                                              "dead":  true,
+                                                              "died_event_count":  1,
+                                                              "bar_text":  "0 / 100",
+                                                              "bar_percent":  0.0
+                                                          }
+                                           },
+                              "real_cast_on_dead_target":  {
+                                                               "hp_after":  0.0,
+                                                               "died_event_count":  1,
+                                                               "widget":  {
+                                                                              "hp":  0.0,
+                                                                              "max_hp":  100.0,
+                                                                              "dead":  true,
+                                                                              "died_event_count":  1,
+                                                                              "bar_text":  "0 / 100",
+                                                                              "bar_percent":  0.0
+                                                                          }
+                                                           },
+                              "input_kill":  {
+                                                 "handledTicks":  1,
+                                                 "heldTicks":  2,
+                                                 "mappedTo":  [
+                                                                  "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                              ],
+                                                 "bHasHandler":  true
+                                             },
+                              "input_on_dead":  {
+                                                    "handledTicks":  1,
+                                                    "heldTicks":  2,
+                                                    "mappedTo":  [
+                                                                     "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                 ],
+                                                    "bHasHandler":  true
+                                                },
+                              "main_after":  {
+                                                 "casts":  [
+                                                               6,
+                                                               0,
+                                                               0,
+                                                               0
+                                                           ],
+                                                 "mana":  80.0,
+                                                 "outcome":  "Cast"
+                                             }
+                          },
+                  "A06":  {
+                              "passed":  true,
+                              "desc":  "Death event fires exactly once on the killing QiBlade hit and does not repeat after a further QiBlade hit on the dead dummy",
+                              "died_event_count_before":  0,
+                              "after_kill":  1,
+                              "after_second_hit":  1
+                          },
+                  "A08":  {
+                              "passed":  true,
+                              "desc":  "Basic LMB attack still hits dummy for 20 (100-\u003e80), no mana cost, causer recorded",
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Attack.IA_Attack"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "dummy_before":  {
+                                                   "hp":  100.0,
+                                                   "max_hp":  100.0,
+                                                   "dead":  false,
+                                                   "died_event_count":  1,
+                                                   "bar_text":  "100 / 100",
+                                                   "bar_percent":  1.0
+                                               },
+                              "dummy_after":  {
+                                                  "hp":  80.0,
+                                                  "max_hp":  100.0,
+                                                  "dead":  false,
+                                                  "died_event_count":  1,
+                                                  "bar_text":  "80 / 100",
+                                                  "bar_percent":  0.8
+                                              },
+                              "combat_outcome":  "Hit",
+                              "mana_before":  100.0,
+                              "mana_after":  100.0,
+                              "causer":  {
+                                             "present":  true,
+                                             "name":  "BP_ThirdPersonCharacter_C_0",
+                                             "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                             "matches_caster":  true
+                                         }
+                          },
+                  "A09":  {
+                              "passed":  true,
+                              "desc":  "Existing skills\u0027 damage paths intact: BladeRing 100-\u003e76 (24 damage, real key Two); QiDash 100-\u003e80 (20 damage, real key Three), displacement 600",
+                              "bladering":  {
+                                                "input":  {
+                                                              "handledTicks":  1,
+                                                              "heldTicks":  2,
+                                                              "mappedTo":  [
+                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                           ],
+                                                              "bHasHandler":  true
+                                                          },
+                                                "before":  {
+                                                               "hp":  100.0,
+                                                               "max_hp":  100.0,
+                                                               "dead":  false,
+                                                               "died_event_count":  1,
+                                                               "bar_text":  "100 / 100",
+                                                               "bar_percent":  1.0
+                                                           },
+                                                "after":  {
+                                                              "hp":  76.0,
+                                                              "max_hp":  100.0,
+                                                              "dead":  false,
+                                                              "died_event_count":  1,
+                                                              "bar_text":  "76 / 100",
+                                                              "bar_percent":  0.76
+                                                          },
+                                                "main_after":  {
+                                                                   "mana":  65.0,
+                                                                   "casts":  [
+                                                                                 6,
+                                                                                 1,
+                                                                                 0,
+                                                                                 0
+                                                                             ],
+                                                                   "outcome":  "Cast"
+                                                               },
+                                                "causer":  {
+                                                               "present":  true,
+                                                               "name":  "BP_ThirdPersonCharacter_C_0",
+                                                               "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                                               "matches_caster":  true
+                                                           },
+                                                "ok":  true
+                                            },
+                              "qidash":  {
+                                             "input":  {
+                                                           "handledTicks":  1,
+                                                           "heldTicks":  2,
+                                                           "mappedTo":  [
+                                                                            "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                        ],
+                                                           "bHasHandler":  true
+                                                       },
+                                             "before":  {
+                                                            "hp":  100.0,
+                                                            "max_hp":  100.0,
+                                                            "dead":  false,
+                                                            "died_event_count":  1,
+                                                            "bar_text":  "100 / 100",
+                                                            "bar_percent":  1.0
+                                                        },
+                                             "after":  {
+                                                           "hp":  80.0,
+                                                           "max_hp":  100.0,
+                                                           "dead":  false,
+                                                           "died_event_count":  1,
+                                                           "bar_text":  "80 / 100",
+                                                           "bar_percent":  0.8
+                                                       },
+                                             "main_after":  {
+                                                                "mana":  75.0,
+                                                                "casts":  [
+                                                                              6,
+                                                                              1,
+                                                                              1,
+                                                                              0
+                                                                          ],
+                                                                "outcome":  "Cast"
+                                                            },
+                                             "displacement_2d":  600.0,
+                                             "causer":  {
+                                                            "present":  true,
+                                                            "name":  "BP_ThirdPersonCharacter_C_0",
+                                                            "class":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+                                                            "matches_caster":  true
+                                                        },
+                                             "ok":  true
+                                         }
+                          },
+                  "A10":  {
+                              "passed":  true,
+                              "desc":  "Static audit: no skill/combat damage path directly writes target Health; all observed damage in A01-A09 passed through ApplyCombatDamage and recorded the causer",
+                              "note":  "See report: only UNHRPGAttributeComponent internal core (TakeDamage/RestoreHealth/LevelUp/Clamp), TrainingDummy ResetDummy(test fixture reset) assign Health; QiBlade/BladeRing/QiDash go through ApplyCombatDamage; QiShield only modifies incoming damage multiplier; no SetHealth exists"
+                          }
+              },
+    "all_passed":  true
+}

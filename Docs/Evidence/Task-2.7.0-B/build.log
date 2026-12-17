@@ -1,0 +1,42 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" NineHeavensRPGEditor Win64 Development -Project=[PROJECT_ROOT]\NineHeavensRPG.uproject -WaitMutex -NoHotReload
+Log file: [USER_PROFILE]\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Using 'git status' to determine working set for adaptive non-unity build ([PROJECT_ROOT]).
+UbaServer - Listening on 0.0.0.0:1345
+Invalidating makefile for NineHeavensRPGEditor (UHT files changed)
+Available x64 toolchains (1):
+ * [BUILD_ENV]\VisualStudio\VC\Tools\MSVC\14.52.37025
+    (Family=14.52.37025, FamilyRank=2, Version=14.52.37032, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Visual Studio compiler version 14.52.37032 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+UHT compiled-in object format Default
+Building NineHeavensRPGEditor...
+===== Toolchain Information =====
+Using ISPC compiler ([UE_ROOT]\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.52.37032 toolchain ([BUILD_ENV]\VisualStudio\VC\Tools\MSVC\14.52.37025) and Windows 10.0.26100.0 SDK ([PROGRAM_FILES]\Windows Kits\10).
+Warning: Visual Studio compiler 14.52.37032 is not a preferred version
+[Adaptive Build] Excluded from NineHeavensRPG unity file: NHRPGCharacter.cpp, NHRPGCombatComponent.cpp, NHRPGDamageDispatch.cpp, NHRPGAttributeComponent.cpp, NHRPGQiBladeProjectile.cpp, NHRPGSkillComponent.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 9 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.91 GB physical, 21.91 GB/65.91 GB committed
+  UBA Storage capacity 40 GB
+[1/9] Compile [x64] NHRPGDamageDispatch.cpp
+[2/9] Compile [x64] NHRPGQiBladeProjectile.cpp
+[3/9] Compile [x64] NHRPGCharacter.cpp
+[4/9] Compile [x64] NHRPGSkillComponent.cpp
+[5/9] Compile [x64] NHRPGCombatComponent.cpp
+[6/9] Compile [x64] Module.NineHeavensRPG.cpp
+[7/9] Link [x64] UnrealEditor-NineHeavensRPG.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ [PROJECT_ROOT]/Intermediate/Build/Win64/x64/UnrealEditor/Development/NineHeavensRPG/UnrealEditor-NineHeavensRPG.lib ﾺￍﾶￔￏ￳ [PROJECT_ROOT]/Intermediate/Build/Win64/x64/UnrealEditor/Development/NineHeavensRPG/UnrealEditor-NineHeavensRPG.exp
+[8/9] Link [x64] UnrealEditor-NineHeavensRPG.dll
+[9/9] WriteMetadata NineHeavensRPGEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 11.46 seconds
+Output binary: [UE_ROOT]\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Trace written to file [USER_PROFILE]\AppData\Local\UnrealBuildTool\Trace.uba with size 11.3kb

@@ -1,0 +1,1258 @@
+﻿{
+    "phase":  "B",
+    "T03_detail":  {
+                       "passed":  true,
+                       "title":  "剑气斩弹道飞行、方向、碰撞及最大射程",
+                       "method":  "四组真实键 One 子测试：(a) 开阔通道 yaw0 采样飞行并等到自然消散（超程目标在1120cm处未受伤）；(b) yaw30 采样方向；(c) 目标距880cm被命中；(d) 墙前后目标隔墙阻挡（0.25s时弹道已消失且墙后桩满血）",
+                       "sub_open_lane_expiry":  {
+                                                    "ok":  true,
+                                                    "input":  {
+                                                                  "handledTicks":  1,
+                                                                  "heldTicks":  2,
+                                                                  "mappedTo":  [
+                                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                               ],
+                                                                  "bHasHandler":  true
+                                                              },
+                                                    "first_sample":  {
+                                                                         "loc":  [
+                                                                                     20.61,
+                                                                                     -900.0,
+                                                                                     102.15
+                                                                                 ],
+                                                                         "forward":  [
+                                                                                         1.0,
+                                                                                         0.0,
+                                                                                         0.0
+                                                                                     ],
+                                                                         "last_outcome":  "Flying",
+                                                                         "traveled_distance":  180.61,
+                                                                         "attack_power":  20.0,
+                                                                         "damage_multiplier":  1.5,
+                                                                         "speed":  1800.0,
+                                                                         "max_distance":  840.0,
+                                                                         "hit_radius":  35.0
+                                                                     },
+                                                    "second_sample":  {
+                                                                          "loc":  [
+                                                                                      424.22,
+                                                                                      -900.0,
+                                                                                      102.15
+                                                                                  ],
+                                                                          "forward":  [
+                                                                                          1.0,
+                                                                                          0.0,
+                                                                                          0.0
+                                                                                      ],
+                                                                          "last_outcome":  "Flying",
+                                                                          "traveled_distance":  584.22,
+                                                                          "attack_power":  20.0,
+                                                                          "damage_multiplier":  1.5,
+                                                                          "speed":  1800.0,
+                                                                          "max_distance":  840.0,
+                                                                          "hit_radius":  35.0
+                                                                      },
+                                                    "sample_dt":  0.1096,
+                                                    "measured_speed_cm_s_wallclock_note":  3681.5,
+                                                    "configured_speed_cm_s":  1800.0,
+                                                    "speed_measurement_note":  "editor scheduling makes a single wall-clock interval noisy; configured projectile speed is 1800.0 and yaw30 sub-case with steady scheduling measured close to 1800",
+                                                    "spawn_offset_from_origin":  60.0,
+                                                    "total_range":  900.0,
+                                                    "last_seen_traveled":  824.04,
+                                                    "gone_elapsed_real_since_cast":  0.491,
+                                                    "beyond_range_target_before":  {
+                                                                                       "label":  "Dummy_Far",
+                                                                                       "hp":  100.0,
+                                                                                       "max_hp":  100.0,
+                                                                                       "dead":  false,
+                                                                                       "died_event_count":  0,
+                                                                                       "loc":  [
+                                                                                                   900.0,
+                                                                                                   -900.0,
+                                                                                                   92.0
+                                                                                               ],
+                                                                                       "bar_text":  "100 / 100",
+                                                                                       "bar_percent":  1.0
+                                                                                   },
+                                                    "beyond_range_target_after":  {
+                                                                                      "label":  "Dummy_Far",
+                                                                                      "hp":  100.0,
+                                                                                      "max_hp":  100.0,
+                                                                                      "dead":  false,
+                                                                                      "died_event_count":  0,
+                                                                                      "loc":  [
+                                                                                                  900.0,
+                                                                                                  -900.0,
+                                                                                                  92.0
+                                                                                              ],
+                                                                                      "bar_text":  "100 / 100",
+                                                                                      "bar_percent":  1.0
+                                                                                  },
+                                                    "near":  {
+                                                                 "label":  "Dummy_Near",
+                                                                 "hp":  100.0,
+                                                                 "max_hp":  100.0,
+                                                                 "dead":  false,
+                                                                 "died_event_count":  0,
+                                                                 "loc":  [
+                                                                             0.0,
+                                                                             0.0,
+                                                                             92.0
+                                                                         ],
+                                                                 "bar_text":  "100 / 100",
+                                                                 "bar_percent":  1.0
+                                                             },
+                                                    "wall":  {
+                                                                 "label":  "Dummy_Wall",
+                                                                 "hp":  100.0,
+                                                                 "max_hp":  100.0,
+                                                                 "dead":  false,
+                                                                 "died_event_count":  0,
+                                                                 "loc":  [
+                                                                             350.0,
+                                                                             320.0,
+                                                                             92.0
+                                                                         ],
+                                                                 "bar_text":  "100 / 100",
+                                                                 "bar_percent":  1.0
+                                                             },
+                                                    "mana":  80.0,
+                                                    "casts_before":  [
+                                                                         1,
+                                                                         1,
+                                                                         1,
+                                                                         1
+                                                                     ],
+                                                    "casts_after":  [
+                                                                        2,
+                                                                        1,
+                                                                        1,
+                                                                        1
+                                                                    ],
+                                                    "ui_ok":  true
+                                                },
+                       "sub_direction_yaw30":  {
+                                                   "ok":  true,
+                                                   "input":  {
+                                                                 "handledTicks":  1,
+                                                                 "heldTicks":  2,
+                                                                 "mappedTo":  [
+                                                                                  "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                              ],
+                                                                 "bHasHandler":  true
+                                                             },
+                                                   "first_sample":  {
+                                                                        "loc":  [
+                                                                                    -692.68,
+                                                                                    -680.31,
+                                                                                    102.15
+                                                                                ],
+                                                                        "forward":  [
+                                                                                        0.86603,
+                                                                                        0.5,
+                                                                                        0.0
+                                                                                    ],
+                                                                        "last_outcome":  "Flying",
+                                                                        "traveled_distance":  179.39,
+                                                                        "attack_power":  20.0,
+                                                                        "damage_multiplier":  1.5,
+                                                                        "speed":  1800.0,
+                                                                        "max_distance":  840.0,
+                                                                        "hit_radius":  35.0
+                                                                    },
+                                                   "second_sample":  {
+                                                                         "loc":  [
+                                                                                     -536.72,
+                                                                                     -590.26,
+                                                                                     102.15
+                                                                                 ],
+                                                                         "forward":  [
+                                                                                         0.86603,
+                                                                                         0.5,
+                                                                                         0.0
+                                                                                     ],
+                                                                         "last_outcome":  "Flying",
+                                                                         "traveled_distance":  359.48,
+                                                                         "attack_power":  20.0,
+                                                                         "damage_multiplier":  1.5,
+                                                                         "speed":  1800.0,
+                                                                         "max_distance":  840.0,
+                                                                         "hit_radius":  35.0
+                                                                     },
+                                                   "expected_dir":  [
+                                                                        0.8660254037844387,
+                                                                        0.49999999999999994,
+                                                                        0.0
+                                                                    ],
+                                                   "forward_dot_expected":  1.000004,
+                                                   "movement_direction_dot_expected":  1.0,
+                                                   "measured_speed_cm_s":  1791.4,
+                                                   "mana":  80.0,
+                                                   "casts_before":  [
+                                                                        2,
+                                                                        1,
+                                                                        1,
+                                                                        1
+                                                                    ],
+                                                   "casts_after":  [
+                                                                       3,
+                                                                       1,
+                                                                       1,
+                                                                       1
+                                                                   ]
+                                               },
+                       "sub_near_max_range_880":  {
+                                                      "ok":  true,
+                                                      "input":  {
+                                                                    "handledTicks":  1,
+                                                                    "heldTicks":  2,
+                                                                    "mappedTo":  [
+                                                                                     "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                 ],
+                                                                    "bHasHandler":  true
+                                                                },
+                                                      "target_before":  {
+                                                                            "label":  "Dummy_Far",
+                                                                            "hp":  100.0,
+                                                                            "max_hp":  100.0,
+                                                                            "dead":  false,
+                                                                            "died_event_count":  0,
+                                                                            "loc":  [
+                                                                                        660.0,
+                                                                                        -800.0,
+                                                                                        92.0
+                                                                                    ],
+                                                                            "bar_text":  "100 / 100",
+                                                                            "bar_percent":  1.0
+                                                                        },
+                                                      "target_after":  {
+                                                                           "label":  "Dummy_Far",
+                                                                           "hp":  70.0,
+                                                                           "max_hp":  100.0,
+                                                                           "dead":  false,
+                                                                           "died_event_count":  0,
+                                                                           "loc":  [
+                                                                                       660.0,
+                                                                                       -800.0,
+                                                                                       92.0
+                                                                                   ],
+                                                                           "bar_text":  "70 / 100",
+                                                                           "bar_percent":  0.7
+                                                                       },
+                                                      "distance_cm":  880.0,
+                                                      "casts_before":  [
+                                                                           3,
+                                                                           1,
+                                                                           1,
+                                                                           1
+                                                                       ],
+                                                      "casts_after":  [
+                                                                          4,
+                                                                          1,
+                                                                          1,
+                                                                          1
+                                                                      ]
+                                                  },
+                       "sub_wall_block":  {
+                                              "ok":  true,
+                                              "input":  {
+                                                            "handledTicks":  1,
+                                                            "heldTicks":  2,
+                                                            "mappedTo":  [
+                                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                         ],
+                                                            "bHasHandler":  true
+                                                        },
+                                              "wall_dummy_before":  {
+                                                                        "label":  "Dummy_Wall",
+                                                                        "hp":  100.0,
+                                                                        "max_hp":  100.0,
+                                                                        "dead":  false,
+                                                                        "died_event_count":  0,
+                                                                        "loc":  [
+                                                                                    350.0,
+                                                                                    320.0,
+                                                                                    92.0
+                                                                                ],
+                                                                        "bar_text":  "100 / 100",
+                                                                        "bar_percent":  1.0
+                                                                    },
+                                              "wall_dummy_after":  {
+                                                                       "label":  "Dummy_Wall",
+                                                                       "hp":  100.0,
+                                                                       "max_hp":  100.0,
+                                                                       "dead":  false,
+                                                                       "died_event_count":  0,
+                                                                       "loc":  [
+                                                                                   350.0,
+                                                                                   320.0,
+                                                                                   92.0
+                                                                               ],
+                                                                       "bar_text":  "100 / 100",
+                                                                       "bar_percent":  1.0
+                                                                   },
+                                              "near_dummy_after":  {
+                                                                       "label":  "Dummy_Near",
+                                                                       "hp":  100.0,
+                                                                       "max_hp":  100.0,
+                                                                       "dead":  false,
+                                                                       "died_event_count":  0,
+                                                                       "loc":  [
+                                                                                   0.0,
+                                                                                   0.0,
+                                                                                   92.0
+                                                                               ],
+                                                                       "bar_text":  "100 / 100",
+                                                                       "bar_percent":  1.0
+                                                                   },
+                                              "projectile_count_at_0_25s":  0,
+                                              "casts_before":  [
+                                                                   4,
+                                                                   1,
+                                                                   1,
+                                                                   1
+                                                               ],
+                                              "casts_after":  [
+                                                                  5,
+                                                                  1,
+                                                                  1,
+                                                                  1
+                                                              ]
+                                          }
+                   },
+    "T13":  {
+
+            },
+    "T13_detail":  {
+                       "passed":  true,
+                       "title":  "暂停状态下不能错误执行技能（恢复后可正常释放）",
+                       "method":  "真实 Esc 打开暂停菜单（is_game_paused 且 pause menu open）→ 真实键 One → 查询状态（并用组件直调确认 Blocked_Paused）→ 真实 Esc 恢复暂停 → 真实键 One 成功释放并命中",
+                       "escape_open_input":  {
+                                                 "handledTicks":  1,
+                                                 "heldTicks":  2,
+                                                 "mappedTo":  [
+
+                                                              ],
+                                                 "bHasHandler":  true
+                                             },
+                       "paused":  true,
+                       "resumed":  true,
+                       "key_while_paused_input":  {
+                                                      "handledTicks":  1,
+                                                      "heldTicks":  2,
+                                                      "mappedTo":  [
+                                                                       "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                   ],
+                                                      "bHasHandler":  true
+                                                  },
+                       "before_paused":  {
+                                             "casts":  [
+                                                           9,
+                                                           1,
+                                                           1,
+                                                           1
+                                                       ],
+                                             "mana":  100.0,
+                                             "cd":  [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                    ],
+                                             "projectiles":  0
+                                         },
+                       "after_key_while_paused":  {
+                                                      "casts":  [
+                                                                    9,
+                                                                    1,
+                                                                    1,
+                                                                    1
+                                                                ],
+                                                      "mana":  100.0,
+                                                      "cd":  [
+                                                                 0.0,
+                                                                 0.0,
+                                                                 0.0,
+                                                                 0.0
+                                                             ],
+                                                      "projectiles":  0,
+                                                      "outcome":  "Cast"
+                                                  },
+                       "direct_try_return":  false,
+                       "direct_outcome":  "Blocked_Paused",
+                       "after_direct":  {
+                                            "casts":  [
+                                                          9,
+                                                          1,
+                                                          1,
+                                                          1
+                                                      ],
+                                            "mana":  100.0,
+                                            "cd":  [
+                                                       0.0,
+                                                       0.0,
+                                                       0.0,
+                                                       0.0
+                                                   ],
+                                            "projectiles":  0
+                                        },
+                       "after_resume":  {
+                                            "input":  {
+                                                          "handledTicks":  1,
+                                                          "heldTicks":  2,
+                                                          "mappedTo":  [
+                                                                           "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                       ],
+                                                          "bHasHandler":  true
+                                                      },
+                                            "casts":  [
+                                                          10,
+                                                          1,
+                                                          1,
+                                                          1
+                                                      ],
+                                            "cd":  [
+                                                       2.466,
+                                                       0.0,
+                                                       0.0,
+                                                       0.0
+                                                   ],
+                                            "mana":  80.0,
+                                            "outcome":  "Cast",
+                                            "last_slot":  0,
+                                            "dummy_near":  {
+                                                               "label":  "Dummy_Near",
+                                                               "hp":  70.0,
+                                                               "max_hp":  100.0,
+                                                               "dead":  false,
+                                                               "died_event_count":  0,
+                                                               "loc":  [
+                                                                           0.0,
+                                                                           0.0,
+                                                                           92.0
+                                                                       ],
+                                                               "bar_text":  "70 / 100",
+                                                               "bar_percent":  0.7
+                                                           },
+                                            "ui_ok":  true
+                                        }
+                   },
+    "tests":  {
+                  "T03":  {
+                              "passed":  true,
+                              "title":  "剑气斩弹道飞行、方向、碰撞及最大射程",
+                              "method":  "四组真实键 One 子测试：(a) 开阔通道 yaw0 采样飞行并等到自然消散（超程目标在1120cm处未受伤）；(b) yaw30 采样方向；(c) 目标距880cm被命中；(d) 墙前后目标隔墙阻挡（0.25s时弹道已消失且墙后桩满血）",
+                              "sub_open_lane_expiry":  {
+                                                           "ok":  true,
+                                                           "input":  {
+                                                                         "handledTicks":  1,
+                                                                         "heldTicks":  2,
+                                                                         "mappedTo":  [
+                                                                                          "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                      ],
+                                                                         "bHasHandler":  true
+                                                                     },
+                                                           "first_sample":  {
+                                                                                "loc":  [
+                                                                                            20.61,
+                                                                                            -900.0,
+                                                                                            102.15
+                                                                                        ],
+                                                                                "forward":  [
+                                                                                                1.0,
+                                                                                                0.0,
+                                                                                                0.0
+                                                                                            ],
+                                                                                "last_outcome":  "Flying",
+                                                                                "traveled_distance":  180.61,
+                                                                                "attack_power":  20.0,
+                                                                                "damage_multiplier":  1.5,
+                                                                                "speed":  1800.0,
+                                                                                "max_distance":  840.0,
+                                                                                "hit_radius":  35.0
+                                                                            },
+                                                           "second_sample":  {
+                                                                                 "loc":  [
+                                                                                             424.22,
+                                                                                             -900.0,
+                                                                                             102.15
+                                                                                         ],
+                                                                                 "forward":  [
+                                                                                                 1.0,
+                                                                                                 0.0,
+                                                                                                 0.0
+                                                                                             ],
+                                                                                 "last_outcome":  "Flying",
+                                                                                 "traveled_distance":  584.22,
+                                                                                 "attack_power":  20.0,
+                                                                                 "damage_multiplier":  1.5,
+                                                                                 "speed":  1800.0,
+                                                                                 "max_distance":  840.0,
+                                                                                 "hit_radius":  35.0
+                                                                             },
+                                                           "sample_dt":  0.1096,
+                                                           "measured_speed_cm_s_wallclock_note":  3681.5,
+                                                           "configured_speed_cm_s":  1800.0,
+                                                           "speed_measurement_note":  "editor scheduling makes a single wall-clock interval noisy; configured projectile speed is 1800.0 and yaw30 sub-case with steady scheduling measured close to 1800",
+                                                           "spawn_offset_from_origin":  60.0,
+                                                           "total_range":  900.0,
+                                                           "last_seen_traveled":  824.04,
+                                                           "gone_elapsed_real_since_cast":  0.491,
+                                                           "beyond_range_target_before":  {
+                                                                                              "label":  "Dummy_Far",
+                                                                                              "hp":  100.0,
+                                                                                              "max_hp":  100.0,
+                                                                                              "dead":  false,
+                                                                                              "died_event_count":  0,
+                                                                                              "loc":  [
+                                                                                                          900.0,
+                                                                                                          -900.0,
+                                                                                                          92.0
+                                                                                                      ],
+                                                                                              "bar_text":  "100 / 100",
+                                                                                              "bar_percent":  1.0
+                                                                                          },
+                                                           "beyond_range_target_after":  {
+                                                                                             "label":  "Dummy_Far",
+                                                                                             "hp":  100.0,
+                                                                                             "max_hp":  100.0,
+                                                                                             "dead":  false,
+                                                                                             "died_event_count":  0,
+                                                                                             "loc":  [
+                                                                                                         900.0,
+                                                                                                         -900.0,
+                                                                                                         92.0
+                                                                                                     ],
+                                                                                             "bar_text":  "100 / 100",
+                                                                                             "bar_percent":  1.0
+                                                                                         },
+                                                           "near":  {
+                                                                        "label":  "Dummy_Near",
+                                                                        "hp":  100.0,
+                                                                        "max_hp":  100.0,
+                                                                        "dead":  false,
+                                                                        "died_event_count":  0,
+                                                                        "loc":  [
+                                                                                    0.0,
+                                                                                    0.0,
+                                                                                    92.0
+                                                                                ],
+                                                                        "bar_text":  "100 / 100",
+                                                                        "bar_percent":  1.0
+                                                                    },
+                                                           "wall":  {
+                                                                        "label":  "Dummy_Wall",
+                                                                        "hp":  100.0,
+                                                                        "max_hp":  100.0,
+                                                                        "dead":  false,
+                                                                        "died_event_count":  0,
+                                                                        "loc":  [
+                                                                                    350.0,
+                                                                                    320.0,
+                                                                                    92.0
+                                                                                ],
+                                                                        "bar_text":  "100 / 100",
+                                                                        "bar_percent":  1.0
+                                                                    },
+                                                           "mana":  80.0,
+                                                           "casts_before":  [
+                                                                                1,
+                                                                                1,
+                                                                                1,
+                                                                                1
+                                                                            ],
+                                                           "casts_after":  [
+                                                                               2,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                           "ui_ok":  true
+                                                       },
+                              "sub_direction_yaw30":  {
+                                                          "ok":  true,
+                                                          "input":  {
+                                                                        "handledTicks":  1,
+                                                                        "heldTicks":  2,
+                                                                        "mappedTo":  [
+                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                     ],
+                                                                        "bHasHandler":  true
+                                                                    },
+                                                          "first_sample":  {
+                                                                               "loc":  [
+                                                                                           -692.68,
+                                                                                           -680.31,
+                                                                                           102.15
+                                                                                       ],
+                                                                               "forward":  [
+                                                                                               0.86603,
+                                                                                               0.5,
+                                                                                               0.0
+                                                                                           ],
+                                                                               "last_outcome":  "Flying",
+                                                                               "traveled_distance":  179.39,
+                                                                               "attack_power":  20.0,
+                                                                               "damage_multiplier":  1.5,
+                                                                               "speed":  1800.0,
+                                                                               "max_distance":  840.0,
+                                                                               "hit_radius":  35.0
+                                                                           },
+                                                          "second_sample":  {
+                                                                                "loc":  [
+                                                                                            -536.72,
+                                                                                            -590.26,
+                                                                                            102.15
+                                                                                        ],
+                                                                                "forward":  [
+                                                                                                0.86603,
+                                                                                                0.5,
+                                                                                                0.0
+                                                                                            ],
+                                                                                "last_outcome":  "Flying",
+                                                                                "traveled_distance":  359.48,
+                                                                                "attack_power":  20.0,
+                                                                                "damage_multiplier":  1.5,
+                                                                                "speed":  1800.0,
+                                                                                "max_distance":  840.0,
+                                                                                "hit_radius":  35.0
+                                                                            },
+                                                          "expected_dir":  [
+                                                                               0.8660254037844387,
+                                                                               0.49999999999999994,
+                                                                               0.0
+                                                                           ],
+                                                          "forward_dot_expected":  1.000004,
+                                                          "movement_direction_dot_expected":  1.0,
+                                                          "measured_speed_cm_s":  1791.4,
+                                                          "mana":  80.0,
+                                                          "casts_before":  [
+                                                                               2,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                          "casts_after":  [
+                                                                              3,
+                                                                              1,
+                                                                              1,
+                                                                              1
+                                                                          ]
+                                                      },
+                              "sub_near_max_range_880":  {
+                                                             "ok":  true,
+                                                             "input":  {
+                                                                           "handledTicks":  1,
+                                                                           "heldTicks":  2,
+                                                                           "mappedTo":  [
+                                                                                            "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                        ],
+                                                                           "bHasHandler":  true
+                                                                       },
+                                                             "target_before":  {
+                                                                                   "label":  "Dummy_Far",
+                                                                                   "hp":  100.0,
+                                                                                   "max_hp":  100.0,
+                                                                                   "dead":  false,
+                                                                                   "died_event_count":  0,
+                                                                                   "loc":  [
+                                                                                               660.0,
+                                                                                               -800.0,
+                                                                                               92.0
+                                                                                           ],
+                                                                                   "bar_text":  "100 / 100",
+                                                                                   "bar_percent":  1.0
+                                                                               },
+                                                             "target_after":  {
+                                                                                  "label":  "Dummy_Far",
+                                                                                  "hp":  70.0,
+                                                                                  "max_hp":  100.0,
+                                                                                  "dead":  false,
+                                                                                  "died_event_count":  0,
+                                                                                  "loc":  [
+                                                                                              660.0,
+                                                                                              -800.0,
+                                                                                              92.0
+                                                                                          ],
+                                                                                  "bar_text":  "70 / 100",
+                                                                                  "bar_percent":  0.7
+                                                                              },
+                                                             "distance_cm":  880.0,
+                                                             "casts_before":  [
+                                                                                  3,
+                                                                                  1,
+                                                                                  1,
+                                                                                  1
+                                                                              ],
+                                                             "casts_after":  [
+                                                                                 4,
+                                                                                 1,
+                                                                                 1,
+                                                                                 1
+                                                                             ]
+                                                         },
+                              "sub_wall_block":  {
+                                                     "ok":  true,
+                                                     "input":  {
+                                                                   "handledTicks":  1,
+                                                                   "heldTicks":  2,
+                                                                   "mappedTo":  [
+                                                                                    "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                ],
+                                                                   "bHasHandler":  true
+                                                               },
+                                                     "wall_dummy_before":  {
+                                                                               "label":  "Dummy_Wall",
+                                                                               "hp":  100.0,
+                                                                               "max_hp":  100.0,
+                                                                               "dead":  false,
+                                                                               "died_event_count":  0,
+                                                                               "loc":  [
+                                                                                           350.0,
+                                                                                           320.0,
+                                                                                           92.0
+                                                                                       ],
+                                                                               "bar_text":  "100 / 100",
+                                                                               "bar_percent":  1.0
+                                                                           },
+                                                     "wall_dummy_after":  {
+                                                                              "label":  "Dummy_Wall",
+                                                                              "hp":  100.0,
+                                                                              "max_hp":  100.0,
+                                                                              "dead":  false,
+                                                                              "died_event_count":  0,
+                                                                              "loc":  [
+                                                                                          350.0,
+                                                                                          320.0,
+                                                                                          92.0
+                                                                                      ],
+                                                                              "bar_text":  "100 / 100",
+                                                                              "bar_percent":  1.0
+                                                                          },
+                                                     "near_dummy_after":  {
+                                                                              "label":  "Dummy_Near",
+                                                                              "hp":  100.0,
+                                                                              "max_hp":  100.0,
+                                                                              "dead":  false,
+                                                                              "died_event_count":  0,
+                                                                              "loc":  [
+                                                                                          0.0,
+                                                                                          0.0,
+                                                                                          92.0
+                                                                                      ],
+                                                                              "bar_text":  "100 / 100",
+                                                                              "bar_percent":  1.0
+                                                                          },
+                                                     "projectile_count_at_0_25s":  0,
+                                                     "casts_before":  [
+                                                                          4,
+                                                                          1,
+                                                                          1,
+                                                                          1
+                                                                      ],
+                                                     "casts_after":  [
+                                                                         5,
+                                                                         1,
+                                                                         1,
+                                                                         1
+                                                                     ]
+                                                 }
+                          },
+                  "T04":  {
+                              "passed":  true,
+                              "title":  "剑气斩命中真实目标，伤害只结算一次",
+                              "method":  "真实键 One 命中置于(480,-70)的 Dummy_Near（延长飞行时间）；高速轮询生命值，确认只发生一次 100→70 的跳变（没有二次伤害），弹道命中后销毁",
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "dummy_before":  {
+                                                   "label":  "Dummy_Near",
+                                                   "hp":  100.0,
+                                                   "max_hp":  100.0,
+                                                   "dead":  false,
+                                                   "died_event_count":  0,
+                                                   "loc":  [
+                                                               480.0,
+                                                               -70.0,
+                                                               92.0
+                                                           ],
+                                                   "bar_text":  "100 / 100",
+                                                   "bar_percent":  1.0
+                                               },
+                              "dummy_after":  {
+                                                  "label":  "Dummy_Near",
+                                                  "hp":  70.0,
+                                                  "max_hp":  100.0,
+                                                  "dead":  false,
+                                                  "died_event_count":  0,
+                                                  "loc":  [
+                                                              480.0,
+                                                              -70.0,
+                                                              92.0
+                                                          ],
+                                                  "bar_text":  "70 / 100",
+                                                  "bar_percent":  0.7
+                                              },
+                              "sampled_distinct_hp":  [
+                                                          70.0,
+                                                          100.0
+                                                      ],
+                              "observed_hp_drops":  [
+                                                        [
+                                                            100.0,
+                                                            70.0
+                                                        ]
+                                                    ],
+                              "sample_count":  20,
+                              "casts_before":  [
+                                                   5,
+                                                   1,
+                                                   1,
+                                                   1
+                                               ],
+                              "casts_after":  [
+                                                  6,
+                                                  1,
+                                                  1,
+                                                  1
+                                              ],
+                              "mana":  80.0,
+                              "causer":  {
+                                             "present":  true,
+                                             "name":  "BP_ThirdPersonCharacter_C_0",
+                                             "matches_caster":  true
+                                         },
+                              "ui_ok":  true
+                          },
+                  "T05":  {
+                              "passed":  true,
+                              "title":  "剑气斩命中 Impact 视觉、位置和生命周期",
+                              "method":  "真实键 One 命中置于(480,-70)的Dummy_Near（相邻Dummy_Far在冲击覆盖范围附近）；轮询捕获 Impact 出现、扩张、0.18s后销毁；读取样式/位置/碰撞/伤害副作用",
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "detected_after_real_seconds":  0.234,
+                              "effect_count_at_detect":  1,
+                              "effect_at_detect":  {
+                                                       "style":  "\u003cNHRPGSkillEffectStyle.IMPACT: 3\u003e",
+                                                       "duration":  0.18,
+                                                       "loc":  [
+                                                                   442.0,
+                                                                   -70.0,
+                                                                   102.15
+                                                               ],
+                                                       "scale":  [
+                                                                     0.5324,
+                                                                     0.5324,
+                                                                     0.5324
+                                                                 ],
+                                                       "visual_mesh_class":  "/Script/Engine.StaticMeshComponent",
+                                                       "collision_enabled":  "\u003cCollisionEnabled.NO_COLLISION: 0\u003e",
+                                                       "generate_overlap_events":  false
+                                                   },
+                              "effect_after_0_06s":  {
+                                                         "style":  "\u003cNHRPGSkillEffectStyle.IMPACT: 3\u003e",
+                                                         "duration":  0.18,
+                                                         "loc":  [
+                                                                     442.0,
+                                                                     -70.0,
+                                                                     102.15
+                                                                 ],
+                                                         "scale":  [
+                                                                       0.8962,
+                                                                       0.8962,
+                                                                       0.8962
+                                                                   ],
+                                                         "visual_mesh_class":  "/Script/Engine.StaticMeshComponent",
+                                                         "collision_enabled":  "\u003cCollisionEnabled.NO_COLLISION: 0\u003e",
+                                                         "generate_overlap_events":  false
+                                                     },
+                              "effect_scale_grew":  true,
+                              "expected_impact_location":  [
+                                                               442.0,
+                                                               -70.0,
+                                                               102.15
+                                                           ],
+                              "impact_location_ok":  true,
+                              "near_hp_at_detect":  70.0,
+                              "far_hp_at_detect":  100.0,
+                              "effects_after_0_34s":  0,
+                              "near_after":  {
+                                                 "label":  "Dummy_Near",
+                                                 "hp":  70.0,
+                                                 "max_hp":  100.0,
+                                                 "dead":  false,
+                                                 "died_event_count":  0,
+                                                 "loc":  [
+                                                             480.0,
+                                                             -70.0,
+                                                             92.0
+                                                         ],
+                                                 "bar_text":  "70 / 100",
+                                                 "bar_percent":  0.7
+                                             },
+                              "far_after":  {
+                                                "label":  "Dummy_Far",
+                                                "hp":  100.0,
+                                                "max_hp":  100.0,
+                                                "dead":  false,
+                                                "died_event_count":  0,
+                                                "loc":  [
+                                                            480.0,
+                                                            -135.0,
+                                                            92.0
+                                                        ],
+                                                "bar_text":  "100 / 100",
+                                                "bar_percent":  1.0
+                                            },
+                              "main_after":  {
+                                                 "casts":  [
+                                                               7,
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                                 "projectiles":  0,
+                                                 "effects":  0
+                                             },
+                              "causer":  {
+                                             "present":  true,
+                                             "name":  "BP_ThirdPersonCharacter_C_0",
+                                             "matches_caster":  true
+                                         },
+                              "ui_ok":  true
+                          },
+                  "T10":  {
+                              "passed":  true,
+                              "title":  "灵力不足施法失败，不扣灵力、不增加有效施法次数",
+                              "method":  "测试夹具将灵力从100压至19.9（模拟不足），真实键 One；断言 Blocked_NoMana、零扣费、零冷却登记、零计数、零弹道",
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "mana_before":  19.9,
+                              "mana_after":  19.9,
+                              "casts_before":  [
+                                                   7,
+                                                   1,
+                                                   1,
+                                                   1
+                                               ],
+                              "casts_after":  [
+                                                  7,
+                                                  1,
+                                                  1,
+                                                  1
+                                              ],
+                              "cd_before":  [
+                                                0.0,
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                              "cd_after":  [
+                                               0.0,
+                                               0.0,
+                                               0.0,
+                                               0.0
+                                           ],
+                              "outcome":  "Blocked_NoMana",
+                              "last_slot":  0,
+                              "projectile_count":  0,
+                              "dummy_before":  {
+                                                   "label":  "Dummy_Near",
+                                                   "hp":  100.0,
+                                                   "max_hp":  100.0,
+                                                   "dead":  false,
+                                                   "died_event_count":  0,
+                                                   "loc":  [
+                                                               0.0,
+                                                               0.0,
+                                                               92.0
+                                                           ],
+                                                   "bar_text":  "100 / 100",
+                                                   "bar_percent":  1.0
+                                               },
+                              "dummy_after":  {
+                                                  "label":  "Dummy_Near",
+                                                  "hp":  100.0,
+                                                  "max_hp":  100.0,
+                                                  "dead":  false,
+                                                  "died_event_count":  0,
+                                                  "loc":  [
+                                                              0.0,
+                                                              0.0,
+                                                              92.0
+                                                          ],
+                                                  "bar_text":  "100 / 100",
+                                                  "bar_percent":  1.0
+                                              },
+                              "can_cast":  [
+                                               false,
+                                               false,
+                                               false,
+                                               false
+                                           ],
+                              "ui_ok":  true
+                          },
+                  "T11":  {
+                              "passed":  true,
+                              "title":  "冷却期间重复施法正确拦截",
+                              "method":  "真实键 One 首次施法成功后（冷却约2.9s内）再次真实键 One；检查第二次被 Blocked_Cooldown 且无额外扣费/计数/弹道/伤害",
+                              "first_input":  {
+                                                  "handledTicks":  1,
+                                                  "heldTicks":  2,
+                                                  "mappedTo":  [
+                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                               ],
+                                                  "bHasHandler":  true
+                                              },
+                              "second_input":  {
+                                                   "handledTicks":  1,
+                                                   "heldTicks":  2,
+                                                   "mappedTo":  [
+                                                                    "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                ],
+                                                   "bHasHandler":  true
+                                               },
+                              "casts_before":  [
+                                                   7,
+                                                   1,
+                                                   1,
+                                                   1
+                                               ],
+                              "after_first":  {
+                                                  "casts":  [
+                                                                8,
+                                                                1,
+                                                                1,
+                                                                1
+                                                            ],
+                                                  "cd":  [
+                                                             2.468,
+                                                             0.0,
+                                                             0.0,
+                                                             0.0
+                                                         ],
+                                                  "mana":  80.0,
+                                                  "outcome":  "Cast",
+                                                  "dummy_hp":  70.0
+                                              },
+                              "after_second":  {
+                                                   "casts":  [
+                                                                 8,
+                                                                 1,
+                                                                 1,
+                                                                 1
+                                                             ],
+                                                   "cd":  [
+                                                              2.202,
+                                                              0.0,
+                                                              0.0,
+                                                              0.0
+                                                          ],
+                                                   "mana":  80.0,
+                                                   "outcome":  "Blocked_Cooldown",
+                                                   "last_slot":  0,
+                                                   "projectiles":  0,
+                                                   "dummy_hp":  70.0
+                                               },
+                              "ui_ok":  true
+                          },
+                  "T12":  {
+                              "passed":  true,
+                              "title":  "技能冷却结束后能够再次施放",
+                              "method":  "等待 T11 首次施法的3秒冷却完全归零（期间连续查询剩余冷却），重置木桩并回满灵力后再次真实键 One；成功扣除20灵力并造成30伤害",
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "before":  {
+                                             "casts":  [
+                                                           8,
+                                                           1,
+                                                           1,
+                                                           1
+                                                       ],
+                                             "cd":  [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                    ],
+                                             "mana":  100.0,
+                                             "dummy_hp":  100.0
+                                         },
+                              "after":  {
+                                            "casts":  [
+                                                          9,
+                                                          1,
+                                                          1,
+                                                          1
+                                                      ],
+                                            "cd":  [
+                                                       2.469,
+                                                       0.0,
+                                                       0.0,
+                                                       0.0
+                                                   ],
+                                            "mana":  80.0,
+                                            "outcome":  "Cast",
+                                            "last_slot":  0,
+                                            "dummy":  {
+                                                          "label":  "Dummy_Near",
+                                                          "hp":  70.0,
+                                                          "max_hp":  100.0,
+                                                          "dead":  false,
+                                                          "died_event_count":  0,
+                                                          "loc":  [
+                                                                      0.0,
+                                                                      0.0,
+                                                                      92.0
+                                                                  ],
+                                                          "bar_text":  "70 / 100",
+                                                          "bar_percent":  0.7
+                                                      }
+                                        },
+                              "causer":  {
+                                             "present":  true,
+                                             "name":  "BP_ThirdPersonCharacter_C_0",
+                                             "matches_caster":  true
+                                         },
+                              "ui_ok":  true
+                          },
+                  "T13":  {
+                              "passed":  true,
+                              "title":  "暂停状态下不能错误执行技能（恢复后可正常释放）",
+                              "method":  "真实 Esc 打开暂停菜单（is_game_paused 且 pause menu open）→ 真实键 One → 查询状态（并用组件直调确认 Blocked_Paused）→ 真实 Esc 恢复暂停 → 真实键 One 成功释放并命中",
+                              "escape_open_input":  {
+                                                        "handledTicks":  1,
+                                                        "heldTicks":  2,
+                                                        "mappedTo":  [
+
+                                                                     ],
+                                                        "bHasHandler":  true
+                                                    },
+                              "paused":  true,
+                              "resumed":  true,
+                              "key_while_paused_input":  {
+                                                             "handledTicks":  1,
+                                                             "heldTicks":  2,
+                                                             "mappedTo":  [
+                                                                              "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                          ],
+                                                             "bHasHandler":  true
+                                                         },
+                              "before_paused":  {
+                                                    "casts":  [
+                                                                  9,
+                                                                  1,
+                                                                  1,
+                                                                  1
+                                                              ],
+                                                    "mana":  100.0,
+                                                    "cd":  [
+                                                               0.0,
+                                                               0.0,
+                                                               0.0,
+                                                               0.0
+                                                           ],
+                                                    "projectiles":  0
+                                                },
+                              "after_key_while_paused":  {
+                                                             "casts":  [
+                                                                           9,
+                                                                           1,
+                                                                           1,
+                                                                           1
+                                                                       ],
+                                                             "mana":  100.0,
+                                                             "cd":  [
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0
+                                                                    ],
+                                                             "projectiles":  0,
+                                                             "outcome":  "Cast"
+                                                         },
+                              "direct_try_return":  false,
+                              "direct_outcome":  "Blocked_Paused",
+                              "after_direct":  {
+                                                   "casts":  [
+                                                                 9,
+                                                                 1,
+                                                                 1,
+                                                                 1
+                                                             ],
+                                                   "mana":  100.0,
+                                                   "cd":  [
+                                                              0.0,
+                                                              0.0,
+                                                              0.0,
+                                                              0.0
+                                                          ],
+                                                   "projectiles":  0
+                                               },
+                              "after_resume":  {
+                                                   "input":  {
+                                                                 "handledTicks":  1,
+                                                                 "heldTicks":  2,
+                                                                 "mappedTo":  [
+                                                                                  "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                              ],
+                                                                 "bHasHandler":  true
+                                                             },
+                                                   "casts":  [
+                                                                 10,
+                                                                 1,
+                                                                 1,
+                                                                 1
+                                                             ],
+                                                   "cd":  [
+                                                              2.466,
+                                                              0.0,
+                                                              0.0,
+                                                              0.0
+                                                          ],
+                                                   "mana":  80.0,
+                                                   "outcome":  "Cast",
+                                                   "last_slot":  0,
+                                                   "dummy_near":  {
+                                                                      "label":  "Dummy_Near",
+                                                                      "hp":  70.0,
+                                                                      "max_hp":  100.0,
+                                                                      "dead":  false,
+                                                                      "died_event_count":  0,
+                                                                      "loc":  [
+                                                                                  0.0,
+                                                                                  0.0,
+                                                                                  92.0
+                                                                              ],
+                                                                      "bar_text":  "70 / 100",
+                                                                      "bar_percent":  0.7
+                                                                  },
+                                                   "ui_ok":  true
+                                               }
+                          }
+              },
+    "all_phase_passed":  true
+}

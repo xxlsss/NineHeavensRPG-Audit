@@ -1,0 +1,1256 @@
+﻿{
+    "phase":  "C",
+    "tests":  {
+                  "T15":  {
+                              "passed":  true,
+                              "title":  "技能与普通攻击交替使用，检查输入、伤害、资源、冷却和 UI 同步",
+                              "method":  "真实 LMB → 真实 One(QiBlade) → Two(BladeRing) → Three(QiDash) → Four(灵力不足失败) → RestoreMana夹具 → Four(QiShield成功)；每步读取技能组件/属性/木桩WBP与HUD文本+遮罩+读秒",
+                              "steps":  [
+                                            {
+                                                "step":  "LMB_basic",
+                                                "action":  "LeftMouseButton",
+                                                "ok":  true,
+                                                "input":  {
+                                                              "handledTicks":  1,
+                                                              "heldTicks":  2,
+                                                              "mappedTo":  [
+                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Attack.IA_Attack"
+                                                                           ],
+                                                              "bHasHandler":  true
+                                                          },
+                                                "dummy_before":  100.0,
+                                                "dummy_after":  80.0,
+                                                "attr_before":  {
+                                                                    "health":  100.0,
+                                                                    "max_health":  100.0,
+                                                                    "mana":  100.0,
+                                                                    "max_mana":  100.0
+                                                                },
+                                                "attr_after":  {
+                                                                   "health":  100.0,
+                                                                   "max_health":  100.0,
+                                                                   "mana":  100.0,
+                                                                   "max_mana":  100.0
+                                                               },
+                                                "attack_outcome":  "Hit",
+                                                "casts_after":  [
+                                                                    10,
+                                                                    1,
+                                                                    1,
+                                                                    1
+                                                                ],
+                                                "ui_ok":  true,
+                                                "ui":  {
+                                                           "mana_text":  "100 / 100",
+                                                           "health_text":  "100 / 100",
+                                                           "mask":  [
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e"
+                                                                    ],
+                                                           "cd_texts":  [
+                                                                            "0.0",
+                                                                            "0.1",
+                                                                            "0.3",
+                                                                            "0.1",
+                                                                            "0.1"
+                                                                        ]
+                                                       }
+                                            },
+                                            {
+                                                "step":  "QiBlade",
+                                                "action":  "One",
+                                                "ok":  true,
+                                                "input":  {
+                                                              "handledTicks":  1,
+                                                              "heldTicks":  2,
+                                                              "mappedTo":  [
+                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                           ],
+                                                              "bHasHandler":  true
+                                                          },
+                                                "dummy_before":  {
+                                                                     "label":  "Dummy_Near",
+                                                                     "hp":  80.0,
+                                                                     "max_hp":  100.0,
+                                                                     "dead":  false,
+                                                                     "died_event_count":  0,
+                                                                     "loc":  [
+                                                                                 0.0,
+                                                                                 0.0,
+                                                                                 92.0
+                                                                             ],
+                                                                     "bar_text":  "80 / 100",
+                                                                     "bar_percent":  0.8
+                                                                 },
+                                                "dummy_after":  {
+                                                                    "label":  "Dummy_Near",
+                                                                    "hp":  50.0,
+                                                                    "max_hp":  100.0,
+                                                                    "dead":  false,
+                                                                    "died_event_count":  0,
+                                                                    "loc":  [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                92.0
+                                                                            ],
+                                                                    "bar_text":  "50 / 100",
+                                                                    "bar_percent":  0.5
+                                                                },
+                                                "attr_before":  {
+                                                                    "health":  100.0,
+                                                                    "max_health":  100.0,
+                                                                    "mana":  100.0,
+                                                                    "max_mana":  100.0
+                                                                },
+                                                "attr_after":  {
+                                                                   "health":  100.0,
+                                                                   "max_health":  100.0,
+                                                                   "mana":  80.0,
+                                                                   "max_mana":  100.0
+                                                               },
+                                                "casts_after":  [
+                                                                    11,
+                                                                    1,
+                                                                    1,
+                                                                    1
+                                                                ],
+                                                "cd_after":  [
+                                                                 2.435,
+                                                                 0.0,
+                                                                 0.0,
+                                                                 0.0
+                                                             ],
+                                                "outcome":  "Cast",
+                                                "ui_ok":  true,
+                                                "ui":  {
+                                                           "mana_text":  "80 / 100",
+                                                           "health_text":  "100 / 100",
+                                                           "mask":  [
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e"
+                                                                    ],
+                                                           "cd_texts":  [
+                                                                            "0.0",
+                                                                            "2.4",
+                                                                            "0.3",
+                                                                            "0.1",
+                                                                            "0.1"
+                                                                        ]
+                                                       }
+                                            },
+                                            {
+                                                "step":  "BladeRing",
+                                                "action":  "Two",
+                                                "ok":  true,
+                                                "input":  {
+                                                              "handledTicks":  1,
+                                                              "heldTicks":  2,
+                                                              "mappedTo":  [
+                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                           ],
+                                                              "bHasHandler":  true
+                                                          },
+                                                "dummy_before":  {
+                                                                     "label":  "Dummy_Near",
+                                                                     "hp":  50.0,
+                                                                     "max_hp":  100.0,
+                                                                     "dead":  false,
+                                                                     "died_event_count":  0,
+                                                                     "loc":  [
+                                                                                 0.0,
+                                                                                 0.0,
+                                                                                 92.0
+                                                                             ],
+                                                                     "bar_text":  "50 / 100",
+                                                                     "bar_percent":  0.5
+                                                                 },
+                                                "dummy_after":  {
+                                                                    "label":  "Dummy_Near",
+                                                                    "hp":  26.0,
+                                                                    "max_hp":  100.0,
+                                                                    "dead":  false,
+                                                                    "died_event_count":  0,
+                                                                    "loc":  [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                92.0
+                                                                            ],
+                                                                    "bar_text":  "26 / 100",
+                                                                    "bar_percent":  0.26
+                                                                },
+                                                "attr_before":  {
+                                                                    "health":  100.0,
+                                                                    "max_health":  100.0,
+                                                                    "mana":  80.0,
+                                                                    "max_mana":  100.0
+                                                                },
+                                                "attr_after":  {
+                                                                   "health":  100.0,
+                                                                   "max_health":  100.0,
+                                                                   "mana":  45.0,
+                                                                   "max_mana":  100.0
+                                                               },
+                                                "casts_after":  [
+                                                                    11,
+                                                                    2,
+                                                                    1,
+                                                                    1
+                                                                ],
+                                                "cd_after":  [
+                                                                 1.836,
+                                                                 7.436,
+                                                                 0.0,
+                                                                 0.0
+                                                             ],
+                                                "outcome":  "Cast",
+                                                "ui_ok":  true,
+                                                "ui":  {
+                                                           "mana_text":  "45 / 100",
+                                                           "health_text":  "100 / 100",
+                                                           "mask":  [
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e"
+                                                                    ],
+                                                           "cd_texts":  [
+                                                                            "0.0",
+                                                                            "1.8",
+                                                                            "7.4",
+                                                                            "0.1",
+                                                                            "0.1"
+                                                                        ]
+                                                       }
+                                            },
+                                            {
+                                                "step":  "QiDash",
+                                                "action":  "Three",
+                                                "ok":  true,
+                                                "input":  {
+                                                              "handledTicks":  1,
+                                                              "heldTicks":  2,
+                                                              "mappedTo":  [
+                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                           ],
+                                                              "bHasHandler":  true
+                                                          },
+                                                "dummy_before":  {
+                                                                     "label":  "Dummy_Near",
+                                                                     "hp":  26.0,
+                                                                     "max_hp":  100.0,
+                                                                     "dead":  false,
+                                                                     "died_event_count":  0,
+                                                                     "loc":  [
+                                                                                 0.0,
+                                                                                 0.0,
+                                                                                 92.0
+                                                                             ],
+                                                                     "bar_text":  "26 / 100",
+                                                                     "bar_percent":  0.26
+                                                                 },
+                                                "dummy_after":  {
+                                                                    "label":  "Dummy_Near",
+                                                                    "hp":  6.0,
+                                                                    "max_hp":  100.0,
+                                                                    "dead":  false,
+                                                                    "died_event_count":  0,
+                                                                    "loc":  [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                92.0
+                                                                            ],
+                                                                    "bar_text":  "6 / 100",
+                                                                    "bar_percent":  0.06
+                                                                },
+                                                "attr_before":  {
+                                                                    "health":  100.0,
+                                                                    "max_health":  100.0,
+                                                                    "mana":  45.0,
+                                                                    "max_mana":  100.0
+                                                                },
+                                                "attr_after":  {
+                                                                   "health":  100.0,
+                                                                   "max_health":  100.0,
+                                                                   "mana":  20.0,
+                                                                   "max_mana":  100.0
+                                                               },
+                                                "casts_after":  [
+                                                                    11,
+                                                                    2,
+                                                                    2,
+                                                                    1
+                                                                ],
+                                                "cd_after":  [
+                                                                 1.169,
+                                                                 6.769,
+                                                                 5.37,
+                                                                 0.0
+                                                             ],
+                                                "outcome":  "Cast",
+                                                "displacement_2d":  600.0,
+                                                "direction_dot":  1.0,
+                                                "ui_ok":  true,
+                                                "ui":  {
+                                                           "mana_text":  "20 / 100",
+                                                           "health_text":  "100 / 100",
+                                                           "mask":  [
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e"
+                                                                    ],
+                                                           "cd_texts":  [
+                                                                            "0.0",
+                                                                            "1.2",
+                                                                            "6.8",
+                                                                            "5.4",
+                                                                            "0.1"
+                                                                        ]
+                                                       }
+                                            },
+                                            {
+                                                "step":  "QiShield_insufficient_mana",
+                                                "action":  "Four",
+                                                "ok":  true,
+                                                "input":  {
+                                                              "handledTicks":  1,
+                                                              "heldTicks":  2,
+                                                              "mappedTo":  [
+                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                           ],
+                                                              "bHasHandler":  true
+                                                          },
+                                                "attr_before":  {
+                                                                    "health":  100.0,
+                                                                    "max_health":  100.0,
+                                                                    "mana":  20.0,
+                                                                    "max_mana":  100.0
+                                                                },
+                                                "attr_after":  {
+                                                                   "health":  100.0,
+                                                                   "max_health":  100.0,
+                                                                   "mana":  20.0,
+                                                                   "max_mana":  100.0
+                                                               },
+                                                "casts_after":  [
+                                                                    11,
+                                                                    2,
+                                                                    2,
+                                                                    1
+                                                                ],
+                                                "cd_after":  [
+                                                                 0.902,
+                                                                 6.502,
+                                                                 5.103,
+                                                                 0.0
+                                                             ],
+                                                "outcome":  "Blocked_NoMana",
+                                                "shield_active":  false,
+                                                "ui_ok":  true,
+                                                "ui":  {
+                                                           "mana_text":  "20 / 100",
+                                                           "mask":  [
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e"
+                                                                    ],
+                                                           "cd_texts":  [
+                                                                            "0.0",
+                                                                            "0.9",
+                                                                            "6.5",
+                                                                            "5.1",
+                                                                            "0.1"
+                                                                        ]
+                                                       }
+                                            },
+                                            {
+                                                "step":  "QiShield_after_RestoreMana_fixture",
+                                                "action":  "Four",
+                                                "ok":  true,
+                                                "input":  {
+                                                              "handledTicks":  1,
+                                                              "heldTicks":  2,
+                                                              "mappedTo":  [
+                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                           ],
+                                                              "bHasHandler":  true
+                                                          },
+                                                "fixture":  "RestoreMana(999999) before cast (test fixture only; no in-game regen)",
+                                                "attr_before":  {
+                                                                    "health":  100.0,
+                                                                    "max_health":  100.0,
+                                                                    "mana":  100.0,
+                                                                    "max_mana":  100.0
+                                                                },
+                                                "attr_after":  {
+                                                                   "health":  100.0,
+                                                                   "max_health":  100.0,
+                                                                   "mana":  70.0,
+                                                                   "max_mana":  100.0
+                                                               },
+                                                "casts_after":  [
+                                                                    11,
+                                                                    2,
+                                                                    2,
+                                                                    2
+                                                                ],
+                                                "cd_after":  [
+                                                                 0.502,
+                                                                 6.102,
+                                                                 4.703,
+                                                                 11.734
+                                                             ],
+                                                "outcome":  "Cast",
+                                                "shield_active":  true,
+                                                "shield_reduction":  0.5,
+                                                "shield_remaining":  4.734,
+                                                "ui_ok":  true,
+                                                "ui":  {
+                                                           "mana_text":  "70 / 100",
+                                                           "health_text":  "100 / 100",
+                                                           "mask":  [
+                                                                        "\u003cSlateVisibility.HIDDEN: 2\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e",
+                                                                        "\u003cSlateVisibility.HIT_TEST_INVISIBLE: 3\u003e"
+                                                                    ],
+                                                           "cd_texts":  [
+                                                                            "0.0",
+                                                                            "0.5",
+                                                                            "6.1",
+                                                                            "4.7",
+                                                                            "11.7"
+                                                                        ]
+                                                       }
+                                            }
+                                        ],
+                              "ui_baseline_ok":  true
+                          },
+                  "T17":  {
+                              "passed":  true,
+                              "title":  "死亡、目标销毁、技能效果销毁等边界条件测试",
+                              "method":  "(a) Dummy_Near 夹具预伤80→真实 One 击杀→冷却后再真实 One 命中已死目标→ResetDummy；(b) Dummy_Far 作为一次性目标，真实 One 发射后在飞行途中销毁该目标，弹道自然消散且无事件/无残留；(c) 等待后检查弹道与视觉 Actor 清零",
+                              "dead_dummy":  {
+                                                 "ok":  true,
+                                                 "died_before":  0,
+                                                 "pre_damage_fixture":  {
+                                                                            "base_damage":  80.0,
+                                                                            "after":  {
+                                                                                          "label":  "Dummy_Near",
+                                                                                          "hp":  20.0,
+                                                                                          "max_hp":  100.0,
+                                                                                          "dead":  false,
+                                                                                          "died_event_count":  0,
+                                                                                          "loc":  [
+                                                                                                      0.0,
+                                                                                                      0.0,
+                                                                                                      92.0
+                                                                                                  ],
+                                                                                          "bar_text":  "20 / 100",
+                                                                                          "bar_percent":  0.2
+                                                                                      }
+                                                                        },
+                                                 "kill_input":  {
+                                                                    "handledTicks":  1,
+                                                                    "heldTicks":  2,
+                                                                    "mappedTo":  [
+                                                                                     "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                 ],
+                                                                    "bHasHandler":  true
+                                                                },
+                                                 "kill_dummy":  {
+                                                                    "label":  "Dummy_Near",
+                                                                    "hp":  0.0,
+                                                                    "max_hp":  100.0,
+                                                                    "dead":  true,
+                                                                    "died_event_count":  1,
+                                                                    "loc":  [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                92.0
+                                                                            ],
+                                                                    "bar_text":  "0 / 100",
+                                                                    "bar_percent":  0.0
+                                                                },
+                                                 "kill_causer":  {
+                                                                     "present":  true,
+                                                                     "name":  "BP_ThirdPersonCharacter_C_0",
+                                                                     "matches_caster":  true
+                                                                 },
+                                                 "kill_main_after":  {
+                                                                         "casts":  [
+                                                                                       12,
+                                                                                       2,
+                                                                                       2,
+                                                                                       2
+                                                                                   ],
+                                                                         "mana":  80.0,
+                                                                         "outcome":  "Cast"
+                                                                     },
+                                                 "second_input":  {
+                                                                      "handledTicks":  1,
+                                                                      "heldTicks":  2,
+                                                                      "mappedTo":  [
+                                                                                       "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                   ],
+                                                                      "bHasHandler":  true
+                                                                  },
+                                                 "after_hit_dead":  {
+                                                                        "label":  "Dummy_Near",
+                                                                        "hp":  0.0,
+                                                                        "max_hp":  100.0,
+                                                                        "dead":  true,
+                                                                        "died_event_count":  1,
+                                                                        "loc":  [
+                                                                                    0.0,
+                                                                                    0.0,
+                                                                                    92.0
+                                                                                ],
+                                                                        "bar_text":  "0 / 100",
+                                                                        "bar_percent":  0.0
+                                                                    },
+                                                 "after_hit_dead_main":  {
+                                                                             "casts":  [
+                                                                                           13,
+                                                                                           2,
+                                                                                           2,
+                                                                                           2
+                                                                                       ],
+                                                                             "mana":  80.0,
+                                                                             "outcome":  "Cast"
+                                                                         },
+                                                 "after_reset":  {
+                                                                     "label":  "Dummy_Near",
+                                                                     "hp":  100.0,
+                                                                     "max_hp":  100.0,
+                                                                     "dead":  false,
+                                                                     "died_event_count":  1,
+                                                                     "loc":  [
+                                                                                 0.0,
+                                                                                 0.0,
+                                                                                 92.0
+                                                                             ],
+                                                                     "bar_text":  "100 / 100",
+                                                                     "bar_percent":  1.0
+                                                                 }
+                                             },
+                              "target_destroyed":  {
+                                                       "ok":  true,
+                                                       "input":  {
+                                                                     "handledTicks":  1,
+                                                                     "heldTicks":  2,
+                                                                     "mappedTo":  [
+                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                  ],
+                                                                     "bHasHandler":  true
+                                                                 },
+                                                       "destroyed_at_traveled_cm":  179.52,
+                                                       "destroyed_at_loc":  [
+                                                                                19.52,
+                                                                                -70.0,
+                                                                                102.15
+                                                                            ],
+                                                       "far_destroyed":  true,
+                                                       "remaining_dummy_labels":  [
+                                                                                      "Dummy_Near",
+                                                                                      "Dummy_Wall"
+                                                                                  ],
+                                                       "projectile_last_seen_traveled":  839.96,
+                                                       "projectile_count_after":  0,
+                                                       "effect_count_after":  0,
+                                                       "near_dummy_after":  {
+                                                                                "label":  "Dummy_Near",
+                                                                                "hp":  100.0,
+                                                                                "max_hp":  100.0,
+                                                                                "dead":  false,
+                                                                                "died_event_count":  1,
+                                                                                "loc":  [
+                                                                                            -200.0,
+                                                                                            -600.0,
+                                                                                            92.0
+                                                                                        ],
+                                                                                "bar_text":  "100 / 100",
+                                                                                "bar_percent":  1.0
+                                                                            },
+                                                       "wall_dummy_after":  {
+                                                                                "label":  "Dummy_Wall",
+                                                                                "hp":  100.0,
+                                                                                "max_hp":  100.0,
+                                                                                "dead":  false,
+                                                                                "died_event_count":  0,
+                                                                                "loc":  [
+                                                                                            350.0,
+                                                                                            320.0,
+                                                                                            92.0
+                                                                                        ],
+                                                                                "bar_text":  "100 / 100",
+                                                                                "bar_percent":  1.0
+                                                                            },
+                                                       "main_after":  {
+                                                                          "casts":  [
+                                                                                        14,
+                                                                                        2,
+                                                                                        2,
+                                                                                        2
+                                                                                    ],
+                                                                          "mana":  80.0,
+                                                                          "outcome":  "Cast"
+                                                                      }
+                                                   },
+                              "effects_destroyed":  {
+                                                        "ok":  true,
+                                                        "waited_seconds":  0.0,
+                                                        "projectiles_remaining":  0,
+                                                        "effects_remaining":  0
+                                                    }
+                          },
+                  "T16":  {
+                              "passed":  true,
+                              "title":  "连续按键风暴测试（冷却/灵力不足/暂停/多技能快速交替）",
+                              "method":  "真实 InputToolset 快速连续按键：多技能交替(One,Two,Three,Four)×2；Four×5；One×5；Two×5；Three×5；暂停中 One/Two/Three/Four/One；每次记录输入映射、施法计数、灵力、伤害、冷却、UI 与残留 Actor",
+                              "submissions":  {
+                                                  "multi_skill_alternating":  {
+                                                                                  "ok":  true,
+                                                                                  "sequence":  [
+                                                                                                   "One",
+                                                                                                   "Two",
+                                                                                                   "Three",
+                                                                                                   "Four",
+                                                                                                   "One",
+                                                                                                   "Two",
+                                                                                                   "Three",
+                                                                                                   "Four"
+                                                                                               ],
+                                                                                  "inputs":  [
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "handledTicks":  1,
+                                                                                                     "heldTicks":  2,
+                                                                                                     "mappedTo":  [
+                                                                                                                      "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                                  ],
+                                                                                                     "bHasHandler":  true
+                                                                                                 }
+                                                                                             ],
+                                                                                  "casts_before":  [
+                                                                                                       14,
+                                                                                                       2,
+                                                                                                       2,
+                                                                                                       2
+                                                                                                   ],
+                                                                                  "casts_after":  [
+                                                                                                      15,
+                                                                                                      3,
+                                                                                                      3,
+                                                                                                      2
+                                                                                                  ],
+                                                                                  "mana_before":  100.0,
+                                                                                  "mana_after":  20.0,
+                                                                                  "dummy_before":  {
+                                                                                                       "label":  "Dummy_Near",
+                                                                                                       "hp":  100.0,
+                                                                                                       "max_hp":  100.0,
+                                                                                                       "dead":  false,
+                                                                                                       "died_event_count":  1,
+                                                                                                       "loc":  [
+                                                                                                                   0.0,
+                                                                                                                   0.0,
+                                                                                                                   92.0
+                                                                                                               ],
+                                                                                                       "bar_text":  "100 / 100",
+                                                                                                       "bar_percent":  1.0
+                                                                                                   },
+                                                                                  "dummy_after":  {
+                                                                                                      "label":  "Dummy_Near",
+                                                                                                      "hp":  26.0,
+                                                                                                      "max_hp":  100.0,
+                                                                                                      "dead":  false,
+                                                                                                      "died_event_count":  1,
+                                                                                                      "loc":  [
+                                                                                                                  0.0,
+                                                                                                                  0.0,
+                                                                                                                  92.0
+                                                                                                              ],
+                                                                                                      "bar_text":  "26 / 100",
+                                                                                                      "bar_percent":  0.26
+                                                                                                  },
+                                                                                  "cd_after":  [
+                                                                                                   1.702,
+                                                                                                   6.835,
+                                                                                                   4.967,
+                                                                                                   0.0
+                                                                                               ],
+                                                                                  "outcome":  "Blocked_NoMana",
+                                                                                  "last_slot":  3,
+                                                                                  "displacement_2d":  600.0,
+                                                                                  "shield_active":  false,
+                                                                                  "residual_after_wait":  {
+                                                                                                              "projectiles":  0,
+                                                                                                              "effects":  0,
+                                                                                                              "waited_s":  0.0
+                                                                                                          },
+                                                                                  "ui_ok":  true
+                                                                              },
+                                                  "rapid_key4":  {
+                                                                     "ok":  true,
+                                                                     "sequence":  [
+                                                                                      "Four",
+                                                                                      "Four",
+                                                                                      "Four",
+                                                                                      "Four",
+                                                                                      "Four"
+                                                                                  ],
+                                                                     "inputs":  [
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    }
+                                                                                ],
+                                                                     "casts_before":  [
+                                                                                          15,
+                                                                                          3,
+                                                                                          3,
+                                                                                          2
+                                                                                      ],
+                                                                     "casts_after":  [
+                                                                                         15,
+                                                                                         3,
+                                                                                         3,
+                                                                                         3
+                                                                                     ],
+                                                                     "mana_before":  100.0,
+                                                                     "mana_after":  70.0,
+                                                                     "outcome":  "Blocked_Cooldown",
+                                                                     "last_slot":  3,
+                                                                     "shield_active":  true,
+                                                                     "cd_after":  [
+                                                                                      0.401,
+                                                                                      5.535,
+                                                                                      3.667,
+                                                                                      11.169
+                                                                                  ],
+                                                                     "shield_aura_effects":  1,
+                                                                     "ui_ok":  true
+                                                                 },
+                                                  "rapid_key1":  {
+                                                                     "ok":  true,
+                                                                     "sequence":  [
+                                                                                      "One",
+                                                                                      "One",
+                                                                                      "One",
+                                                                                      "One",
+                                                                                      "One"
+                                                                                  ],
+                                                                     "inputs":  [
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    }
+                                                                                ],
+                                                                     "casts_before":  [
+                                                                                          15,
+                                                                                          3,
+                                                                                          3,
+                                                                                          3
+                                                                                      ],
+                                                                     "casts_after":  [
+                                                                                         16,
+                                                                                         3,
+                                                                                         3,
+                                                                                         3
+                                                                                     ],
+                                                                     "mana_before":  100.0,
+                                                                     "mana_after":  80.0,
+                                                                     "dummy_before":  {
+                                                                                          "label":  "Dummy_Near",
+                                                                                          "hp":  100.0,
+                                                                                          "max_hp":  100.0,
+                                                                                          "dead":  false,
+                                                                                          "died_event_count":  1,
+                                                                                          "loc":  [
+                                                                                                      0.0,
+                                                                                                      0.0,
+                                                                                                      92.0
+                                                                                                  ],
+                                                                                          "bar_text":  "100 / 100",
+                                                                                          "bar_percent":  1.0
+                                                                                      },
+                                                                     "dummy_after":  {
+                                                                                         "label":  "Dummy_Near",
+                                                                                         "hp":  70.0,
+                                                                                         "max_hp":  100.0,
+                                                                                         "dead":  false,
+                                                                                         "died_event_count":  1,
+                                                                                         "loc":  [
+                                                                                                     0.0,
+                                                                                                     0.0,
+                                                                                                     92.0
+                                                                                                 ],
+                                                                                         "bar_text":  "70 / 100",
+                                                                                         "bar_percent":  0.7
+                                                                                     },
+                                                                     "outcome":  "Blocked_Cooldown",
+                                                                     "last_slot":  0,
+                                                                     "cd_after":  [
+                                                                                      2.102,
+                                                                                      3.535,
+                                                                                      1.668,
+                                                                                      9.169
+                                                                                  ],
+                                                                     "projectiles":  0,
+                                                                     "ui_ok":  true
+                                                                 },
+                                                  "rapid_key2":  {
+                                                                     "ok":  true,
+                                                                     "sequence":  [
+                                                                                      "Two",
+                                                                                      "Two",
+                                                                                      "Two",
+                                                                                      "Two",
+                                                                                      "Two"
+                                                                                  ],
+                                                                     "inputs":  [
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    }
+                                                                                ],
+                                                                     "casts_before":  [
+                                                                                          16,
+                                                                                          3,
+                                                                                          3,
+                                                                                          3
+                                                                                      ],
+                                                                     "casts_after":  [
+                                                                                         16,
+                                                                                         4,
+                                                                                         3,
+                                                                                         3
+                                                                                     ],
+                                                                     "mana_before":  100.0,
+                                                                     "mana_after":  65.0,
+                                                                     "dummy_before":  {
+                                                                                          "label":  "Dummy_Near",
+                                                                                          "hp":  100.0,
+                                                                                          "max_hp":  100.0,
+                                                                                          "dead":  false,
+                                                                                          "died_event_count":  1,
+                                                                                          "loc":  [
+                                                                                                      60.0,
+                                                                                                      -40.0,
+                                                                                                      92.0
+                                                                                                  ],
+                                                                                          "bar_text":  "100 / 100",
+                                                                                          "bar_percent":  1.0
+                                                                                      },
+                                                                     "dummy_after":  {
+                                                                                         "label":  "Dummy_Near",
+                                                                                         "hp":  76.0,
+                                                                                         "max_hp":  100.0,
+                                                                                         "dead":  false,
+                                                                                         "died_event_count":  1,
+                                                                                         "loc":  [
+                                                                                                     60.0,
+                                                                                                     -40.0,
+                                                                                                     92.0
+                                                                                                 ],
+                                                                                         "bar_text":  "76 / 100",
+                                                                                         "bar_percent":  0.76
+                                                                                     },
+                                                                     "wall_after":  {
+                                                                                        "label":  "Dummy_Wall",
+                                                                                        "hp":  100.0,
+                                                                                        "max_hp":  100.0,
+                                                                                        "dead":  false,
+                                                                                        "died_event_count":  0,
+                                                                                        "loc":  [
+                                                                                                    350.0,
+                                                                                                    320.0,
+                                                                                                    92.0
+                                                                                                ],
+                                                                                        "bar_text":  "100 / 100",
+                                                                                        "bar_percent":  1.0
+                                                                                    },
+                                                                     "outcome":  "Blocked_Cooldown",
+                                                                     "last_slot":  1,
+                                                                     "cd_after":  [
+                                                                                      0.0,
+                                                                                      6.868,
+                                                                                      0.0,
+                                                                                      3.802
+                                                                                  ],
+                                                                     "projectiles":  0,
+                                                                     "ui_ok":  true
+                                                                 },
+                                                  "rapid_key3":  {
+                                                                     "ok":  true,
+                                                                     "sequence":  [
+                                                                                      "Three",
+                                                                                      "Three",
+                                                                                      "Three",
+                                                                                      "Three",
+                                                                                      "Three"
+                                                                                  ],
+                                                                     "inputs":  [
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    },
+                                                                                    {
+                                                                                        "handledTicks":  1,
+                                                                                        "heldTicks":  2,
+                                                                                        "mappedTo":  [
+                                                                                                         "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                     ],
+                                                                                        "bHasHandler":  true
+                                                                                    }
+                                                                                ],
+                                                                     "casts_before":  [
+                                                                                          16,
+                                                                                          4,
+                                                                                          3,
+                                                                                          3
+                                                                                      ],
+                                                                     "casts_after":  [
+                                                                                         16,
+                                                                                         4,
+                                                                                         4,
+                                                                                         3
+                                                                                     ],
+                                                                     "mana_before":  100.0,
+                                                                     "mana_after":  75.0,
+                                                                     "dummy_before":  {
+                                                                                          "label":  "Dummy_Near",
+                                                                                          "hp":  100.0,
+                                                                                          "max_hp":  100.0,
+                                                                                          "dead":  false,
+                                                                                          "died_event_count":  1,
+                                                                                          "loc":  [
+                                                                                                      0.0,
+                                                                                                      0.0,
+                                                                                                      92.0
+                                                                                                  ],
+                                                                                          "bar_text":  "100 / 100",
+                                                                                          "bar_percent":  1.0
+                                                                                      },
+                                                                     "dummy_after":  {
+                                                                                         "label":  "Dummy_Near",
+                                                                                         "hp":  80.0,
+                                                                                         "max_hp":  100.0,
+                                                                                         "dead":  false,
+                                                                                         "died_event_count":  1,
+                                                                                         "loc":  [
+                                                                                                     0.0,
+                                                                                                     0.0,
+                                                                                                     92.0
+                                                                                                 ],
+                                                                                         "bar_text":  "80 / 100",
+                                                                                         "bar_percent":  0.8
+                                                                                     },
+                                                                     "displacement_2d":  600.0,
+                                                                     "outcome":  "Blocked_Cooldown",
+                                                                     "last_slot":  2,
+                                                                     "cd_after":  [
+                                                                                      0.0,
+                                                                                      5.168,
+                                                                                      4.901,
+                                                                                      2.102
+                                                                                  ],
+                                                                     "projectiles":  0,
+                                                                     "ui_ok":  true
+                                                                 },
+                                                  "paused_inputs":  {
+                                                                        "ok":  true,
+                                                                        "sequence_paused":  [
+                                                                                                "One",
+                                                                                                "Two",
+                                                                                                "Three",
+                                                                                                "Four",
+                                                                                                "One"
+                                                                                            ],
+                                                                        "paused_inputs":  [
+                                                                                              {
+                                                                                                  "handledTicks":  1,
+                                                                                                  "heldTicks":  1,
+                                                                                                  "mappedTo":  [
+                                                                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                               ],
+                                                                                                  "bHasHandler":  true
+                                                                                              },
+                                                                                              {
+                                                                                                  "handledTicks":  1,
+                                                                                                  "heldTicks":  1,
+                                                                                                  "mappedTo":  [
+                                                                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                                               ],
+                                                                                                  "bHasHandler":  true
+                                                                                              },
+                                                                                              {
+                                                                                                  "handledTicks":  1,
+                                                                                                  "heldTicks":  1,
+                                                                                                  "mappedTo":  [
+                                                                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                                               ],
+                                                                                                  "bHasHandler":  true
+                                                                                              },
+                                                                                              {
+                                                                                                  "handledTicks":  1,
+                                                                                                  "heldTicks":  1,
+                                                                                                  "mappedTo":  [
+                                                                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                                                               ],
+                                                                                                  "bHasHandler":  true
+                                                                                              },
+                                                                                              {
+                                                                                                  "handledTicks":  1,
+                                                                                                  "heldTicks":  1,
+                                                                                                  "mappedTo":  [
+                                                                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                                               ],
+                                                                                                  "bHasHandler":  true
+                                                                                              }
+                                                                                          ],
+                                                                        "paused":  true,
+                                                                        "resumed":  true,
+                                                                        "casts_before":  [
+                                                                                             16,
+                                                                                             4,
+                                                                                             4,
+                                                                                             3
+                                                                                         ],
+                                                                        "casts_after":  [
+                                                                                            16,
+                                                                                            4,
+                                                                                            4,
+                                                                                            3
+                                                                                        ],
+                                                                        "mana_before":  100.0,
+                                                                        "mana_after":  100.0,
+                                                                        "cd_before":  [
+                                                                                          0.0,
+                                                                                          4.667,
+                                                                                          4.401,
+                                                                                          1.602
+                                                                                      ],
+                                                                        "cd_after":  [
+                                                                                         0.0,
+                                                                                         4.667,
+                                                                                         4.401,
+                                                                                         1.602
+                                                                                     ],
+                                                                        "projectiles_after":  0,
+                                                                        "direct_paused_return":  false,
+                                                                        "direct_paused_outcome":  "Blocked_Paused"
+                                                                    }
+                                              },
+                              "final_residual_after_wait":  {
+                                                                "waited_s":  0.0,
+                                                                "projectiles":  0,
+                                                                "effects":  0
+                                                            }
+                          }
+              },
+    "all_phase_passed":  true
+}

@@ -1,0 +1,104 @@
+﻿{
+    "dirty_before":  0,
+    "dirty_maps_before":  0,
+    "blueprints":  {
+                       "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter":  {
+                                                                                    "class":  "/Script/Engine.Blueprint",
+                                                                                    "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                                    "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGCharacter\u0027 (0x000001C6B8EE7800) Class \u0027Class\u0027\u003e",
+                                                                                    "loaded":  true
+                                                                                },
+                       "/Game/NineHeavensRPG/Characters/Dummy/BP_NHRPG_TrainingDummy":  {
+                                                                                            "class":  "/Script/Engine.Blueprint",
+                                                                                            "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                                            "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGTrainingDummy\u0027 (0x000001C6B8EEAC80) Class \u0027Class\u0027\u003e",
+                                                                                            "loaded":  true
+                                                                                        },
+                       "/Game/NineHeavensRPG/Characters/Player/AnimationBlueprints/ABP_NHRPGCharacter":  {
+                                                                                                             "class":  "/Script/Engine.AnimBlueprint",
+                                                                                                             "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                                                             "parent":  "\u003cObject \u0027/Script/Engine.AnimInstance\u0027 (0x00007FF4717C4B30) Class \u0027Class\u0027\u003e",
+                                                                                                             "loaded":  true
+                                                                                                         },
+                       "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_HUD":  {
+                                                                         "class":  "/Script/UMGEditor.WidgetBlueprint",
+                                                                         "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                         "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGHUDWidget\u0027 (0x000001C6B8EE8E80) Class \u0027Class\u0027\u003e",
+                                                                         "loaded":  true
+                                                                     },
+                       "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_AttributeBars":  {
+                                                                                   "class":  "/Script/UMGEditor.WidgetBlueprint",
+                                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGAttributeBarsWidget\u0027 (0x000001C6B8EE7080) Class \u0027Class\u0027\u003e",
+                                                                                   "loaded":  true
+                                                                               },
+                       "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_SkillBar":  {
+                                                                              "class":  "/Script/UMGEditor.WidgetBlueprint",
+                                                                              "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                              "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGSkillBarWidget\u0027 (0x000001C6B8EEA000) Class \u0027Class\u0027\u003e",
+                                                                              "loaded":  true
+                                                                          },
+                       "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_DummyHealthBar":  {
+                                                                                    "class":  "/Script/UMGEditor.WidgetBlueprint",
+                                                                                    "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                                    "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGDummyHealthBarWidget\u0027 (0x000001C6B8EE8980) Class \u0027Class\u0027\u003e",
+                                                                                    "loaded":  true
+                                                                                },
+                       "/Game/NineHeavensRPG/UI/Menus/WBP_NHRPG_PauseMenu":  {
+                                                                                 "class":  "/Script/UMGEditor.WidgetBlueprint",
+                                                                                 "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                                 "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGPauseMenuWidget\u0027 (0x000001C6B8EE9100) Class \u0027Class\u0027\u003e",
+                                                                                 "loaded":  true
+                                                                             }
+                   },
+    "cdo":  {
+                "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter":  {
+                                                                             "attribute":  {
+                                                                                               "health":  100.0,
+                                                                                               "max_health":  100.0,
+                                                                                               "mana":  100.0,
+                                                                                               "max_mana":  100.0,
+                                                                                               "stamina":  100.0,
+                                                                                               "max_stamina":  100.0,
+                                                                                               "level":  1
+                                                                                           },
+                                                                             "combat":  {
+                                                                                            "attack_damage":  20.0,
+                                                                                            "attack_cooldown":  0.6000000238418579,
+                                                                                            "attack_range":  190.0,
+                                                                                            "attack_sweep_radius":  45.0,
+                                                                                            "attack_origin_forward_offset":  25.0,
+                                                                                            "attack_origin_height_offset":  0.0,
+                                                                                            "attack_damage_multiplier":  1.0,
+                                                                                            "critical_multiplier":  1.5
+                                                                                        }
+                                                                         },
+                "/Game/NineHeavensRPG/Characters/Dummy/BP_NHRPG_TrainingDummy":  {
+                                                                                     "attribute":  {
+                                                                                                       "health":  100.0,
+                                                                                                       "max_health":  100.0,
+                                                                                                       "mana":  100.0,
+                                                                                                       "max_mana":  100.0,
+                                                                                                       "stamina":  100.0,
+                                                                                                       "max_stamina":  100.0,
+                                                                                                       "level":  1
+                                                                                                   },
+                                                                                     "combat":  null
+                                                                                 }
+            },
+    "not_up_to_date":  [
+
+                       ],
+    "dispatch_lib":  false,
+    "all_blueprint_assets_loaded":  20,
+    "asset_count":  258,
+    "dispatch_library_available":  true,
+    "dispatch_library_methods":  [
+                                     "dispatch_combat_damage_to_actor"
+                                 ],
+    "dirty_after":  0,
+    "dirty_maps_after":  0,
+    "dirty_package_names":  [
+
+                            ]
+}

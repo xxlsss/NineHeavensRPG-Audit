@@ -1,0 +1,145 @@
+{
+    "task":  "2.7.0-B",
+    "log_file":  "pie-test-log.txt",
+    "scanned_at":  "2026-12-17 14:24:33",
+    "total_lines":  3861,
+    "first_line":  "Log file open, 12/17/26 14:14:19",
+    "last_line":  "[2026.12.17-06.19.31:674][928]Log file closed, 12/17/26 14:19:31",
+    "first_pie_start_line":  2727,
+    "last_pie_stop_line":  3667,
+    "pie_sessions_started":  4,
+    "pie_sessions_stopped":  4,
+    "start_pie_lines":  [
+                            2727,
+                            2897,
+                            3217,
+                            3424
+                        ],
+    "stop_pie_lines":  [
+                           2879,
+                           3199,
+                           3406,
+                           3667
+                       ],
+    "error_patterns":  {
+                           "Fatal error":  0,
+                           "Assertion failed":  0,
+                           "Ensure condition failed":  0,
+                           "Unhandled Exception":  0,
+                           "Critical error":  0,
+                           "LogNineHeavensRPG Error":  0,
+                           "LogNineHeavensRPG Warning":  0,
+                           "LogPlayLevel Error":  0,
+                           "LogPython Error":  0,
+                           "Traceback":  0,
+                           "RuntimeError":  0,
+                           "Blueprint Error":  0,
+                           "Failed to compile":  0,
+                           "Error:":  13
+                       },
+    "error_match_total":  13,
+    "startup_before_first_pie":  {
+                                     "error_matches":  13,
+                                     "warnings":  3,
+                                     "classification":  "13 Error matches are all engine startup LogAutomationTest: Error: Condition failed (engine self-test, before first PIE / project code); not PIE runtime errors",
+                                     "errors":  [
+                                                    {
+                                                        "line":  1898,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1899,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1900,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1901,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1902,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1903,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1904,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1905,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1906,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1907,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1908,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1909,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    },
+                                                    {
+                                                        "line":  1910,
+                                                        "text":  "[2026.12.17-06.14.37:462][  0]LogAutomationTest: Error: Condition failed"
+                                                    }
+                                                ],
+                                     "warning_items":  [
+                                                           {
+                                                               "line":  1897,
+                                                               "text":  "[2026.12.17-06.14.37:432][  0]LogTextureGraph: Warning: serialize Var v-1: NOT FOUND for None"
+                                                           },
+                                                           {
+                                                               "line":  2099,
+                                                               "text":  "[2026.12.17-06.14.38:372][  0]LogModelContextProtocol: Warning: Data transmitted via this plugin to your connected LLM service is Licensed Technology under the UE EULA. You are responsible for ensurin"
+                                                           },
+                                                           {
+                                                               "line":  2440,
+                                                               "text":  "[2026.12.17-06.14.40:427][  0]LogLayoutService: Warning: While key \"UnrealEd_Layout_v1.5\" was not found, and older version exists (key \"UnrealEd_Layout_v1.6\"). This means section \"EditorLayouts\" was c"
+                                                           }
+                                                       ]
+                                 },
+    "pie_runtime":  {
+                        "error_matches":  0,
+                        "warnings":  0,
+                        "errors":  [
+
+                                   ],
+                        "warning_items":  [
+
+                                          ],
+                        "classification":  "First StartPIE through last StopPIE (4 real PIE sessions: A regression, T Phase A/B/C, T Phase D, U01-U18); zero Error/Fatal/Assertion/Ensure/Unhandled/Critical, zero project LogNineHeavensRPG Error/Warning, zero Python errors, zero Warning lines"
+                    },
+    "editor_shutdown_after_last_stop_pie":  {
+                                                "error_matches":  0,
+                                                "warnings":  2,
+                                                "errors":  [
+
+                                                           ],
+                                                "warning_items":  [
+                                                                      {
+                                                                          "line":  3852,
+                                                                          "text":  "[2026.12.17-06.19.30:465][928]LogHttp: Warning: [FHttpManager::Shutdown] Unbinding delegates for 1 outstanding Http Requests:"
+                                                                      },
+                                                                      {
+                                                                          "line":  3853,
+                                                                          "text":  "[2026.12.17-06.19.30:465][928]LogHttp: Warning: \tverb=[POST] url=[https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B[REDACTED_ID]%7D\u0026AppID=UEEditor."
+                                                                      }
+                                                                  ],
+                                                "classification":  "After last StopPIE: editor shutdown phase; 0 Error; 2 LogHttp: Warning about outstanding HTTP requests during shutdown (not PIE runtime/project code)"
+                                            },
+    "log_nineheavens_lines":  566,
+    "note":  "Clean final editor process (no development-iteration script failures); only final Blueprint checks and A/T/U PIE sessions."
+}

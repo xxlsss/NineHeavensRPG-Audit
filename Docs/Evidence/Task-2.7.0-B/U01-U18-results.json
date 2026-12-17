@@ -1,0 +1,824 @@
+﻿{
+    "suite":  "U01-U18",
+    "task":  "2.7.0-B",
+    "world":  "/Game/NineHeavensRPG/Maps/UEDPIE_0_MAP_NHRPG_CombatTest.MAP_NHRPG_CombatTest",
+    "engine":  "UE 5.9.0 real PIE",
+    "pawn":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter.BP_ThirdPersonCharacter_C",
+    "tests":  {
+                  "U01":  {
+                              "passed":  true,
+                              "title":  "普通攻击统一分发（带盾角色目标 20→10）",
+                              "method":  "真实 LMB 经 InputToolset；控制台 Summon 原生 ANHRPGCharacter 夹具，目标自身 TryCastSkill(3) 开启50%护盾；玩家(-150,-700)面向目标(0,-700)",
+                              "target_fixture":  "native ANHRPGCharacter",
+                              "shield":  {
+                                             "cast_ok":  true,
+                                             "active":  true,
+                                             "reduction":  0.5
+                                         },
+                              "target_before":  {
+                                                    "hp":  100.0,
+                                                    "max_hp":  100.0,
+                                                    "mana":  70.0,
+                                                    "dead":  false,
+                                                    "died_count":  0,
+                                                    "causer":  null,
+                                                    "shield_active":  true,
+                                                    "shield_reduction":  0.5,
+                                                    "shield_remaining":  4.767
+                                                },
+                              "target_after":  {
+                                                   "hp":  90.0,
+                                                   "max_hp":  100.0,
+                                                   "mana":  70.0,
+                                                   "dead":  false,
+                                                   "died_count":  0,
+                                                   "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                   "shield_active":  true,
+                                                   "shield_reduction":  0.5,
+                                                   "shield_remaining":  4.243
+                                               },
+                              "delta":  10.0,
+                              "causer_is_player":  true,
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Attack.IA_Attack"
+                                                         ],
+                                            "bHasHandler":  true
+                                        }
+                          },
+                  "U02":  {
+                              "passed":  true,
+                              "title":  "剑气斩统一分发（带盾角色目标 30→15，单次减伤）",
+                              "method":  "真实 One；Summon 原生 ANHRPGCharacter 目标(+150,-700)，目标自查开盾50%；玩家(-220,-700) yaw0",
+                              "target_before":  {
+                                                    "hp":  100.0,
+                                                    "max_hp":  100.0,
+                                                    "mana":  70.0,
+                                                    "dead":  false,
+                                                    "died_count":  0,
+                                                    "causer":  null,
+                                                    "shield_active":  true,
+                                                    "shield_reduction":  0.5,
+                                                    "shield_remaining":  4.766
+                                                },
+                              "target_after":  {
+                                                   "hp":  85.0,
+                                                   "max_hp":  100.0,
+                                                   "mana":  70.0,
+                                                   "dead":  false,
+                                                   "died_count":  0,
+                                                   "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                   "shield_active":  true,
+                                                   "shield_reduction":  0.5,
+                                                   "shield_remaining":  4.1
+                                               },
+                              "delta":  15.0,
+                              "shield":  {
+                                             "cast_ok":  true,
+                                             "active":  true,
+                                             "reduction":  0.5
+                                         },
+                              "causer_is_player":  true,
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "player_mana_before":  100.0,
+                              "player_mana_after":  80.0,
+                              "casts_after":  [
+                                                  1,
+                                                  0,
+                                                  0,
+                                                  0
+                                              ],
+                              "projectiles_after":  0
+                          },
+                  "U03":  {
+                              "passed":  true,
+                              "title":  "剑影环斩统一分发（带盾角色目标 24→12，单次减伤）",
+                              "method":  "真实 Two；Summon 原生 ANHRPGCharacter 目标(+60,-700)，目标自查开盾50%；玩家(-100,-700) yaw0；夹具将Dummy_Far移到(500,-600)使其在环斩范围外，其他木桩不在范围",
+                              "target_before":  {
+                                                    "hp":  100.0,
+                                                    "max_hp":  100.0,
+                                                    "mana":  70.0,
+                                                    "dead":  false,
+                                                    "died_count":  0,
+                                                    "causer":  null,
+                                                    "shield_active":  true,
+                                                    "shield_reduction":  0.5,
+                                                    "shield_remaining":  4.767
+                                                },
+                              "target_after":  {
+                                                   "hp":  88.0,
+                                                   "max_hp":  100.0,
+                                                   "mana":  70.0,
+                                                   "dead":  false,
+                                                   "died_count":  0,
+                                                   "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                   "shield_active":  true,
+                                                   "shield_reduction":  0.5,
+                                                   "shield_remaining":  4.166
+                                               },
+                              "delta":  12.0,
+                              "shield":  {
+                                             "cast_ok":  true,
+                                             "active":  true,
+                                             "reduction":  0.5
+                                         },
+                              "causer_is_player":  true,
+                              "other_dummies_unchanged":  true,
+                              "other_dummies_before":  {
+                                                           "Dummy_Near":  100.0,
+                                                           "Dummy_Far":  100.0,
+                                                           "Dummy_Wall":  100.0
+                                                       },
+                              "other_dummies_after":  {
+                                                          "Dummy_Near":  100.0,
+                                                          "Dummy_Far":  100.0,
+                                                          "Dummy_Wall":  100.0
+                                                      },
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "casts_after":  [
+                                                  1,
+                                                  1,
+                                                  0,
+                                                  0
+                                              ],
+                              "effects_after":  2
+                          },
+                  "U04":  {
+                              "passed":  true,
+                              "title":  "御剑突进统一分发（带盾角色目标 20→10，单次减伤）",
+                              "method":  "真实 Three；Summon 原生 ANHRPGCharacter 目标(0,-700)，目标自查开盾50%；玩家(-220,-700) yaw0 沿+X突进穿过目标",
+                              "target_before":  {
+                                                    "hp":  100.0,
+                                                    "max_hp":  100.0,
+                                                    "mana":  70.0,
+                                                    "dead":  false,
+                                                    "died_count":  0,
+                                                    "causer":  null,
+                                                    "shield_active":  true,
+                                                    "shield_reduction":  0.5,
+                                                    "shield_remaining":  4.767
+                                                },
+                              "target_after":  {
+                                                   "hp":  90.0,
+                                                   "max_hp":  100.0,
+                                                   "mana":  70.0,
+                                                   "dead":  false,
+                                                   "died_count":  0,
+                                                   "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                   "shield_active":  true,
+                                                   "shield_reduction":  0.5,
+                                                   "shield_remaining":  4.1
+                                               },
+                              "delta":  10.0,
+                              "shield":  {
+                                             "cast_ok":  true,
+                                             "active":  true,
+                                             "reduction":  0.5
+                                         },
+                              "causer_is_player":  true,
+                              "displacement_2d":  600.0,
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                         ],
+                                            "bHasHandler":  true
+                                        },
+                              "casts_after":  [
+                                                  1,
+                                                  1,
+                                                  1,
+                                                  0
+                                              ],
+                              "effects_after":  2,
+                              "projectiles_after":  0
+                          },
+                  "U05":  {
+                              "passed":  true,
+                              "title":  "角色目标护盾只应用一次（40→20，而非40/10）",
+                              "method":  "Summon 带盾原生 ANHRPGCharacter 目标，直接调用统一分发适配层 DamageInfo(40×1.0)，验证角色接收修正一次后仅扣血一次",
+                              "shield":  {
+                                             "cast_ok":  true,
+                                             "active":  true,
+                                             "reduction":  0.5
+                                         },
+                              "target_before":  {
+                                                    "hp":  100.0,
+                                                    "max_hp":  100.0,
+                                                    "mana":  70.0,
+                                                    "dead":  false,
+                                                    "died_count":  0,
+                                                    "causer":  null,
+                                                    "shield_active":  true,
+                                                    "shield_reduction":  0.5,
+                                                    "shield_remaining":  4.767
+                                                },
+                              "target_after":  {
+                                                   "hp":  80.0,
+                                                   "max_hp":  100.0,
+                                                   "mana":  70.0,
+                                                   "dead":  false,
+                                                   "died_count":  0,
+                                                   "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                   "shield_active":  true,
+                                                   "shield_reduction":  0.5,
+                                                   "shield_remaining":  4.667
+                                               },
+                              "dispatcher_result":  {
+                                                        "applied":  20.0,
+                                                        "final":  20.0,
+                                                        "accepted":  true
+                                                    },
+                              "delta":  20.0
+                          },
+                  "U06":  {
+                              "passed":  true,
+                              "title":  "非角色目标（木桩）正常扣血：普攻/剑气斩/环斩/突进 = 20/30/24/20",
+                              "method":  "真实 LMB/One/Two/Three 依次对 Dummy_Near（每次 reset 到100并等待相应冷却），验证木桩不套用玩家护盾/仍走属性组件兜底",
+                              "results":  {
+                                              "basic":  {
+                                                            "before":  100.0,
+                                                            "after":  80.0,
+                                                            "delta":  20.0,
+                                                            "causer_is_player":  true,
+                                                            "input":  {
+                                                                          "handledTicks":  1,
+                                                                          "heldTicks":  2,
+                                                                          "mappedTo":  [
+                                                                                           "/Game/NineHeavensRPG/Input/Actions/IA_Attack.IA_Attack"
+                                                                                       ],
+                                                                          "bHasHandler":  true
+                                                                      }
+                                                        },
+                                              "qiblade":  {
+                                                              "before":  100.0,
+                                                              "after":  70.0,
+                                                              "delta":  30.0,
+                                                              "causer_is_player":  true,
+                                                              "input":  {
+                                                                            "handledTicks":  1,
+                                                                            "heldTicks":  2,
+                                                                            "mappedTo":  [
+                                                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                                         ],
+                                                                            "bHasHandler":  true
+                                                                        }
+                                                          },
+                                              "bladering":  {
+                                                                "before":  100.0,
+                                                                "after":  76.0,
+                                                                "delta":  24.0,
+                                                                "causer_is_player":  true,
+                                                                "input":  {
+                                                                              "handledTicks":  1,
+                                                                              "heldTicks":  2,
+                                                                              "mappedTo":  [
+                                                                                               "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                                           ],
+                                                                              "bHasHandler":  true
+                                                                          }
+                                                            },
+                                              "qidash":  {
+                                                             "before":  100.0,
+                                                             "after":  80.0,
+                                                             "delta":  20.0,
+                                                             "causer_is_player":  true,
+                                                             "input":  {
+                                                                           "handledTicks":  1,
+                                                                           "heldTicks":  2,
+                                                                           "mappedTo":  [
+                                                                                            "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                                        ],
+                                                                           "bHasHandler":  true
+                                                                       }
+                                                         }
+                                          },
+                              "expected":  {
+                                               "basic":  20.0,
+                                               "qiblade":  30.0,
+                                               "bladering":  24.0,
+                                               "qidash":  20.0
+                                           }
+                          },
+                  "U07":  {
+                              "passed":  true,
+                              "title":  "伤害只应用一次（统一分发调用：HP 100→80，OnDamaged 仅1次）",
+                              "method":  "直接统一分发适配层 Info(20×1.0) 对 Dummy_Near；OnDamaged 回调计数；验证 applied=final=20 且单次扣血/单次事件",
+                              "target_before":  {
+                                                    "label":  "Dummy_Near",
+                                                    "hp":  100.0,
+                                                    "max_hp":  100.0,
+                                                    "dead":  false,
+                                                    "died_event_count":  0,
+                                                    "loc":  [
+                                                                0.0,
+                                                                0.0,
+                                                                92.0
+                                                            ],
+                                                    "bar_text":  "100 / 100",
+                                                    "bar_percent":  1.0
+                                                },
+                              "target_after":  {
+                                                   "label":  "Dummy_Near",
+                                                   "hp":  80.0,
+                                                   "max_hp":  100.0,
+                                                   "dead":  false,
+                                                   "died_event_count":  0,
+                                                   "loc":  [
+                                                               0.0,
+                                                               0.0,
+                                                               92.0
+                                                           ],
+                                                   "bar_text":  "80 / 100",
+                                                   "bar_percent":  0.8
+                                               },
+                              "delta":  20.0,
+                              "result":  {
+                                             "applied":  20.0,
+                                             "final":  20.0,
+                                             "accepted":  true
+                                         },
+                              "on_damaged_callbacks":  [
+                                                           {
+                                                               "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                               "damage":  20.0,
+                                                               "remaining":  80.0
+                                                           }
+                                                       ]
+                          },
+                  "U08":  {
+                              "passed":  true,
+                              "title":  "DamageCauser 正确记录（Instigator≠Causer时记录Causer）",
+                              "method":  "直接统一分发：Target=Dummy_Near, Instigator=玩家, DamageCauser=Dummy_Far；验证目标记录 Causer=Dummy_Far 而非 Instigator",
+                              "target_before":  {
+                                                    "label":  "Dummy_Near",
+                                                    "hp":  100.0,
+                                                    "max_hp":  100.0,
+                                                    "dead":  false,
+                                                    "died_event_count":  0,
+                                                    "loc":  [
+                                                                0.0,
+                                                                0.0,
+                                                                92.0
+                                                            ],
+                                                    "bar_text":  "100 / 100",
+                                                    "bar_percent":  1.0
+                                                },
+                              "target_after":  {
+                                                   "label":  "Dummy_Near",
+                                                   "hp":  80.0,
+                                                   "max_hp":  100.0,
+                                                   "dead":  false,
+                                                   "died_event_count":  0,
+                                                   "loc":  [
+                                                               0.0,
+                                                               0.0,
+                                                               92.0
+                                                           ],
+                                                   "bar_text":  "80 / 100",
+                                                   "bar_percent":  0.8
+                                               },
+                              "delta":  20.0,
+                              "instigator":  "BP_ThirdPersonCharacter_C_0",
+                              "expected_causer":  "BP_NHRPG_TrainingDummy_C_1",
+                              "recorded_causer":  "BP_NHRPG_TrainingDummy_C_1"
+                          },
+                  "U09":  {
+                              "passed":  true,
+                              "title":  "OnDamaged 事件读取本次伤害来源（旧来源Dummy_Far，真实普攻本次来源=玩家）",
+                              "method":  "先将 Dummy_Near 旧来源设为 Dummy_Far（直接 ApplyCombatDamage 5），再真实 LMB 命中；OnDamaged 回调内读取 GetLastDamageCauser",
+                              "before_real_attack":  {
+                                                         "hp":  95.0,
+                                                         "max_hp":  100.0,
+                                                         "mana":  100.0,
+                                                         "dead":  false,
+                                                         "died_count":  0,
+                                                         "causer":  "BP_NHRPG_TrainingDummy_C_1",
+                                                         "shield_active":  false,
+                                                         "shield_reduction":  0.0,
+                                                         "shield_remaining":  0.0
+                                                     },
+                              "after_real_attack":  {
+                                                        "hp":  75.0,
+                                                        "max_hp":  100.0,
+                                                        "mana":  100.0,
+                                                        "dead":  false,
+                                                        "died_count":  0,
+                                                        "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                        "shield_active":  false,
+                                                        "shield_reduction":  0.0,
+                                                        "shield_remaining":  0.0
+                                                    },
+                              "delta":  20.0,
+                              "on_damaged_seen":  [
+                                                      {
+                                                          "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                          "damage":  20.0,
+                                                          "remaining":  75.0
+                                                      }
+                                                  ],
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Attack.IA_Attack"
+                                                         ],
+                                            "bHasHandler":  true
+                                        }
+                          },
+                  "U10":  {
+                              "passed":  true,
+                              "title":  "OnDied 事件读取本次击杀来源（旧来源Dummy_Far，QiBlade真实击杀来源=玩家）",
+                              "method":  "先以 Dummy_Far 为来源施加80夹具伤害（Dummy_Near 100→20，旧来源=Dummy_Far），绑定 OnDied，再真实 One 剑气斩致死；OnDied 回调内读取 GetLastDamageCauser",
+                              "before_lethal":  {
+                                                    "hp":  20.0,
+                                                    "max_hp":  100.0,
+                                                    "mana":  100.0,
+                                                    "dead":  false,
+                                                    "died_count":  0,
+                                                    "causer":  "BP_NHRPG_TrainingDummy_C_1",
+                                                    "shield_active":  false,
+                                                    "shield_reduction":  0.0,
+                                                    "shield_remaining":  0.0
+                                                },
+                              "after_lethal":  {
+                                                   "hp":  0.0,
+                                                   "max_hp":  100.0,
+                                                   "mana":  100.0,
+                                                   "dead":  true,
+                                                   "died_count":  1,
+                                                   "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                   "shield_active":  false,
+                                                   "shield_reduction":  0.0,
+                                                   "shield_remaining":  0.0
+                                               },
+                              "delta":  20.0,
+                              "died_seen":  [
+                                                {
+                                                    "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                    "component_arg_name":  "AttributeComponent"
+                                                }
+                                            ],
+                              "input":  {
+                                            "handledTicks":  1,
+                                            "heldTicks":  2,
+                                            "mappedTo":  [
+                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                         ],
+                                            "bHasHandler":  true
+                                        }
+                          },
+                  "U11":  {
+                              "passed":  true,
+                              "title":  "无效/不允许的攻击者不更新来源（拒绝自我攻击且HP/来源不变）",
+                              "method":  "统一分发适配层：Target=Dummy_Near(旧来源Dummy_Far,HP95)，分别以 Instigator=Target、DamageCauser=Target 传入，验证返回bApplied=false且HP/来源不变；另探测已销毁Actor作为Instigator",
+                              "details":  {
+                                              "before":  {
+                                                             "hp":  95.0,
+                                                             "max_hp":  100.0,
+                                                             "mana":  100.0,
+                                                             "dead":  false,
+                                                             "died_count":  1,
+                                                             "causer":  "BP_NHRPG_TrainingDummy_C_1",
+                                                             "shield_active":  false,
+                                                             "shield_reduction":  0.0,
+                                                             "shield_remaining":  0.0
+                                                         },
+                                              "after_self_instigator":  {
+                                                                            "hp":  95.0,
+                                                                            "max_hp":  100.0,
+                                                                            "mana":  100.0,
+                                                                            "dead":  false,
+                                                                            "died_count":  1,
+                                                                            "causer":  "BP_NHRPG_TrainingDummy_C_1",
+                                                                            "shield_active":  false,
+                                                                            "shield_reduction":  0.0,
+                                                                            "shield_remaining":  0.0
+                                                                        },
+                                              "after_self_causer":  {
+                                                                        "hp":  95.0,
+                                                                        "max_hp":  100.0,
+                                                                        "mana":  100.0,
+                                                                        "dead":  false,
+                                                                        "died_count":  1,
+                                                                        "causer":  "BP_NHRPG_TrainingDummy_C_1",
+                                                                        "shield_active":  false,
+                                                                        "shield_reduction":  0.0,
+                                                                        "shield_remaining":  0.0
+                                                                    },
+                                              "self_instigator_result":  {
+                                                                             "applied":  0.0,
+                                                                             "accepted":  false
+                                                                         },
+                                              "self_causer_result":  {
+                                                                         "applied":  0.0,
+                                                                         "accepted":  false
+                                                                     },
+                                              "destroyed_instigator_result":  {
+                                                                                  "executed":  true,
+                                                                                  "applied":  0.0,
+                                                                                  "accepted":  false,
+                                                                                  "after":  {
+                                                                                                "hp":  95.0,
+                                                                                                "max_hp":  100.0,
+                                                                                                "mana":  100.0,
+                                                                                                "dead":  false,
+                                                                                                "died_count":  1,
+                                                                                                "causer":  "BP_NHRPG_TrainingDummy_C_1",
+                                                                                                "shield_active":  false,
+                                                                                                "shield_reduction":  0.0,
+                                                                                                "shield_remaining":  0.0
+                                                                                            }
+                                                                              }
+                                          }
+                          },
+                  "U12":  {
+                              "passed":  true,
+                              "title":  "无效目标不造成伤害（None目标/无可受击组件目标）",
+                              "method":  "统一分发适配层传入 Target=None 与地图 StaticMeshActor（无接口无AttributeComponent）；验证返回默认结果bApplied=false、无崩溃、玩家生命不变",
+                              "details":  {
+                                              "none_target":  {
+                                                                  "executed":  true,
+                                                                  "applied":  0.0,
+                                                                  "accepted":  false
+                                                              },
+                                              "non_damageable_mesh_target":  {
+                                                                                 "executed":  true,
+                                                                                 "target":  "StaticMeshActor_0",
+                                                                                 "applied":  0.0,
+                                                                                 "accepted":  false
+                                                                             }
+                                          },
+                              "player_health_before":  100.0,
+                              "player_health_after":  100.0
+                          },
+                  "U13":  {
+                              "passed":  true,
+                              "title":  "死亡目标不重复受到伤害（HP=0、DiedEventCount不变、无新事件）",
+                              "method":  "统一分发999致死 Dummy_Near 后，绑定 OnDamaged/OnDied 再次调用统一分发及旧 ApplyCombatDamage 20；验证均bApplied=false、HP/DiedEventCount/回调不变",
+                              "dead_before":  {
+                                                  "hp":  0.0,
+                                                  "max_hp":  100.0,
+                                                  "mana":  100.0,
+                                                  "dead":  true,
+                                                  "died_count":  2,
+                                                  "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                  "shield_active":  false,
+                                                  "shield_reduction":  0.0,
+                                                  "shield_remaining":  0.0
+                                              },
+                              "dead_after":  {
+                                                 "hp":  0.0,
+                                                 "max_hp":  100.0,
+                                                 "mana":  100.0,
+                                                 "dead":  true,
+                                                 "died_count":  2,
+                                                 "causer":  "BP_ThirdPersonCharacter_C_0",
+                                                 "shield_active":  false,
+                                                 "shield_reduction":  0.0,
+                                                 "shield_remaining":  0.0
+                                             },
+                              "repeat_dispatch":  {
+                                                      "applied":  0.0,
+                                                      "accepted":  false
+                                                  },
+                              "repeat_legacy":  {
+                                                    "applied":  0.0,
+                                                    "accepted":  false
+                                                },
+                              "new_on_damaged":  [
+
+                                                 ],
+                              "new_on_died":  [
+
+                                              ]
+                          },
+                  "U14":  {
+                              "passed":  true,
+                              "title":  "旧 ANHRPGCharacter::ApplyDamage(float) 兼容：无盾20、护盾下10、空来源清空旧来源",
+                              "method":  "真实接口 pawn.apply_damage(float)：先由Dummy_Far建立旧来源后调用20→HP95→75、返回20、来源None；再真实 Four 开启50%护盾后调用20→HP100→90、返回10、来源None（无递归/单次减伤）",
+                              "unshielded":  {
+                                                 "old_source":  "BP_NHRPG_TrainingDummy_C_1",
+                                                 "before":  95.0,
+                                                 "return":  20.0,
+                                                 "after":  75.0,
+                                                 "new_source":  null
+                                             },
+                              "shielded":  {
+                                               "cast_input":  {
+                                                                  "handledTicks":  1,
+                                                                  "heldTicks":  2,
+                                                                  "mappedTo":  [
+                                                                                   "/Game/NineHeavensRPG/Input/Actions/IA_Skill4.IA_Skill4"
+                                                                               ],
+                                                                  "bHasHandler":  true
+                                                              },
+                                               "shield_active":  true,
+                                               "shield_reduction":  0.5,
+                                               "before":  100.0,
+                                               "return":  10.0,
+                                               "after":  90.0,
+                                               "new_source":  null
+                                           }
+                          },
+                  "U15":  {
+                              "passed":  true,
+                              "title":  "旧 UNHRPGAttributeComponent::TakeDamage(float) 兼容：玩家Owner走接收/护盾，木桩走最终核心，空来源清空",
+                              "method":  "玩家护盾中 attr.take_damage(20)：旧来源Dummy_Near、HP100→95→85、返回10、来源清空；木桩 attr.take_damage(20)：旧来源玩家、HP100→95→75、返回20、来源清空；无递归",
+                              "player":  {
+                                             "shield_active":  true,
+                                             "old_source":  "BP_NHRPG_TrainingDummy_C_0",
+                                             "before":  95.0,
+                                             "return":  10.0,
+                                             "after":  85.0,
+                                             "new_source":  null
+                                         },
+                              "dummy":  {
+                                            "old_source":  "BP_ThirdPersonCharacter_C_0",
+                                            "before":  95.0,
+                                            "return":  20.0,
+                                            "after":  75.0,
+                                            "new_source":  null
+                                        }
+                          },
+                  "U17":  {
+                              "passed":  true,
+                              "title":  "护盾过期后恢复完整伤害（20→10→过期后20）",
+                              "method":  "沿用U14真实Four开启的护盾，等待剩余时间+0.55s确认active=false/reduction=0，再用旧ApplyDamage(20)验证HP100→80、返回20、来源None",
+                              "shield_before":  {
+                                                    "active":  true,
+                                                    "remaining":  3.968
+                                                },
+                              "shield_after":  {
+                                                   "active":  false,
+                                                   "reduction":  0.0
+                                               },
+                              "before_hp":  100.0,
+                              "returned":  20.0,
+                              "after_hp":  80.0,
+                              "new_source":  null
+                          },
+                  "U16":  {
+                              "passed":  true,
+                              "title":  "空DamageCauser不沿用旧来源（成功伤害清空并事件内读取None）",
+                              "method":  "真实 LMB 使 Dummy_Near 来源=玩家、HP80；统一分发适配层以 Instigator=玩家、DamageCauser=None 施加5；验证HP→75、来源=None且OnDamaged回调读取None",
+                              "old_attack":  {
+                                                 "input":  {
+                                                               "handledTicks":  1,
+                                                               "heldTicks":  2,
+                                                               "mappedTo":  [
+                                                                                "/Game/NineHeavensRPG/Input/Actions/IA_Attack.IA_Attack"
+                                                                            ],
+                                                               "bHasHandler":  true
+                                                           },
+                                                 "hp_after":  80.0,
+                                                 "source":  "BP_ThirdPersonCharacter_C_0"
+                                             },
+                              "dispatch_result":  {
+                                                      "applied":  5.0,
+                                                      "accepted":  true
+                                                  },
+                              "hp_after_null":  75.0,
+                              "source_after_null":  null,
+                              "on_damaged_seen":  [
+                                                      null
+                                                  ]
+                          },
+                  "U18":  {
+                              "passed":  true,
+                              "title":  "多种攻击交替不会重复扣血（真实输入 LMB→One→Two→Three：100→80→50→26→6）",
+                              "method":  "同一 Dummy_Near 连续真实输入普攻/剑气斩/剑影环斩/御剑突进，每次重置位置/冷却就绪；核对每步血量差、OnDamaged恰好4次、每次来源=玩家、灵力100→20、各技能CastCount仅+1、护盾未激活、UI同步、无残留",
+                              "seq":  {
+                                          "start":  100.0,
+                                          "after_basic":  80.0,
+                                          "after_qiblade":  50.0,
+                                          "after_blade_ring":  26.0,
+                                          "after_qi_dash":  6.0
+                                      },
+                              "on_damaged_hits":  [
+                                                      {
+                                                          "hp":  80.0,
+                                                          "causer":  "BP_ThirdPersonCharacter_C_0"
+                                                      },
+                                                      {
+                                                          "hp":  50.0,
+                                                          "causer":  "BP_ThirdPersonCharacter_C_0"
+                                                      },
+                                                      {
+                                                          "hp":  26.0,
+                                                          "causer":  "BP_ThirdPersonCharacter_C_0"
+                                                      },
+                                                      {
+                                                          "hp":  6.0,
+                                                          "causer":  "BP_ThirdPersonCharacter_C_0"
+                                                      }
+                                                  ],
+                              "inputs":  {
+                                             "basic":  {
+                                                           "handledTicks":  1,
+                                                           "heldTicks":  2,
+                                                           "mappedTo":  [
+                                                                            "/Game/NineHeavensRPG/Input/Actions/IA_Attack.IA_Attack"
+                                                                        ],
+                                                           "bHasHandler":  true
+                                                       },
+                                             "qiblade":  {
+                                                             "handledTicks":  1,
+                                                             "heldTicks":  2,
+                                                             "mappedTo":  [
+                                                                              "/Game/NineHeavensRPG/Input/Actions/IA_Skill1.IA_Skill1"
+                                                                          ],
+                                                             "bHasHandler":  true
+                                                         },
+                                             "bladering":  {
+                                                               "handledTicks":  1,
+                                                               "heldTicks":  2,
+                                                               "mappedTo":  [
+                                                                                "/Game/NineHeavensRPG/Input/Actions/IA_Skill2.IA_Skill2"
+                                                                            ],
+                                                               "bHasHandler":  true
+                                                           },
+                                             "qidash":  {
+                                                            "handledTicks":  1,
+                                                            "heldTicks":  2,
+                                                            "mappedTo":  [
+                                                                             "/Game/NineHeavensRPG/Input/Actions/IA_Skill3.IA_Skill3"
+                                                                         ],
+                                                            "bHasHandler":  true
+                                                        }
+                                         },
+                              "player_before":  {
+                                                    "mana":  100.0,
+                                                    "casts":  [
+                                                                  3,
+                                                                  2,
+                                                                  2,
+                                                                  1
+                                                              ]
+                                                },
+                              "player_after":  {
+                                                   "mana":  20.0,
+                                                   "casts":  [
+                                                                 4,
+                                                                 3,
+                                                                 3,
+                                                                 1
+                                                             ],
+                                                   "cd":  [
+                                                              1.1,
+                                                              6.767,
+                                                              5.368,
+                                                              0.0
+                                                          ],
+                                                   "projectiles":  0,
+                                                   "effects":  0,
+                                                   "shield_active":  false
+                                               },
+                              "ui_ok":  true
+                          }
+              },
+    "notes":  [
+                  "真实 InputToolset.ApplyKey 仅用于玩家普通攻击/技能；U11/U12 等直接调用统一分发入口的薄适配层 NHRPGDamageDispatchLibrary.DispatchCombatDamageToActor",
+                  "Shielded character target fixtures are native ANHRPGCharacter summoned via console, positioned, and cast their own QiShield via TryCastSkill(3) (same fixture method as A03)",
+                  "RestoreHealth/RestoreMana/reset_dummy/position changes are test fixtures only; no health fields are written directly"
+              ],
+    "passed":  18,
+    "failed":  0,
+    "test_names":  [
+                       "U01",
+                       "U02",
+                       "U03",
+                       "U04",
+                       "U05",
+                       "U06",
+                       "U07",
+                       "U08",
+                       "U09",
+                       "U10",
+                       "U11",
+                       "U12",
+                       "U13",
+                       "U14",
+                       "U15",
+                       "U16",
+                       "U17",
+                       "U18"
+                   ]
+}

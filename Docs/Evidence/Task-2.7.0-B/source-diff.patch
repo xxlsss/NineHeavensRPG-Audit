@@ -1,0 +1,311 @@
+﻿diff --git a/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp b/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
+index 24eba45..b7c44fe 100644
+--- a/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
++++ b/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include "Characters/NHRPGCharacter.h"
+ #include "Combat/NHRPGCombatComponent.h"
++#include "Combat/NHRPGDamageDispatch.h"
+ #include "Components/NHRPGAttributeComponent.h"
+ #include "Components/CapsuleComponent.h"
+ #include "Components/SkeletalMeshComponent.h"
+@@ -86,7 +87,31 @@ void ANHRPGCharacter::SetCameraArmLength(float NewArmLength)
+ 
+ float ANHRPGCharacter::ApplyDamage(float Amount)
+ {
+-	return AttributeComponent ? AttributeComponent->TakeDamage(Amount) : 0.f;
++	if (Amount <= 0.f || IsDead())
++	{
++		return 0.f;
++	}
++
++	FNHRPGDamageInfo Info;
++	Info.BaseDamage = Amount;
++	Info.DamageType = ENHRPGDamageType::Physical;
++	Info.DamageMultiplier = 1.f;
++	Info.Defense = 0.f;
++	Info.Resistance = 0.f;
++	Info.bCritical = false;
++
++	FNHRPGDamageDispatchRequest Request;
++	Request.TargetActor = this;
++	Request.DamageInfo = Info;
++	Request.DamageInstigator = nullptr;
++	Request.DamageCauser = nullptr;
++	return NHRPGDamageDispatch::ApplyCombatDamageToActor(Request).AppliedDamage;
++}
++
++FNHRPGDamageResult ANHRPGCharacter::ReceiveCombatDamage(const FNHRPGDamageInfo& DamageInfo, AActor* DamageInstigator, AActor* DamageCauser)
++{
++	// 统一接收入口：进入既有角色受击入口，由其执行一次护盾修正后进入属性组件统一公式。
++	return ApplyCombatDamage(DamageInfo, DamageCauser);
+ }
+ 
+ FNHRPGDamageResult ANHRPGCharacter::ApplyCombatDamage(const FNHRPGDamageInfo& DamageInfo, AActor* DamageCauser)
+diff --git a/Source/NineHeavensRPG/Characters/NHRPGCharacter.h b/Source/NineHeavensRPG/Characters/NHRPGCharacter.h
+index a8d8273..54044bb 100644
+--- a/Source/NineHeavensRPG/Characters/NHRPGCharacter.h
++++ b/Source/NineHeavensRPG/Characters/NHRPGCharacter.h
+@@ -5,6 +5,7 @@
+ #include "CoreMinimal.h"
+ #include "Animation/AnimInstance.h"
+ #include "Combat/NHRPGCombatTypes.h"
++#include "Combat/NHRPGDamageReceiver.h"
+ #include "Skills/NHRPGSkillComponent.h"
+ #include "Characters/ThirdPersonCharacter.h"
+ #include "NHRPGCharacter.generated.h"
+@@ -37,7 +38,7 @@ enum class ENHRPGMovementState : uint8
+  * 不实现锁定目标、战斗镜头或复杂战斗逻辑。
+  */
+ UCLASS(Blueprintable)
+-class NINEHEAVENSRPG_API ANHRPGCharacter : public ATP_ThirdPersonCharacter
++class NINEHEAVENSRPG_API ANHRPGCharacter : public ATP_ThirdPersonCharacter, public INHRPGDamageReceiver
+ {
+ 	GENERATED_BODY()
+ 
+@@ -82,7 +83,10 @@ public:
+ 
+ 	// ---------- 玩家接口 ----------
+ 
+-	/** 玩家受伤接口：将伤害转交属性组件；返回实际扣除的生命值。 */
++	/**
++	 * 旧玩家受伤接口（保留 BlueprintCallable 签名）：经统一伤害分发入口进入角色接收/护盾修正/统一公式；
++	 * 无攻击者、无来源，成功造成伤害时清空旧来源；返回实际扣除的生命值。
++	 */
+ 	UFUNCTION(BlueprintCallable, Category="Combat")
+ 	float ApplyDamage(float Amount);
+ 
+@@ -90,6 +94,12 @@ public:
+ 	UFUNCTION(BlueprintCallable, Category="Combat")
+ 	FNHRPGDamageResult ApplyCombatDamage(const FNHRPGDamageInfo& DamageInfo, AActor* DamageCauser = nullptr);
+ 
++	/** INHRPGDamageReceiver：统一接收入口，转发现有角色受击实现（护盾修正只执行一次）。 */
++	virtual FNHRPGDamageResult ReceiveCombatDamage(
++		const FNHRPGDamageInfo& DamageInfo,
++		AActor* DamageInstigator,
++		AActor* DamageCauser) override;
++
+ 	UFUNCTION(BlueprintPure, Category="Combat")
+ 	UNHRPGCombatComponent* GetCombatComponent() const { return CombatComponent; }
+ 
+diff --git a/Source/NineHeavensRPG/Combat/NHRPGCombatComponent.cpp b/Source/NineHeavensRPG/Combat/NHRPGCombatComponent.cpp
+index 11ba643..8df2ee5 100644
+--- a/Source/NineHeavensRPG/Combat/NHRPGCombatComponent.cpp
++++ b/Source/NineHeavensRPG/Combat/NHRPGCombatComponent.cpp
+@@ -1,4 +1,5 @@
+ #include "Combat/NHRPGCombatComponent.h"
++#include "Combat/NHRPGDamageDispatch.h"
+ #include "Components/NHRPGAttributeComponent.h"
+ #include "Components/SkeletalMeshComponent.h"
+ #include "Animation/AnimSequence.h"
+@@ -204,9 +205,14 @@ void UNHRPGCombatComponent::ResolveBasicAttack()
+ 		return;
+ 	}
+ 
+-	// 每次 TryBasicAttack 只调用一次单目标 Sweep 与一次 ApplyCombatDamage，同一次挥击不会对同一目标重复结算。
++	// 每次 TryBasicAttack 只调用一次单目标 Sweep 与一次统一伤害分发，同一次挥击不会对同一目标重复结算。
+ 	const FNHRPGDamageInfo Info = BuildDamageInfo();
+-	LastDamageResult = TargetAttributes->ApplyCombatDamage(Info, GetOwner());
++	FNHRPGDamageDispatchRequest Request;
++	Request.TargetActor = HitActor;
++	Request.DamageInfo = Info;
++	Request.DamageInstigator = GetOwner();
++	Request.DamageCauser = GetOwner();
++	LastDamageResult = NHRPGDamageDispatch::ApplyCombatDamageToActor(Request);
+ 	if (LastDamageResult.bApplied)
+ 	{
+ 		LastAttackOutcome = TEXT("Hit");
+diff --git a/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp b/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
+index 405ed7e..b2422a5 100644
+--- a/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
++++ b/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
+@@ -1,6 +1,7 @@
+ // Copyright Epic Games, Inc. All Rights Reserved.
+ 
+ #include "Components/NHRPGAttributeComponent.h"
++#include "Combat/NHRPGDamageReceiver.h"
+ #include "GameFramework/Actor.h"
+ 
+ UNHRPGAttributeComponent::UNHRPGAttributeComponent()
+@@ -41,10 +42,39 @@ float UNHRPGAttributeComponent::TakeDamage(float Amount)
+ 		return 0.f;
+ 	}
+ 
++	// 遗留接口：Owner 是统一伤害接收者（玩家角色）时，必须路由到 Owner 的受击修正逻辑，避免绕过护盾。
++	if (AActor* OwnerActor = GetOwner())
++	{
++		if (INHRPGDamageReceiver* Receiver = Cast<INHRPGDamageReceiver>(OwnerActor))
++		{
++			FNHRPGDamageInfo Info;
++			Info.BaseDamage = Amount;
++			Info.DamageType = ENHRPGDamageType::Physical;
++			Info.DamageMultiplier = 1.f;
++			Info.Defense = 0.f;
++			Info.Resistance = 0.f;
++			Info.bCritical = false;
++			// 旧接口没有攻击者/来源：显式传 nullptr，成功伤害时由核心清空旧来源。
++			return Receiver->ReceiveCombatDamage(Info, nullptr, nullptr).AppliedDamage;
++		}
++	}
++
++	// Owner 不是统一接收者（木桩等普通非角色对象）：保留旧接口原始扣血语义，直接进入最终扣血核心。
++	// 成功伤害时以 nullptr 来源在事件广播前清空旧来源；失败不更新。
++	return ApplyFinalDamageInternal(Amount, nullptr);
++}
++
++float UNHRPGAttributeComponent::ApplyFinalDamageInternal(float FinalDamage, AActor* InDamageCauser)
++{
++	if (FinalDamage <= 0.f || IsDead())
++	{
++		return 0.f;
++	}
++
+ 	MaxHealth = FMath::Max(0.f, MaxHealth);
+ 	Health = FMath::Clamp(Health, 0.f, MaxHealth);
+ 
+-	const float AppliedDamage = FMath::Min(Health, Amount);
++	const float AppliedDamage = FMath::Min(Health, FinalDamage);
+ 	if (AppliedDamage <= 0.f)
+ 	{
+ 		return 0.f;
+@@ -52,6 +82,10 @@ float UNHRPGAttributeComponent::TakeDamage(float Amount)
+ 
+ 	Health = FMath::Max(0.f, Health - AppliedDamage);
+ 
++	// 仅真正成功应用的伤害才更新来源；必须在 OnHealthChanged/OnDamaged/OnDied 广播之前完成。
++	// nullptr/失效来源显式写 nullptr，避免把上一次攻击者误认为本次（致死）伤害来源。
++	LastDamageCauser = IsValid(InDamageCauser) ? InDamageCauser : nullptr;
++
+ 	OnHealthChanged.Broadcast(Health, MaxHealth);
+ 	OnDamaged.Broadcast(AppliedDamage, Health);
+ 
+@@ -99,17 +133,12 @@ FNHRPGDamageResult UNHRPGAttributeComponent::ApplyCombatDamage(const FNHRPGDamag
+ 	}
+ 
+ 	const bool bWasAlive = !IsDead();
+-	const float Applied = TakeDamage(FinalDamage);
++	const float Applied = ApplyFinalDamageInternal(FinalDamage, DamageCauser);
+ 	Result.AppliedDamage = Applied;
+ 	Result.RemainingHealth = FMath::Clamp(Health, 0.f, FMath::Max(0.f, MaxHealth));
+ 	Result.MaxHealth = FMath::Max(0.f, MaxHealth);
+ 	Result.bApplied = Applied > 0.f;
+ 	Result.bKilled = bWasAlive && Result.bApplied && IsDead();
+-	if (Result.bApplied)
+-	{
+-		// 仅记录来源，不参与数值计算；供伤害溯源、UI/调试与自动化验收查询。
+-		LastDamageCauser = DamageCauser;
+-	}
+ 	return Result;
+ }
+ 
+diff --git a/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.h b/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.h
+index 88612de..5e2d66e 100644
+--- a/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.h
++++ b/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.h
+@@ -141,19 +141,27 @@ public:
+ 
+ 	// ---------- 资源操作 ----------
+ 
+-	/** 受到伤害；返回实际扣除的生命值。死亡后调用返回 0 且不会重复广播 OnDied。 */
++	/**
++	 * 遗留受击接口（保留 BlueprintCallable 签名）；返回实际扣除的生命值。
++	 * Owner 实现 INHRPGDamageReceiver 时路由到 Owner 的接收逻辑（含角色护盾修正/统一公式）；
++	 * 否则直接进入本组件最终扣血核心（木桩等普通非角色对象）。成功伤害在事件前记录/清空来源；失败不更新来源。
++	 * 死亡后调用返回 0 且不会重复广播 OnDied。
++	 */
+ 	UFUNCTION(BlueprintCallable, Category="Attributes|Resource")
+ 	float TakeDamage(float Amount);
+ 
+ 	/**
+ 	 * 统一战斗伤害入口：玩家、训练木桩与未来怪物都通过同一属性组件处理伤害与死亡。
+-	 * 内部使用简单预留公式后走 TakeDamage 核心，保持 [0, MaxHealth] 钳制与 OnDied 单次广播。
++	 * 内部使用简单预留公式后走私有最终扣血核心，保持 [0, MaxHealth] 钳制与 OnDied 单次广播。
+ 	 * 死亡目标、零最终伤害返回 bApplied=false，不触发伤害/死亡事件。
+ 	 */
+ 	UFUNCTION(BlueprintCallable, Category="Combat|Damage")
+ 	FNHRPGDamageResult ApplyCombatDamage(const FNHRPGDamageInfo& DamageInfo, AActor* DamageCauser = nullptr);
+ 
+-	/** 最近一次通过 ApplyCombatDamage 实际造成伤害的来源（弱引用，不阻止 GC；仅用于溯源/验证，不影响伤害流程）。 */
++	/**
++	 * 最近一次成功应用伤害的来源（弱引用，不阻止 GC；仅用于溯源/验证，不影响伤害流程）。
++	 * 成功伤害时在 OnHealthChanged/OnDamaged/OnDied 广播之前更新；nullptr 来源会清空旧来源；失败伤害不更新。
++	 */
+ 	UFUNCTION(BlueprintPure, Category="Combat|Damage")
+ 	AActor* GetLastDamageCauser() const { return LastDamageCauser.Get(); }
+ 
+@@ -216,6 +224,12 @@ private:
+ 	/** 把设计期配置和当前值钳制在合法范围。 */
+ 	void ClampInitialValues();
+ 
+-	/** 最近一次有效伤害的来源；目标死亡/零伤害请求不会覆盖它。 */
++	/**
++	 * 最终扣血核心：仅负责成功应用后的钳制/扣血、来源记录（先于事件）与事件广播。
++	 * 只由 ApplyCombatDamage 与 TakeDamage（非接收者 Owner）调用；内部不得再调用 TakeDamage/ApplyCombatDamage/分发器。
++	 */
++	float ApplyFinalDamageInternal(float FinalDamage, AActor* InDamageCauser);
++
++	/** 最近一次成功应用伤害的来源；在事件广播前更新/清空；被拒绝/无效/零伤害请求不会覆盖它。 */
+ 	TWeakObjectPtr<AActor> LastDamageCauser;
+ };
+diff --git a/Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.cpp b/Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.cpp
+index 5c4442b..c0bf7ae 100644
+--- a/Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.cpp
++++ b/Source/NineHeavensRPG/Skills/NHRPGQiBladeProjectile.cpp
+@@ -1,6 +1,6 @@
+ #include "Skills/NHRPGQiBladeProjectile.h"
+ #include "Skills/NHRPGSkillEffectActor.h"
+-#include "Characters/NHRPGCharacter.h"
++#include "Combat/NHRPGDamageDispatch.h"
+ #include "Components/NHRPGAttributeComponent.h"
+ #include "Components/StaticMeshComponent.h"
+ #include "Engine/StaticMesh.h"
+@@ -155,15 +155,13 @@ void ANHRPGQiBladeProjectile::ResolveHit(const FHitResult& Hit)
+ 		Info.Resistance = 0.f;
+ 		Info.bCritical = false;
+ 
+-		// 目标为玩家角色时走其 ApplyCombatDamage 覆写（护体减伤生效）；其余目标走属性组件的统一入口。
+-		if (ANHRPGCharacter* TargetCharacter = Cast<ANHRPGCharacter>(HitActor))
+-		{
+-			LastDamageResult = TargetCharacter->ApplyCombatDamage(Info, Causer);
+-		}
+-		else
+-		{
+-			LastDamageResult = TargetAttr->ApplyCombatDamage(Info, Causer);
+-		}
++		// 所有目标统一经分发入口：实现接收接口的角色走其修正逻辑（护盾生效），普通目标回退属性组件。
++		FNHRPGDamageDispatchRequest Request;
++		Request.TargetActor = HitActor;
++		Request.DamageInfo = Info;
++		Request.DamageInstigator = Causer;
++		Request.DamageCauser = Causer;
++		LastDamageResult = NHRPGDamageDispatch::ApplyCombatDamageToActor(Request);
+ 		LastOutcome = LastDamageResult.bApplied ? TEXT("Hit") : TEXT("Miss_Rejected");
+ 		UE_LOG(LogNineHeavensRPG, Log, TEXT("NHRPG QiBlade hit: target=%s attackPower=%.1f multiplier=%.2f applied=%.1f remaining=%.1f killed=%d outcome=%s"),
+ 			*GetNameSafe(HitActor), AttackPower, DamageMultiplier, LastDamageResult.AppliedDamage, LastDamageResult.RemainingHealth, LastDamageResult.bKilled ? 1 : 0, *LastOutcome);
+diff --git a/Source/NineHeavensRPG/Skills/NHRPGSkillComponent.cpp b/Source/NineHeavensRPG/Skills/NHRPGSkillComponent.cpp
+index f41219b..d4f07e2 100644
+--- a/Source/NineHeavensRPG/Skills/NHRPGSkillComponent.cpp
++++ b/Source/NineHeavensRPG/Skills/NHRPGSkillComponent.cpp
+@@ -2,6 +2,7 @@
+ #include "Skills/NHRPGSkillExecutor.h"
+ #include "Skills/NHRPGSkillSetDataAsset.h"
+ #include "Combat/NHRPGCombatComponent.h"
++#include "Combat/NHRPGDamageDispatch.h"
+ #include "Components/NHRPGAttributeComponent.h"
+ #include "Engine/World.h"
+ #include "GameFramework/Actor.h"
+@@ -311,7 +312,12 @@ FNHRPGDamageResult UNHRPGSkillComponent::ApplySkillDamageToActor(AActor* TargetA
+ 	Info.Defense = 0.f;
+ 	Info.Resistance = 0.f;
+ 	Info.bCritical = false;
+-	return TargetAttr->ApplyCombatDamage(Info, GetOwner());
++	FNHRPGDamageDispatchRequest Request;
++	Request.TargetActor = TargetActor;
++	Request.DamageInfo = Info;
++	Request.DamageInstigator = GetOwner();
++	Request.DamageCauser = GetOwner();
++	return NHRPGDamageDispatch::ApplyCombatDamageToActor(Request);
+ }
+ 
+ void UNHRPGSkillComponent::ActivateShield(float Duration, float DamageReduction)

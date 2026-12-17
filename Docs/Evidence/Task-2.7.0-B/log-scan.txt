@@ -1,0 +1,30 @@
+﻿任务 2.7.0-B 干净 PIE 日志扫描结果
+扫描时间: 2026-12-17 14:24:33
+日志: pie-test-log.txt (3861 行)
+首个 StartPIE 行: 2727；最后 StopPIE 行: 3667；StartPIE=4 / StopPIE=4
+
+一、错误匹配
+总匹配=13；启动阶段=13（全部 LogAutomationTest: Error: Condition failed，引擎自检，非项目代码/PIE）；PIE 运行期=0；编辑器关闭阶段=0
+Fatal error = 0
+Assertion failed = 0
+Ensure condition failed = 0
+Unhandled Exception = 0
+Critical error = 0
+LogNineHeavensRPG Error = 0
+LogNineHeavensRPG Warning = 0
+LogPlayLevel Error = 0
+LogPython Error = 0
+Traceback = 0
+RuntimeError = 0
+Blueprint Error = 0
+Failed to compile = 0
+Error: = 13
+
+二、警告
+Warning 行总数=5；启动阶段=3；PIE 运行期=0；编辑器关闭阶段=2（LogHttp 退出时取消未完成 HTTP 请求）
+
+三、PIE 会话
+StartPIE 行: 2727, 2897, 3217, 3424
+StopPIE 行: 2879, 3199, 3406, 3667
+四、项目模块 LogNineHeavensRPG
+日志中 LogNineHeavensRPG 相关行=566；Error=0；Warning=0（仅正常 Log 级别 skill/basic attack/TrainingDummy 等记录）

@@ -1,0 +1,298 @@
+{
+    "task":  "2.7.0-B",
+    "title":  "统一伤害分发入口实施与回归验收",
+    "generated_at":  "2026-12-17 14:24:45",
+    "engine":  "Unreal Engine 5.9.0 Development Editor",
+    "project":  "[PROJECT_ROOT]\\NineHeavensRPG.uproject",
+    "compile":  {
+                    "command":  "[UE_ROOT]\\Engine\\Build\\BatchFiles\\Build.bat NineHeavensRPGEditor Win64 Development -Project=[PROJECT_ROOT]\\NineHeavensRPG.uproject -WaitMutex -NoHotReload",
+                    "exit_code":  0,
+                    "result":  "Succeeded",
+                    "actual_compile_executed":  true,
+                    "target_up_to_date_only":  false,
+                    "uht":  "Invalidating makefile (UHT files changed); UHT processed 7 generated files in first build; final build rebuilds 9 actions",
+                    "actions":  [
+                                    "Compile NHRPGDamageDispatch.cpp",
+                                    "Compile NHRPGQiBladeProjectile.cpp",
+                                    "Compile NHRPGCharacter.cpp",
+                                    "Compile NHRPGSkillComponent.cpp",
+                                    "Compile NHRPGCombatComponent.cpp",
+                                    "Compile Module.NineHeavensRPG.cpp",
+                                    "Link UnrealEditor-NineHeavensRPG.lib",
+                                    "Link UnrealEditor-NineHeavensRPG.dll",
+                                    "WriteMetadata NineHeavensRPGEditor.target"
+                                ],
+                    "elapsed_seconds":  11.46,
+                    "warnings":  [
+                                     "Plugin Fab does not list plugin ToolsetRegistry as a dependency (pre-existing) ",
+                                     "Visual Studio compiler 14.52.37032 is not a preferred version (pre-existing)"
+                                 ],
+                    "log_file":  "build.log",
+                    "note":  "First build after source edits: UHT compiled 7 files, 10 actions, 179.27s, Succeeded. Final build after adding Blueprint adapter: 9 actions, 11.46s, Succeeded. Final build definitely actually compiled (not Target is up to date)."
+                },
+    "blueprint_check":  {
+                            "asset_count":  258,
+                            "blueprint_derived_assets_loaded":  20,
+                            "not_up_to_date":  0,
+                            "dirty_content_before":  0,
+                            "dirty_content_after_pie":  0,
+                            "dirty_maps_after_pie":  0,
+                            "dispatch_library_available":  true,
+                            "cdo_after":  {
+                                              "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter":  {
+                                                                                                           "attribute":  {
+                                                                                                                             "health":  100.0,
+                                                                                                                             "max_health":  100.0,
+                                                                                                                             "mana":  100.0,
+                                                                                                                             "max_mana":  100.0,
+                                                                                                                             "stamina":  100.0,
+                                                                                                                             "max_stamina":  100.0,
+                                                                                                                             "level":  1
+                                                                                                                         },
+                                                                                                           "combat":  {
+                                                                                                                          "attack_damage":  20.0,
+                                                                                                                          "attack_cooldown":  0.6000000238418579,
+                                                                                                                          "attack_range":  190.0,
+                                                                                                                          "attack_sweep_radius":  45.0,
+                                                                                                                          "attack_origin_forward_offset":  25.0,
+                                                                                                                          "attack_origin_height_offset":  0.0,
+                                                                                                                          "attack_damage_multiplier":  1.0,
+                                                                                                                          "critical_multiplier":  1.5
+                                                                                                                      }
+                                                                                                       },
+                                              "/Game/NineHeavensRPG/Characters/Dummy/BP_NHRPG_TrainingDummy":  {
+                                                                                                                   "attribute":  {
+                                                                                                                                     "health":  100.0,
+                                                                                                                                     "max_health":  100.0,
+                                                                                                                                     "mana":  100.0,
+                                                                                                                                     "max_mana":  100.0,
+                                                                                                                                     "stamina":  100.0,
+                                                                                                                                     "max_stamina":  100.0,
+                                                                                                                                     "level":  1
+                                                                                                                                 },
+                                                                                                                   "combat":  null
+                                                                                                               }
+                                          },
+                            "required_blueprints_status":  [
+                                                               {
+                                                                   "asset":  "/Game/ThirdPerson/Blueprints/BP_ThirdPersonCharacter",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGCharacter\u0027 (0x000001C6B8EE7800) Class \u0027Class\u0027\u003e"
+                                                               },
+                                                               {
+                                                                   "asset":  "/Game/NineHeavensRPG/Characters/Dummy/BP_NHRPG_TrainingDummy",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGTrainingDummy\u0027 (0x000001C6B8EEAC80) Class \u0027Class\u0027\u003e"
+                                                               },
+                                                               {
+                                                                   "asset":  "/Game/NineHeavensRPG/Characters/Player/AnimationBlueprints/ABP_NHRPGCharacter",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/Engine.AnimInstance\u0027 (0x00007FF4717C4B30) Class \u0027Class\u0027\u003e"
+                                                               },
+                                                               {
+                                                                   "asset":  "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_HUD",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGHUDWidget\u0027 (0x000001C6B8EE8E80) Class \u0027Class\u0027\u003e"
+                                                               },
+                                                               {
+                                                                   "asset":  "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_AttributeBars",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGAttributeBarsWidget\u0027 (0x000001C6B8EE7080) Class \u0027Class\u0027\u003e"
+                                                               },
+                                                               {
+                                                                   "asset":  "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_SkillBar",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGSkillBarWidget\u0027 (0x000001C6B8EEA000) Class \u0027Class\u0027\u003e"
+                                                               },
+                                                               {
+                                                                   "asset":  "/Game/NineHeavensRPG/UI/HUD/WBP_NHRPG_DummyHealthBar",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGDummyHealthBarWidget\u0027 (0x000001C6B8EE8980) Class \u0027Class\u0027\u003e"
+                                                               },
+                                                               {
+                                                                   "asset":  "/Game/NineHeavensRPG/UI/Menus/WBP_NHRPG_PauseMenu",
+                                                                   "status":  "\u003cBlueprintStatus.BS_UP_TO_DATE: 3\u003e",
+                                                                   "parent":  "\u003cObject \u0027/Script/NineHeavensRPG.NHRPGPauseMenuWidget\u0027 (0x000001C6B8EE9100) Class \u0027Class\u0027\u003e"
+                                                               }
+                                                           ],
+                            "log_file":  "blueprint-load-check.json",
+                            "errors_in_log_match":  0
+                        },
+    "tests":  {
+                  "A01_A10":  {
+                                  "total":  10,
+                                  "passed":  10,
+                                  "failed":  0,
+                                  "not_executed":  0,
+                                  "partial":  0,
+                                  "all_passed":  true
+                              },
+                  "T01_T18":  {
+                                  "total":  18,
+                                  "passed":  18,
+                                  "failed":  0,
+                                  "not_executed":  0,
+                                  "partial":  0,
+                                  "all_passed":  true
+                              },
+                  "U01_U18":  {
+                                  "total":  18,
+                                  "passed":  18,
+                                  "failed":  0,
+                                  "not_executed":  0,
+                                  "partial":  0,
+                                  "all_passed":  true
+                              },
+                  "U_items":  {
+                                  "U01":  {
+                                              "passed":  true,
+                                              "title":  "普通攻击统一分发（带盾角色目标 20→10）"
+                                          },
+                                  "U02":  {
+                                              "passed":  true,
+                                              "title":  "剑气斩统一分发（带盾角色目标 30→15，单次减伤）"
+                                          },
+                                  "U03":  {
+                                              "passed":  true,
+                                              "title":  "剑影环斩统一分发（带盾角色目标 24→12，单次减伤）"
+                                          },
+                                  "U04":  {
+                                              "passed":  true,
+                                              "title":  "御剑突进统一分发（带盾角色目标 20→10，单次减伤）"
+                                          },
+                                  "U05":  {
+                                              "passed":  true,
+                                              "title":  "角色目标护盾只应用一次（40→20，而非40/10）"
+                                          },
+                                  "U06":  {
+                                              "passed":  true,
+                                              "title":  "非角色目标（木桩）正常扣血：普攻/剑气斩/环斩/突进 = 20/30/24/20"
+                                          },
+                                  "U07":  {
+                                              "passed":  true,
+                                              "title":  "伤害只应用一次（统一分发调用：HP 100→80，OnDamaged 仅1次）"
+                                          },
+                                  "U08":  {
+                                              "passed":  true,
+                                              "title":  "DamageCauser 正确记录（Instigator≠Causer时记录Causer）"
+                                          },
+                                  "U09":  {
+                                              "passed":  true,
+                                              "title":  "OnDamaged 事件读取本次伤害来源（旧来源Dummy_Far，真实普攻本次来源=玩家）"
+                                          },
+                                  "U10":  {
+                                              "passed":  true,
+                                              "title":  "OnDied 事件读取本次击杀来源（旧来源Dummy_Far，QiBlade真实击杀来源=玩家）"
+                                          },
+                                  "U11":  {
+                                              "passed":  true,
+                                              "title":  "无效/不允许的攻击者不更新来源（拒绝自我攻击且HP/来源不变）"
+                                          },
+                                  "U12":  {
+                                              "passed":  true,
+                                              "title":  "无效目标不造成伤害（None目标/无可受击组件目标）"
+                                          },
+                                  "U13":  {
+                                              "passed":  true,
+                                              "title":  "死亡目标不重复受到伤害（HP=0、DiedEventCount不变、无新事件）"
+                                          },
+                                  "U14":  {
+                                              "passed":  true,
+                                              "title":  "旧 ANHRPGCharacter::ApplyDamage(float) 兼容：无盾20、护盾下10、空来源清空旧来源"
+                                          },
+                                  "U15":  {
+                                              "passed":  true,
+                                              "title":  "旧 UNHRPGAttributeComponent::TakeDamage(float) 兼容：玩家Owner走接收/护盾，木桩走最终核心，空来源清空"
+                                          },
+                                  "U16":  {
+                                              "passed":  true,
+                                              "title":  "空DamageCauser不沿用旧来源（成功伤害清空并事件内读取None）"
+                                          },
+                                  "U17":  {
+                                              "passed":  true,
+                                              "title":  "护盾过期后恢复完整伤害（20→10→过期后20）"
+                                          },
+                                  "U18":  {
+                                              "passed":  true,
+                                              "title":  "多种攻击交替不会重复扣血（真实输入 LMB→One→Two→Three：100→80→50→26→6）"
+                                          }
+                              },
+                  "U_suite_session":  "/Game/NineHeavensRPG/Maps/UEDPIE_0_MAP_NHRPG_CombatTest.MAP_NHRPG_CombatTest",
+                  "T_source":  "existing phase_a/b/c/d_2625.py reused unmodified; T09 aggregated from Phase A mana_checks per original 2.6.2.5 rule"
+              },
+    "key_values":  {
+                       "basic_shield_20_to_10":  10.0,
+                       "qiblade_shield_30_to_15":  15.0,
+                       "bladering_shield_24_to_12":  12.0,
+                       "qidash_shield_20_to_10":  10.0,
+                       "dummy_basic":  20.0,
+                       "dummy_qiblade":  30.0,
+                       "dummy_bladering":  24.0,
+                       "dummy_qidash":  20.0,
+                       "on_damaged_event_causer":  "BP_ThirdPersonCharacter_C_0",
+                       "on_died_event_causer":  "BP_ThirdPersonCharacter_C_0",
+                       "null_causer_source_after":  null,
+                       "shield_expired_damage":  20.0,
+                       "alternating_hp_sequence":  {
+                                                       "start":  100.0,
+                                                       "after_basic":  80.0,
+                                                       "after_qiblade":  50.0,
+                                                       "after_blade_ring":  26.0,
+                                                       "after_qi_dash":  6.0
+                                                   },
+                       "alternating_on_damaged_hits":  4
+                   },
+    "log_scan":  {
+                     "log_file":  "pie-test-log.txt",
+                     "total_lines":  3861,
+                     "first_pie_start_line":  2727,
+                     "last_pie_stop_line":  3667,
+                     "pie_sessions_started":  4,
+                     "pie_sessions_stopped":  4,
+                     "startup_errors":  13,
+                     "startup_error_class":  "engine LogAutomationTest Condition failed (13), before first PIE",
+                     "pie_runtime_errors":  0,
+                     "editor_shutdown_errors":  0,
+                     "pie_runtime_warnings":  0,
+                     "editor_shutdown_warnings":  2,
+                     "project_log_errors":  0,
+                     "project_log_warnings":  0,
+                     "python_errors":  0,
+                     "tracebacks":  0,
+                     "runtime_errors":  0,
+                     "scan_file":  "log-scan.json"
+                 },
+    "evidence":  {
+                     "compile_log":  "build.log",
+                     "editor_startup_log":  "editor-startup-log.txt",
+                     "full_log":  "pie-test-log.txt",
+                     "A_results":  "A01-A10-results.json",
+                     "T_results":  "T01-T18-results.json",
+                     "U_results":  "U01-U18-results.json",
+                     "blueprint_results":  "blueprint-load-check.json",
+                     "raw_phase_results":  [
+                                               "raw/phase-a.json",
+                                               "raw/phase-b.json",
+                                               "raw/phase-c.json",
+                                               "raw/phase-d.json"
+                                           ],
+                     "raw_stdout":  [
+                                        "raw/A01-A10-stdout.txt",
+                                        "raw/phase-a-stdout.txt",
+                                        "raw/phase-b-stdout.txt",
+                                        "raw/phase-c-stdout.txt",
+                                        "raw/phase-d-stdout.txt",
+                                        "raw/U01-U18-stdout.txt",
+                                        "raw/bp-check-pre-stdout.txt",
+                                        "raw/bp-check-post-stdout.txt"
+                                    ],
+                     "source_diff":  "source-diff.patch",
+                     "scripts":  [
+                                     "scripts/u270b_test.py",
+                                     "scripts/bp_check.py",
+                                     "scripts/run_clean_validation.ps1",
+                                     "scripts/build_summary_270b.ps1"
+                                 ]
+                 },
+    "screenshots":  "未新增截图；本阶段无视觉/表现改动，关键验证为真实 PIE 行为/数值/来源/事件/日志断言（旧 2.6.2.5 截图保持原样未覆盖）"
+}
