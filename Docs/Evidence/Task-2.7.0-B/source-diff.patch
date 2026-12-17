@@ -1,4 +1,4 @@
-﻿diff --git a/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp b/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
+diff --git a/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp b/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
 index 24eba45..b7c44fe 100644
 --- a/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
 +++ b/Source/NineHeavensRPG/Characters/NHRPGCharacter.cpp
@@ -116,6 +116,212 @@ index 11ba643..8df2ee5 100644
  	if (LastDamageResult.bApplied)
  	{
  		LastAttackOutcome = TEXT("Hit");
+diff --git a/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp
+new file mode 100644
+--- /dev/null
++++ b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp
+@@ -0,0 +1,83 @@
++#include "Combat/NHRPGDamageDispatch.h"
++#include "Combat/NHRPGDamageReceiver.h"
++#include "Components/NHRPGAttributeComponent.h"
++#include "GameFramework/Actor.h"
++
++namespace
++{
++	/** 非 nullptr 但无效（含 PendingKill）的指针会被视为无效攻击者/来源并拒绝。 */
++	bool IsInvalidNonNullActor(const AActor* Actor)
++	{
++		return Actor != nullptr && (!IsValid(Actor) || Actor->IsPendingKillPending());
++	}
++}
++
++FNHRPGDamageResult NHRPGDamageDispatch::ApplyCombatDamageToActor(const FNHRPGDamageDispatchRequest& Request)
++{
++	AActor* Target = Request.TargetActor;
++	if (!IsValid(Target) || Target->IsPendingKillPending())
++	{
++		return FNHRPGDamageResult();
++	}
++
++	AActor* Instigator = Request.DamageInstigator;
++	AActor* Causer = Request.DamageCauser;
++
++	// 无效攻击者/来源（非 nullptr 但已失效或待销毁）直接拒绝；nullptr 保留给无来源旧接口与环境伤害。
++	if (IsInvalidNonNullActor(Instigator) || IsInvalidNonNullActor(Causer))
++	{
++		return FNHRPGDamageResult();
++	}
++
++	// 不允许自我伤害：非 nullptr 的攻击者或来源为受击目标自身时拒绝。
++	if ((Instigator != nullptr && Instigator == Target) || (Causer != nullptr && Causer == Target))
++	{
++		return FNHRPGDamageResult();
++	}
++
++	UNHRPGAttributeComponent* TargetAttributes = Target->FindComponentByClass<UNHRPGAttributeComponent>();
++	if (TargetAttributes && TargetAttributes->IsDead())
++	{
++		return FNHRPGDamageResult();
++	}
++
++	// 单分支互斥：实现统一接收接口的目标只走 ReceiveCombatDamage（不得再调用属性组件造成第二次扣血）。
++	if (INHRPGDamageReceiver* Receiver = Cast<INHRPGDamageReceiver>(Target))
++	{
++		return Receiver->ReceiveCombatDamage(Request.DamageInfo, Instigator, Causer);
++	}
++
++	// 普通非角色目标（如训练木桩）：走属性组件统一公式入口。
++	if (TargetAttributes)
++	{
++		return TargetAttributes->ApplyCombatDamage(Request.DamageInfo, Causer);
++	}
++
++	return FNHRPGDamageResult();
++}
++
++bool NHRPGDamageDispatch::CanDispatchToActor(const AActor* TargetActor)
++{
++	if (!IsValid(TargetActor) || TargetActor->IsPendingKillPending())
++	{
++		return false;
++	}
++
++	AActor* MutableTarget = const_cast<AActor*>(TargetActor);
++	return Cast<INHRPGDamageReceiver>(MutableTarget) != nullptr
++		|| TargetActor->FindComponentByClass<UNHRPGAttributeComponent>() != nullptr;
++}
++
++FNHRPGDamageResult UNHRPGDamageDispatchLibrary::DispatchCombatDamageToActor(
++	AActor* TargetActor,
++	const FNHRPGDamageInfo& DamageInfo,
++	AActor* DamageInstigator,
++	AActor* DamageCauser)
++{
++	FNHRPGDamageDispatchRequest Request;
++	Request.TargetActor = TargetActor;
++	Request.DamageInfo = DamageInfo;
++	Request.DamageInstigator = DamageInstigator;
++	Request.DamageCauser = DamageCauser;
++	return NHRPGDamageDispatch::ApplyCombatDamageToActor(Request);
++}
+diff --git a/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h
+new file mode 100644
+--- /dev/null
++++ b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h
+@@ -0,0 +1,70 @@
++#pragma once
++
++#include "CoreMinimal.h"
++#include "Combat/NHRPGCombatTypes.h"
++#include "Kismet/BlueprintFunctionLibrary.h"
++#include "NHRPGDamageDispatch.generated.h"
++
++class AActor;
++
++/** 一次统一伤害分发请求（纯 C++ 栈对象；不参与垃圾回收，不应跨帧保存）。 */
++struct FNHRPGDamageDispatchRequest
++{
++	/** 受击目标；必须为有效且非 PendingKill 的 Actor。 */
++	AActor* TargetActor = nullptr;
++
++	/** 已由攻击方按自身配置组装的伤害请求（分发器只读，不再乘倍率/暴击/护盾）。 */
++	FNHRPGDamageInfo DamageInfo;
++
++	/**
++	 * 责任攻击者（玩家/敌方/陷阱拥有者等）。
++	 * nullptr 表示无攻击者（旧接口/环境伤害）；非 nullptr 时必须有效且不能等于 TargetActor。
++	 */
++	AActor* DamageInstigator = nullptr;
++
++	/**
++	 * 直接来源（传给属性组件作为本次伤害来源）。当前四条玩家攻击路径保持既有 Causer 传值不变。
++	 * nullptr 表示无来源；非 nullptr 时必须有效且不能等于 TargetActor；成功伤害时按 Causer 记录/清空旧来源。
++	 */
++	AActor* DamageCauser = nullptr;
++};
++
++namespace NHRPGDamageDispatch
++{
++	/**
++	 * 所有攻击来源的统一伤害分发入口。
++	 *
++	 * 处理顺序：
++	 *  1. 目标有效/非 PendingKill；非 nullptr 的攻击者与来源均须有效且不能是目标自身（无效攻击者/自我伤害直接拒绝）。
++	 *  2. 目标已死亡：返回默认结果（bApplied=false），不触发事件、不更新来源。
++	 *  3. 目标实现 INHRPGDamageReceiver：只调用一次 ReceiveCombatDamage（角色自身修正后进入属性组件）。
++	 *  4. 否则查找 UNHRPGAttributeComponent：只调用一次 ApplyCombatDamage 进入统一公式（木桩等普通目标）。
++	 *  5. 无接收接口且无属性组件：返回默认结果。
++	 *
++	 * 一次调用至多进入一个分支/至多应用一次伤害；分发器本身不计算伤害、不调用护盾修正。
++	 */
++	NINEHEAVENSRPG_API FNHRPGDamageResult ApplyCombatDamageToActor(const FNHRPGDamageDispatchRequest& Request);
++
++	/** 只读查询：目标当前是否有效、非 PendingKill 且具备接收接口或属性组件（不检查存活/不产生副作用）。 */
++	NINEHEAVENSRPG_API bool CanDispatchToActor(const AActor* TargetActor);
++}
++
++/**
++ * 统一伤害分发入口的薄蓝图/Python 适配层。
++ * 不包含任何额外伤害逻辑，仅把参数原样转交 NHRPGDamageDispatch::ApplyCombatDamageToActor；
++ * 现有玩家攻击路径在 C++ 中直接调用命名空间函数，本适配层用于蓝图/自动化测试访问同一入口。
++ */
++UCLASS()
++class NINEHEAVENSRPG_API UNHRPGDamageDispatchLibrary : public UBlueprintFunctionLibrary
++{
++	GENERATED_BODY()
++
++public:
++	/** 与 NHRPGDamageDispatch::ApplyCombatDamageToActor 完全同义；参数语义见 FNHRPGDamageDispatchRequest。 */
++	UFUNCTION(BlueprintCallable, Category="Combat|Damage")
++	static FNHRPGDamageResult DispatchCombatDamageToActor(
++		AActor* TargetActor,
++		const FNHRPGDamageInfo& DamageInfo,
++		AActor* DamageInstigator = nullptr,
++		AActor* DamageCauser = nullptr);
++};
+diff --git a/Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h b/Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h
+new file mode 100644
+--- /dev/null
++++ b/Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h
+@@ -0,0 +1,38 @@
++#pragma once
++
++#include "CoreMinimal.h"
++#include "UObject/Interface.h"
++#include "Combat/NHRPGCombatTypes.h"
++#include "NHRPGDamageReceiver.generated.h"
++
++class AActor;
++
++UINTERFACE(MinimalAPI)
++class UNHRPGDamageReceiver : public UInterface
++{
++	GENERATED_BODY()
++};
++
++/**
++ * 可受击战斗对象的统一接收接口（纯 C++，不新增蓝图函数）。
++ *
++ * 实现者负责自身的伤害前修正（例如玩家角色的剑气护体减伤、未来的无敌/减伤状态），
++ * 然后只调用一次 UNHRPGAttributeComponent::ApplyCombatDamage 进入统一公式、扣血、来源记录与死亡事件核心。
++ * 分发器对实现本接口的目标只调用本方法，不会再次直接调用属性组件。
++ */
++class INHRPGDamageReceiver
++{
++	GENERATED_BODY()
++
++public:
++	/**
++	 * @param DamageInfo       攻击方已组装好的伤害请求（只读；接收者按自身规则修正副本）。
++	 * @param DamageInstigator 责任攻击者；旧接口/无攻击者调用可为 nullptr。
++	 * @param DamageCauser     直接来源；原样透传给属性组件作为本次伤害来源，nullptr 表示无来源（成功伤害时清空旧来源）。
++	 * @return 最终统一结算结果；bApplied=false 表示被拒绝、零伤害或目标已死亡。
++	 */
++	virtual FNHRPGDamageResult ReceiveCombatDamage(
++		const FNHRPGDamageInfo& DamageInfo,
++		AActor* DamageInstigator,
++		AActor* DamageCauser) = 0;
++};
 diff --git a/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp b/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
 index 405ed7e..b2422a5 100644
 --- a/Source/NineHeavensRPG/Components/NHRPGAttributeComponent.cpp
