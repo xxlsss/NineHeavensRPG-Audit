@@ -118,6 +118,7 @@ index 11ba643..8df2ee5 100644
  		LastAttackOutcome = TEXT("Hit");
 diff --git a/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp
 new file mode 100644
+index 0000000..272a9bc
 --- /dev/null
 +++ b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.cpp
 @@ -0,0 +1,83 @@
@@ -206,6 +207,7 @@ new file mode 100644
 +}
 diff --git a/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h
 new file mode 100644
+index 0000000..ab2175c
 --- /dev/null
 +++ b/Source/NineHeavensRPG/Combat/NHRPGDamageDispatch.h
 @@ -0,0 +1,70 @@
@@ -281,6 +283,7 @@ new file mode 100644
 +};
 diff --git a/Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h b/Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h
 new file mode 100644
+index 0000000..806651b
 --- /dev/null
 +++ b/Source/NineHeavensRPG/Combat/NHRPGDamageReceiver.h
 @@ -0,0 +1,38 @@
